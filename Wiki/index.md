@@ -17,7 +17,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | Project | Snapshot | Last checked |
 | --- | --- | --- |
 | LLM Wiki 자체 | [PRJ-LLM-WIKI](projects/llm-wiki.md) · [PR 병합 후 브랜치 정리](decisions/WIKI-0004.md) · [Obsidian 연동](decisions/WIKI-0007.md) | 2026-11-27 |
-| 공통 개발 환경 (Orca·Obsidian) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) | 2026-11-30 |
+| 공통 개발 환경 (Orca·Obsidian) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) · [Image Grid 캡션](projects/development-tooling.md#2026-12-01-obsidian-image-grid-캡션-호환성) | 2026-12-01 |
 | Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 개선·확장 마스터 플랜](knowledge/SHK-0003.md) | 2026-11-27 |
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
 | 백엔드 학습 (Java·Spring·JPA·Security) | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [Board REST 기본기 우선](decisions/BLR-0017.md) · [Board 작업 분담](decisions/BLR-0015.md) · [Spring 학습 형식](decisions/BLR-0016.md) · [운영 가이드](knowledge/BLK-0003.md) | 2026-11-25 |

@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-21
-updated_at: 2026-11-30
+updated_at: 2026-12-01
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -45,3 +45,10 @@ Orca 실제 설치 버전 및 Windows에서의 터미널·Git·JDK·Gradle·Mave
 - 해결: v1.1.0은 명시적 camelCase 별칭 정규화, 제한된 표시용 CSS, 독립 Data URI·꺾쇠 Markdown 목적지·SVG MIME 클립보드, 실패 이유 표시를 추가한다. 임의 속성 허용 대신 안전한 목록을 유지하며 실패 시 원문을 보존한다. 기존 노트나 첨부는 일괄 수정하지 않는다.
 - 검증: [PR #127](https://github.com/guseoh/cs/pull/127)의 소스 변경 HEAD `0c382dc2721ed81ea19ad9098c96541ffc50bc92`에서 [CI](https://github.com/guseoh/cs/actions/runs/46387149543)의 구문 검사 및 Chrome DOM 회귀 테스트 16/16 성공을 확인했다. Obsidian API와 Buffer는 테스트 대역이며 실제 Windows 앱의 클립보드 이벤트, 동기화 및 화면 렌더링은 미검증이다. 병합 상태는 PR에서 별도 확인한다.
 - 운영 및 복구: [플러그인 README](../../.obsidian/plugins/auto-svg-attachments/README.md)의 로컬 QA 절차에 따라 Pull 후 플러그인을 다시 로드하고 재붙여넣기 또는 현재 노트 변환 명령을 실행한다.
+
+## 2026-12-01 Obsidian Image Grid 캡션 호환성
+
+- 증상: Image Grid v1.0.1이 이미지 `alt`에 첨부 전체 경로를 저장하고 Image Captions의 일반 이미지 후처리가 이를 캡션으로 사용해 긴 SVG 경로가 노출되었다. 원본 두 플러그인 코드에서 확인했다.
+- 결정: Image Grid v1.1.0에서 `![[이미지.svg|설명|350]]`을 지원하고 기존 `![[이미지.svg|350]]`의 의미를 보존한다. 캡션은 선택적 일반 텍스트로 처리한다. Image Grid가 figure/figcaption을 직접 소유해 일반 이미지 캡션 플러그인과 중복 렌더링을 방지한다. 노트 원문과 다른 플러그인은 변경하지 않는다.
+- 검증 범위: 파서 사례 11개를 구현 함수로 확인했다. 최종 커밋의 구문 검사와 DOM/API 대역 회귀 테스트는 PR의 Image Grid validation 결과를 확인한다. 실제 Windows Obsidian의 읽기·라이브 프리뷰 및 로컬 동기화는 미검증이다.
+- 운영: [사용 문법 및 검증](../../.obsidian/plugins/image-grid/README.md). 커뮤니티 플러그인 업데이트로 Vault 로컬 패치가 덮어써지지 않도록 주의한다.
