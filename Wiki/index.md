@@ -20,7 +20,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | 공통 개발 환경 (Orca·Obsidian) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) · [Image Grid 캡션](projects/development-tooling.md#2026-12-01-obsidian-image-grid-캡션-호환성) | 2026-12-01 |
 | Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 개선·확장 마스터 플랜](knowledge/SHK-0003.md) | 2026-11-27 |
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
-| 백엔드 학습 (Java·Spring·JPA·Security) | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [Board REST 기본기 우선](decisions/BLR-0017.md) · [Board 작업 분담](decisions/BLR-0015.md) · [Spring 학습 형식](decisions/BLR-0016.md) · [운영 가이드](knowledge/BLK-0003.md) | 2026-11-25 |
+| 백엔드 학습 (Java·Spring·JPA·Security) | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [Board 도메인 확장·채용 요건](decisions/BLR-0020.md) · [Board 시스템 설계·장애 학습](decisions/BLR-0019.md) · [Board 3일 집중 Slice 학습](decisions/BLR-0018.md) · [Board REST 기본기 우선](decisions/BLR-0017.md) · [Board 작업 분담](decisions/BLR-0015.md) · [Spring 학습 형식](decisions/BLR-0016.md) · [운영 가이드](knowledge/BLK-0003.md) | 2026-12-03 |
 | 통합 백엔드 학습 연구실 (백엔드·시스템 설계·RAG) | [PRJ-BACKEND-SYSTEMS-LAB](projects/backend-systems-lab.md) · [6개 독립 앱](decisions/BSL-0001.md) · [학습 범위·교재 우선순위](decisions/BSL-0003.md) · [교재 장기 계획](decisions/BSL-0002.md) · [학습 맵](knowledge/BSK-0001.md) · [진행 기록](journal/backend-systems-lab/2026-11.md) | 2026-11-19 |
 | 물류 모듈 상세 학습 (통합 저장소의 첫 독립 앱) | [PRJ-LOGISTICS-LEARNING](projects/logistics-learning.md) · [도메인·기록 결정](decisions/LGR-0001.md) · [학습 로드맵 초안](knowledge/LGK-0001.md) · [진척 기록](journal/logistics-learning/2026-11.md) | 2026-11-19 |
 | AgentLab (Spring AI / Agent study) | [PRJ-AGENTLAB](projects/agentlab.md) | 2026-11-05 |
@@ -362,6 +362,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 - [Wiki/schema.md](schema.md): canonical frontmatter / relation ID contract
 - [GitHub PR evidence inbox](inbox/README.md): untrusted automated capture and promotion steps
 - [Merged PR candidate queue](inbox/merged-pr-candidates.md): auto-generated candidate snapshot (may be empty before first run)
+- [2026-12 변경 이력](history/2026-12.md)
 - [2026-11 history](history/2026-11.md): change-log; not a chat transcript
 - [PawCycle historical decision inventory](history/pawcycle-historical-decision-inventory-2026-11-03.md): verified backfills and unresolved candidate decisions
 - [PawCycle complete PR/Issue source ledger](history/pawcycle-source-ledger/README.md): all #1–#501 sources indexed; **not yet comprehensively reviewed**
@@ -540,6 +541,9 @@ UTC 승인/STOP/재승인, F07 query-only, lease 범위 종료, 최종 HEAD revi
 | [BLR-0015](decisions/BLR-0015.md) | accepted | Large-scale Board 1단계: 사용자는 main 코드, AI는 테스트·스크립트·측정 도구 작성 | backend-learning |
 | [BLR-0016](decisions/BLR-0016.md) | accepted | Spring 학습을 구조화된 정리·문제 해결·점진적 코드 개선 중심으로 전환 | backend-learning |
 | [BLR-0017](decisions/BLR-0017.md) | accepted | Large-scale Board는 REST API 기초 완성 후 필요성과 실험을 근거로 고급 설계 도입 | backend-learning |
+| [BLR-0018](decisions/BLR-0018.md) | accepted | Large-scale Board 3일 집중 구현·Slice 완성 코드·과잉 방어 방지 및 점진적 설계 | backend-learning |
+| [BLR-0019](decisions/BLR-0019.md) | accepted | Large-scale Board의 Spring·JPA·Security 기본기, 시스템 설계·장애 실험 및 후속 Batch 학습 | backend-learning |
+| [BLR-0020](decisions/BLR-0020.md) | accepted | Large-scale Board 도메인 확장과 신입~3년차 채용 요건 기반 학습 | backend-learning |
 | [BSL-0001](decisions/BSL-0001.md) | accepted | 6개 도메인의 독립 실행 Spring Boot 앱을 단일 학습 저장소에 구성 | backend-systems-lab |
 | [BSL-0002](decisions/BSL-0002.md) | accepted | 시스템 설계 교재 1·2권을 같은 저장소의 별도 설계 트랙으로 운영 | backend-systems-lab |
 | [BSL-0003](decisions/BSL-0003.md) | accepted | 백엔드·시스템 설계·RAG 중심 학습 및 교재 1·2권 후순위 | backend-systems-lab |
