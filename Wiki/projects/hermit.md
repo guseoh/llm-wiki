@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2026-11-27
+updated_at: 2026-12-05
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -12,6 +12,12 @@ sources:
   - https://github.com/guseoh/hermit/commit/dc07cb3
   - https://github.com/guseoh/hermit/commit/b12629b
   - https://github.com/guseoh/hermit/blob/b12629b/docs/design/hermit-master-plan.md
+  - https://github.com/guseoh/hermit/blob/e893b27b975f4695cac6865ca533669eb8b43850/docs/handoff.md
+  - https://github.com/guseoh/hermit/blob/e893b27b975f4695cac6865ca533669eb8b43850/main.cjs
+  - https://github.com/guseoh/hermit/blob/e893b27b975f4695cac6865ca533669eb8b43850/renderer.js
+  - https://github.com/guseoh/hermit/blob/e893b27b975f4695cac6865ca533669eb8b43850/workspace.js
+  - https://github.com/guseoh/hermit/blob/e893b27b975f4695cac6865ca533669eb8b43850/panels.js
+  - https://github.com/guseoh/hermit/blob/e893b27b975f4695cac6865ca533669eb8b43850/renderer/agents/orchestrator.mjs
 depends_on: []
 supersedes: []
 related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003]
@@ -19,7 +25,19 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003]
 
 # Hermit (Windows 에이전트 IDE)
 
-## 현재 상태 (2026-11-27)
+## 현재 상태 (2026-12-04)
+
+> **후속 사용자 기준:** 사용자가 제공한 2026-12-04 재설계 문서를 이후 검토의 우선 기준으로 삼는다. 핵심 방향은 프로젝트/작업 중심에서 터미널 중심으로 전환하고 기존 실행 모델과 저장소를 재사용하며 Electron을 유지하는 것이다. 앞선 독립 Daemon·Tauri·세션 분리 제안은 현행 계획의 필수 범위가 아니므로 참고 후보로만 취급한다. 문서 전체 및 비공개 세부 사항은 중앙 Wiki에 복제하지 않는다. 구현 완료와 실측은 원본 작업 브랜치에서 별도 확인한다.
+
+- 기준 소스: [Hermit main 커밋 e893b27](https://github.com/guseoh/hermit/commit/e893b27b975f4695cac6865ca533669eb8b43850); 주요 실행·UI 파일 및 인수인계 문서 부분 정적 검토.
+- **현행 제품은 Terminal-first**: 11월 30일~12월 1일 UI 개편 기록(PR #6)과 현재 `workspace.js`는 자체 채팅 UI 제거, Codex·Claude Code·agy 실제 TUI 사용, Claude session ID와 Codex thread ID 재개를 명시한다. `codex-host.cjs`는 사용량 조회용이다. README의 과거 채팅 설명은 현행 코드와 불일치한다.
+- `panels.js`는 통합 분할 트리 및 탭 모델, `renderer/core/pty-bridge.mjs`는 명시적 대상 터미널 붙여넣기, `renderer/agents/orchestrator.mjs`는 Hook 및 Handoff 기반 다단계 파이프라인을 이미 제공한다. 신규 기능으로 다시 계획하지 않는다.
+- `main.cjs`는 Pane ID로 PTY를 소유하고 출력을 IPC로 즉시 전달하며 창이 실제 닫힐 때 세션을 종료한다. 트레이 숨김은 실제 종료와 다르다. `renderer.js`의 Pane 제거는 PTY 종료 요청과 연결된다. 대량 출력·재연결·메모리 위험은 후보이며 런타임에서 재현하지 않았다.
+- 인수인계 문서상 배포 기준 v0.1.15, 패키지 파일 표기 0.1.2. 인수인계 문서의 166개 테스트 통과 및 11월 29일 성능 수치는 과거 보고이며 이번 작업에서 다시 실행하지 않았다.
+- **다음 구조 변경 제안(미확정):** 기존 Terminal-first 및 단일 분할 트리 유지, PTY Session과 View 식별자 분리, 출력 큐·흐름 제어, 명시적인 attach/detach/terminate 계약, 기존 orchestration의 런타임 책임 분리. 독립 Daemon 및 Tauri 전환은 측정과 PoC 이후 판단한다. 상세 외부 구현 대조는 [SHK-0003](../knowledge/SHK-0003.md)의 12월 4일 보충 기록 참조.
+- 이번 작업에서 구현 변경, 설치, 테스트, 성능 측정, 출시를 수행하지 않았다. 과거 개선안의 현재 완료 여부는 소스별 검증이 필요하며 아래 11월 27일 기록을 최신 미해결 목록으로 해석하지 않는다.
+
+## 과거 상태 (2026-11-27)
 
 - **저장소 및 기준 버전:** 공개 저장소 [guseoh/hermit](https://github.com/guseoh/hermit) 기준 커밋 `dc07cb3`(배포본 v0.1.7, `package.json` 로컬 버전 표기는 `0.1.2`이며 CI에서 동적 계산)의 전체 코드를 심층 검토하고, 개선·확장 마스터 플랜을 [docs/design/hermit-master-plan.md](https://github.com/guseoh/hermit/blob/b12629b/docs/design/hermit-master-plan.md)(커밋 `b12629b`)로 `main`에 반영했다.
 - **확인된 구현 범위:** Electron 45 기반 프레임워크·번들러 없는 바닐라 구조(`node-pty`, `@xterm/xterm` 6, `electron-updater`, 지연 로드 TipTap 3) 위에 공용 Codex App Server 멀티플렉싱(`codex-host.cjs`), 지속 Claude Code stream-json 세션(`claude.cjs`), Named Pipe TUI 훅(`agent-hooks.cjs`), Git worktree 격리·임시 인덱스 기반 체크포인트(`checkpoints.cjs`), PowerShell 5.1 OSC 777 명령 결과 구조화(`prompt.ps1`), 통합 WorkArea 탭/분할(`panels.js`), Orca 기반 단색 디자인 시스템(`styles.css`)이 구현되어 있다.
@@ -35,9 +53,9 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003]
 
 - **Windows PowerShell 5.1 · 초경량 메모리 · 로컬 BYOS CLI 원칙:** 클라우드 VM·SSH 원격 호스트·모바일 앱·Slack 봇·Monaco 에디터·다국어 i18n·플러그인 마켓 등은 범위 밖으로 제외한다.
 - **패키징 및 데이터 호환:** `node-pty`와 `.ps1` 스크립트 제약으로 `asar: false`를 사용하며, 앱 데이터 경로(`%APPDATA%\powershell-workbench`)와 `appId`는 기존 설치본 호환을 위해 유지한다.
-- **즉시 정비 필요한 코드 결함(소스 확인):** 공용 Codex 세션에서 `turn/completed` 시 타 스레드 대기 승인이 초기화되는 버그(`agent.cjs:176-180`), `changes.cjs:588`의 실제 `0x00` NUL 바이트, Claude 프로세스 트리 미정리(`claude.cjs`), Claude TUI 복귀 시 대화 미동기화, 체크포인트 되돌리기 취소 중 턴 시작 경합, 매초 `localStorage` 전체 직렬화(`renderer.js:26-35`), 3,757줄 단일 전역 `workspace.js` 구조가 확인되었다.
+- **11월 27일 당시 코드 결함(현재 재검증 필요):** 공용 Codex 세션에서 `turn/completed` 시 타 스레드 대기 승인이 초기화되는 버그(`agent.cjs:176-180`), `changes.cjs:588`의 실제 `0x00` NUL 바이트, Claude 프로세스 트리 미정리(`claude.cjs`), Claude TUI 복귀 시 대화 미동기화, 체크포인트 되돌리기 취소 중 턴 시작 경합, 매초 `localStorage` 전체 직렬화(`renderer.js:26-35`), 3,757줄 단일 전역 `workspace.js` 구조가 확인되었다.
 
-## 미해결 질문과 다음 작업
+## 당시 미해결 질문과 다음 작업 (2026-11-27)
 
 - **Q1 (터미널 모델 통합):** 작업 하단 접이식 터미널(또는 에디터 분할 탭) 1원화 + 플로팅 단축키 보조 유지 vs 2트랙 유지(중복 버튼 3곳 정리).
 - **Q2 (Worktree 환경 자동화):** `.worktreeinclude` 파일 복사 + Windows 디렉터리 정션(`node_modules`) 선택 공유 도입 여부.
@@ -45,7 +63,16 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003]
 - **Q4 (착수 우선순위):** Stage A(치명 버그·성능·즉시 체감 UX) 선행 여부.
 - **Q5 (Google Antigravity 연동 범위):** 벤치마크 UX 패턴 선별 도입에 더해 `agy` CLI를 3번째 에이전트 프로바이더로 연동할지 여부.
 
-## 근거와 검증 범위
+## 11월 27일 당시 근거와 검증 범위
 
 - **소스 검증 완료:** `guseoh/hermit` 커밋 `dc07cb3`의 메인·프리로드·렌더러·PowerShell·스타일·문서(`docs/handoff.md`, `docs/history.md`, `docs/STYLEGUIDE.md`, `docs/design/`) 전수 정독 및 `changes.cjs` NUL 바이트(588행) 직접 확인. 문서 커밋 `b12629b`의 `main` 반영 확인.
 - **미검증:** 이번 분석·문서화 과정에서 Hermit 앱 실행, `npm test`, `node test/ui-smoke.cjs`, 자동 업데이트 및 실제 Codex·Claude·`agy` CLI 호출은 새로 실행하지 않았다.
+
+## 2026-12-05 — 터미널 중심 재설계 배포 후 점검
+
+기준: [main 6dce2c0](https://github.com/guseoh/hermit/commit/6dce2c0369e403cf595ebff16660290e4127faac), [개편 PR #17](https://github.com/guseoh/hermit/pull/17), [CI 경로 수정 PR #18](https://github.com/guseoh/hermit/pull/18). 기준 e893b27 이후 29개 커밋이며 두 PR 병합 및 해당 main의 Release 실행 #27 성공을 확인했다. 워크플로 버전 계산상 v0.1.29이다. 실제 설치 파일·사용자 PC는 독립 확인하지 않았다.
+
+- 구현 확인: 공통 터미널 표시 모델의 네 상태 축, 터미널 중심 목록, 탭 배치 프리셋 및 최대화, 출력 펌프와 ACK 흐름 제어, WebGL 해제, 청크 기반 사용량 집계, 업데이트 정보, 구조화 인계 및 파이프라인 저장/복원, 외부 PowerShell 상태 조회. 기존 독립 Daemon·전면 프레임워크 전환은 필수 범위가 아니다.
+- 실제 기본 패널 단축키는 Alt+1/Alt+2이며 기존 Ctrl+B/Ctrl+L 제안과 다르다. 이는 소스에서 확인한 구현 상태이지 별도 사용자 정책 변경을 확정하는 기록이 아니다.
+- 검증 범위: 병합 PR에서 단위 테스트 255개 및 UI 스모크 통과를 보고했다. 실제 CLI 전체 파이프라인, 실제 재시작 복원, Zellij 실기는 미확인이라고 명시했다. 정적 분석에서 기능 완성도와 동작 보장을 구분한다.
+- 후속 후보(미확정): 붙여넣기와 자동 제출 간 확인 가능한 경계, 병렬 결과 선택과 실제 반영 증거 연결, 파이프라인 저장 오류 및 이벤트 중복 처리, 터미널 목록의 안정적인 키 기반 부분 갱신, 프로젝트 경로 정규화, 외부 제어 권한·ACL 검증, Windows IME·대량 출력·업데이트 중 작업 보존 실기. 상세 재사용 원리는 [SHK-0003](../knowledge/SHK-0003.md)의 후속 절 참조.
