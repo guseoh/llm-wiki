@@ -4,7 +4,7 @@ type: project
 project: csforge
 status: active
 created_at: 2026-11-03
-updated_at: 2026-11-27
+updated_at: 2026-12-03
 evidence_level: source-verified
 capture_mode: full
 sources:
@@ -83,3 +83,7 @@ related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-000
 
 ## Evidence and verification limits
 GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #3 rechecked 2026-11-08; older project context remains sourced to 2026-11-03. The #298 evidence now also covers Testcontainers isolated full-pack import/reimport and mocked-API Chromium actual React Reader routes, plus real Spring Concept GET with the isolated DB; it does not verify a single live frontend-to-DB environment, authenticated production Reader, actual production DB/digest or cloud-control-plane state. CI success does not prove production canonical DB alignment.
+
+## 2026-12-03 공개 학습 흐름 검토
+
+공개 홈·Java 영역·개념 본문을 확인했다. 인증 화면과 모바일의 확인 범위, dev에 병합된 UI 변경, 후속 제안은 [화면 검토 기록](../journal/csforge/2026-12-03-public-learning-ux.md)에 정리했다.

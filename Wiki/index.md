@@ -345,6 +345,8 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 
 ## CSForge 통합 검증 기록
 
+- [공개 학습 화면과 문제 풀이 흐름 검토](journal/csforge/2026-12-03-public-learning-ux.md) · 2026-12-03
+
 - [15개 학습 영역 도식 QA와 격리 PostgreSQL 검증](journal/csforge/2026-11-25-visual-qa.md) · 2026-11-25
 
 ## Cross-project learning
