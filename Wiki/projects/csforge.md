@@ -138,3 +138,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-06 — 직접 구현 전환 및 Phase 5 첫 Slice
 
 [CSF-0009](../decisions/CSF-0009.md)에 따라 ChatGPT 직접 구현으로 전환했다. #365는 Draft/Open, main 5d69f141로 유지한다. [Issue #366](https://github.com/guseoh/csforge/issues/366) 생성, [Draft PR #367](https://github.com/guseoh/csforge/pull/367) HEAD a39ef84a에 배포 identity 조회의 5초 timeout·single-flight·검증된 SHA만 상태 반영·online 재확인·UNKNOWN local 요청 생략 및 Vitest 회귀 추가. 기존 PWA 저장/업데이트 계약 유지. 최신 CI 조회 시 Repository Validation 진행 중/Visual QA 대기, 독립 테스트 실행 및 실제 배포 전환 미검증. Phase 5 첫 Slice이며 #365 승인/병합 후 통합 검증 필요.
+
+## 2026-12-06 Phase 5 후속 구현
+
+[PR #367](https://github.com/guseoh/csforge/pull/367) HEAD aa89cfef, CI 회귀 교정, PWA activation/reload 저장 보호 및 native SW 등록, HTTP read timeout/retry 정책 추가. [12월 Journal](../journal/csforge/2026-12.md)에 실패 및 근거를 기록했다. 최신 CI 진행 중, 실제 브라우저/원본 장애 검증은 남아 있다. #365와 #367 미병합.
