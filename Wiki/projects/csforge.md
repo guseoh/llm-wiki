@@ -142,3 +142,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-06 Phase 5 후속 구현
 
 [PR #367](https://github.com/guseoh/csforge/pull/367) HEAD aa89cfef, CI 회귀 교정, PWA activation/reload 저장 보호 및 native SW 등록, HTTP read timeout/retry 정책 추가. [12월 Journal](../journal/csforge/2026-12.md)에 실패 및 근거를 기록했다. 최신 CI 진행 중, 실제 브라우저/원본 장애 검증은 남아 있다. #365와 #367 미병합.
+
+## Phase 5 브라우저 복구 검증 착수
+
+[PR #367](https://github.com/guseoh/csforge/pull/367) HEAD 7eceef85. Vite 환경 타입 회귀 교정 및 실제 base/head SHA의 PWA 전환·Note/Quiz 복구 harness 추가. [12월 Journal](../journal/csforge/2026-12.md)에 CI 실패와 검증 한계 기록. 최신 CI 진행 중, 원본 미병합.
