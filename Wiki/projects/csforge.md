@@ -102,3 +102,9 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-06 Phase 0~1 PR 재검토
 
 [PR #359](https://github.com/guseoh/csforge/pull/359)의 HEAD [0908a4ee](https://github.com/guseoh/csforge/commit/0908a4eece5cdf44f4ac5ce8bfac0a4a85c48026)에서 인증 경계 개선·세션 신선도·공통 401·generation 및 저장 초안 복구를 확인했다. 이전 P1/P2 수정과 CI 성공, 합성 측정 원본 재집계 결과는 [12월 작업 기록](../journal/csforge/2026-12.md)에 보존했다. 병합 권장 상태이나 Draft이며 실제 운영 및 병합은 미확인/미완료다. 사용자 승인 후 병합·운영 확인을 진행하고 Phase 2는 별도로 결정한다. 전체 완료 후 강의 원칙은 유지한다.
+
+## 2026-12-06 — Phase 0~1 병합 및 Phase 2 착수 결정
+
+사용자 승인 후 [CSForge PR #359](https://github.com/guseoh/csforge/pull/359)의 HEAD 0908a4ee와 base/main c6d108cf, 최신 CI 성공 및 리뷰 스레드를 재확인하고 Draft 해제 및 squash merge했다. 병합 커밋 [d399d166](https://github.com/guseoh/csforge/commit/d399d16627f839a14a2d23ea71efea5fd27de21f)이 main에 존재함을 확인했다. Vercel 커밋 상태 success를 확인했으나 실제 운영 브라우저 진입·OAuth·서버 지연은 독립 검증하지 않았다.
+
+[Phase 2 Issue #360](https://github.com/guseoh/csforge/issues/360)을 생성했다. 공개 읽기 API의 ETag/304, 보안·캐시 키 격리, 실험용 CDN HIT/MISS 및 원본 비용 측정이 범위다. 성공한 공개 응답만 명시적으로 허용하며 긍정 TTL 공유 캐시는 격리 실험에서만 활성화하고 운영 적용은 Phase 3 정합성/게시 철회 계약 이후 검토한다. SpaCsrfTokenRequestHandler의 eager csrfToken.get()에 따른 Set-Cookie 가능성을 검증한다. Redis/Kafka/SSR/신규 유료 인프라 제외. Codex 구현 및 PR 검증은 미착수/미확인 상태이며 강의는 전체 개선 완료 후 시작한다.
