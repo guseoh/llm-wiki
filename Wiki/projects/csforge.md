@@ -124,3 +124,9 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-06 Phase 3 리뷰
 
 [PR #363](https://github.com/guseoh/csforge/pull/363) HEAD d6a79cb8의 V22 DB trigger, revision ETag, REPEATABLE READ, CDN 철회 실험 및 CI를 검토했다. 304 SQL 5→1, 200 SQL 5→6, 전역 revision false miss와 trigger 쓰기 비용의 한계를 [12월 Journal](../journal/csforge/2026-12.md)에 보존했다. P1 없음/병합 권장이나 Draft/Open 및 운영 미검증. Phase 4는 병합 승인 이후 별도 설계. 운영 양의 TTL은 여전히 보류한다.
+
+## 2026-12-06 — Phase 3 병합 및 Phase 4 착수
+
+사용자 승인 후 [PR #363](https://github.com/guseoh/csforge/pull/363)의 HEAD d6a79cb8, base/main 94aa65f5, 최신 CI·Vercel 성공과 리뷰 스레드 부재를 확인했다. Draft 해제 후 squash merge, [5d69f141](https://github.com/guseoh/csforge/commit/5d69f1413c0b00114c51e0bb54b7d61fbca5ab71) main 반영 및 [Issue #362](https://github.com/guseoh/csforge/issues/362) Closed 확인. 병합 커밋 Vercel status success, Cloud Run/V22 운영 migration 및 실제 API smoke는 미확인.
+
+[Phase 4 Issue #364](https://github.com/guseoh/csforge/issues/364)를 생성했다. 기존 SessionPage는 인증 결과를 기다린 뒤 공개 Reader를 마운트하며 이후 공개 API를 조회한다. 비교군 A 기존 Phase 3 CSR, B 공개 데이터 선조회 CSR, C 대표 공개 Concept의 요청 시 HTML SSR/hydration. 렌더링 이득과 waterfall 제거 이득을 분리한다. 현재 React/Vite/TanStack Router/Query 기반 manual SSR과 TanStack Start selective SSR을 비교하며 전체 migration은 승인하지 않았다. 기존 public Reader/Markdown/도식·CSS 재사용, 요청별 router/QueryClient, 서버 공개 REST만 사용, 개인 데이터·쿠키 직렬화 금지, 인증 후 기존 개인 CSR 전환. SSG/ISR은 비교 설계이며 제한 실험 선택 가능. 기본 운영 CSR 유지, pilot HTML no-store, 양의 TTL 및 운영 SSG/ISR 금지. JSON ETag를 HTML validator와 혼동하지 않는다. 게시 철회 404/원본 실패·PWA·OAuth·라우팅·hydrate·local-first 회귀 및 동일 환경의 성능·서버 비용 검증을 계약에 포함했다. SSR 미채택도 유효한 실험 결론이다. 현재 구현은 Codex 착수 전, Phase 5~6 및 전체 완료 후 ChatGPT 강의는 후속 상태다.
