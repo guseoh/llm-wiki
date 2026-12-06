@@ -120,3 +120,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 [Phase 3 Issue #362](https://github.com/guseoh/csforge/issues/362)를 생성했다. 공개 표현 의존성 감사, 전역 public content revision 후보, Import와 동일 트랜잭션에서 버전 갱신, 일관된 snapshot의 early conditional GET, no-op/rollback/동시 읽기·쓰기, 게시 철회 및 cache invalidation 실험이 범위다. 버전은 Git SHA·contentKey와 구분하며 representation version 및 DB 복구 시 재사용 위험을 검토한다. 기존 ImportGuard·checkpoint·개인 이력 보호를 유지한다. ContentSyncService의 outer transaction과 bootstrap의 배치별 commit은 서로 다른 경계다. 단순 AFTER_COMMIT 이벤트는 내구성 있는 전달이 아니며 DB/CDN 원자적 commit이나 purge의 즉시 전파를 가정하지 않는다.
 
 현재 코드 및 문서에 근거한 설계 후보이지 구현 결과가 아니다. 전역 revision의 무효화 범위 및 200 경로 추가 비용과 304 절감량을 실측하여 채택 여부를 결정한다. 운영 positive TTL·purge·부하 실험, Redis/Kafka/Outbox 런타임, SSR/SSG/ISR은 제외한다. 게시 철회 요구가 해결되지 않으면 max-age=0,must-revalidate 유지. Phase 2 집계 문서 보완 포함. Codex 구현·검증 후 PR 검토 예정이며 전체 개선 완료 후 강의 진행 원칙은 유지한다.
+
+## 2026-12-06 Phase 3 리뷰
+
+[PR #363](https://github.com/guseoh/csforge/pull/363) HEAD d6a79cb8의 V22 DB trigger, revision ETag, REPEATABLE READ, CDN 철회 실험 및 CI를 검토했다. 304 SQL 5→1, 200 SQL 5→6, 전역 revision false miss와 trigger 쓰기 비용의 한계를 [12월 Journal](../journal/csforge/2026-12.md)에 보존했다. P1 없음/병합 권장이나 Draft/Open 및 운영 미검증. Phase 4는 병합 승인 이후 별도 설계. 운영 양의 TTL은 여전히 보류한다.
