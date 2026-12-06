@@ -112,3 +112,11 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-06 Phase 2 리뷰
 
 [PR #361](https://github.com/guseoh/csforge/pull/361)의 HEAD ecd1c91a를 검토했다. 공개 GET 3개 Shallow ETag/304, 캐시·CSRF 격리 및 합성 Vercel TTL 실험을 확인했다. 본문 전송량 감소와 Hibernate SQL 유지, 실험 한계 및 P2 집계 명확화는 [12월 작업 기록](../journal/csforge/2026-12.md)에 보존했다. P1 없음, 병합 권장, Draft/Open 상태이며 운영 검증·병합은 미완료. Phase 3 정합성 계약 확정 이전에 운영 양의 공유 TTL을 켜지 않는다.
+
+## 2026-12-06 — Phase 2 병합 및 Phase 3 착수
+
+사용자 승인 후 [PR #361](https://github.com/guseoh/csforge/pull/361)의 HEAD ecd1c91a, base/main d399d166, 최신 CI·Vercel 성공 및 미해결 리뷰 스레드 부재를 확인하고 Draft 해제 후 squash merge했다. 병합 커밋 [94aa65f5](https://github.com/guseoh/csforge/commit/94aa65f5246882e6c6eef91256e06330f6a2b962)이 main에 존재하며 [Issue #360](https://github.com/guseoh/csforge/issues/360)은 Closed다. 병합 SHA의 Vercel 상태는 success이나 백엔드 배포 및 운영 브라우저/API 검증은 별도 미확인이다.
+
+[Phase 3 Issue #362](https://github.com/guseoh/csforge/issues/362)를 생성했다. 공개 표현 의존성 감사, 전역 public content revision 후보, Import와 동일 트랜잭션에서 버전 갱신, 일관된 snapshot의 early conditional GET, no-op/rollback/동시 읽기·쓰기, 게시 철회 및 cache invalidation 실험이 범위다. 버전은 Git SHA·contentKey와 구분하며 representation version 및 DB 복구 시 재사용 위험을 검토한다. 기존 ImportGuard·checkpoint·개인 이력 보호를 유지한다. ContentSyncService의 outer transaction과 bootstrap의 배치별 commit은 서로 다른 경계다. 단순 AFTER_COMMIT 이벤트는 내구성 있는 전달이 아니며 DB/CDN 원자적 commit이나 purge의 즉시 전파를 가정하지 않는다.
+
+현재 코드 및 문서에 근거한 설계 후보이지 구현 결과가 아니다. 전역 revision의 무효화 범위 및 200 경로 추가 비용과 304 절감량을 실측하여 채택 여부를 결정한다. 운영 positive TTL·purge·부하 실험, Redis/Kafka/Outbox 런타임, SSR/SSG/ISR은 제외한다. 게시 철회 요구가 해결되지 않으면 max-age=0,must-revalidate 유지. Phase 2 집계 문서 보완 포함. Codex 구현·검증 후 PR 검토 예정이며 전체 개선 완료 후 강의 진행 원칙은 유지한다.
