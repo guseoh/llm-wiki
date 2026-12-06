@@ -25,7 +25,7 @@ sources:
   - https://github.com/guseoh/csforge/blob/main/.github/workflows/content-sync.yml
 depends_on: []
 supersedes: []
-related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-0007, CSK-0001, CSF-0008]
+related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-0007, CSK-0001, CSF-0008, CSF-0009]
 ---
 # CSForge — source-verified project snapshot
 
@@ -62,7 +62,7 @@ related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-000
 - 후속 권장 순서: 기존 refactor 보존 → 별도 통합 브랜치에서 main 충돌 해결 및 #304 회귀 테스트 검토 → 최종 SHA의 전체 QA·격리 Import → 새 통합 PR. #292·#278·#300은 미완료 유지. 새 PR 생성, 병합, 운영 APPLY는 이번 작업에 포함하지 않았다.
 
 ## Accepted decisions
-- [CSF-0008](../decisions/CSF-0008.md): Codex로 승인된 개선 작업을 진행하고 전체 완료 이후 ChatGPT와 시스템 디자인·아키텍처를 개념부터 원리·이유·코드·트레이드오프까지 강의식으로 학습한다. 외부 강의 수강은 전제로 하지 않는다.
+- [CSF-0009](../decisions/CSF-0009.md): 남은 아키텍처 개선 작업은 ChatGPT가 직접 구현·검증·PR 관리. 전체 완료 후 강의식 학습 계약은 [CSF-0008](../decisions/CSF-0008.md)에서 승계한다.
 - [CSF-0007](../decisions/CSF-0007.md): 콘텐츠 개수 테스트는 고정값 대신 콘텐츠 선언에서 기대값을 계산하고, 정본 근거가 없는 값은 하한선으로 둔다.
 - [CSF-0005](../decisions/CSF-0005.md): build and review N-01–N-05 together without serial user approval checkpoints.
 - [CSF-0004](../decisions/CSF-0004.md): prioritize five compact Network diagram units beginning with N-01.
@@ -134,3 +134,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-06 Phase 4 리뷰
 
 [PR #365](https://github.com/guseoh/csforge/pull/365) HEAD a01ba903, A/B/C 280건 재집계, manual SSR 격리·공개 데이터 보호·revision 철회 및 CI 검토. ADR은 기본 CSR 유지, 선조회 CSR 후속 후보, 운영 SSR 보류이며 리뷰어 동의(병합 승인 전). Phase 3 main Cloud Run 배포/readiness는 성공 확인, 운영 validator smoke는 작성자 원본. 세부 실측과 실패·복구 및 후속 P2는 [12월 Journal](../journal/csforge/2026-12.md). P1 없음/병합 권장, Draft/Open. Phase 5 안정성 및 Phase 6 벤치마크는 이후 별도 설계.
+
+## 2026-12-06 — 직접 구현 전환 및 Phase 5 첫 Slice
+
+[CSF-0009](../decisions/CSF-0009.md)에 따라 ChatGPT 직접 구현으로 전환했다. #365는 Draft/Open, main 5d69f141로 유지한다. [Issue #366](https://github.com/guseoh/csforge/issues/366) 생성, [Draft PR #367](https://github.com/guseoh/csforge/pull/367) HEAD a39ef84a에 배포 identity 조회의 5초 timeout·single-flight·검증된 SHA만 상태 반영·online 재확인·UNKNOWN local 요청 생략 및 Vitest 회귀 추가. 기존 PWA 저장/업데이트 계약 유지. 최신 CI 조회 시 Repository Validation 진행 중/Visual QA 대기, 독립 테스트 실행 및 실제 배포 전환 미검증. Phase 5 첫 Slice이며 #365 승인/병합 후 통합 검증 필요.
