@@ -158,3 +158,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## Phase 5 PWA 통과 및 후속 복구
 
 #367 8d2e193b 전체 CI·6개 PWA 시나리오 성공. 17c620e8 Lazy Chunk 자동 reload 방어 및 8개 PWA 시나리오 성공. 최신 4d4b180f 다중 탭 복구 구현·검증 추가. [12월 Journal](../journal/csforge/2026-12.md)에 근거와 한계 기록. 최신 CI 진행 중, #367 미병합.
+
+## Phase 5 API 및 DB 장애 복구 검증
+
+#367 4d4b180f 전체 CI와 PWA 10개 성공, 75ba29b2 실제 Chromium HTTP/인증 장애 포함 18개 성공. 최종 378f6bf3에 격리 PostgreSQL 연결 장애·generation 복구 테스트 추가. [12월 Journal](../journal/csforge/2026-12.md)에 원본 시간·검증 한계 기록. 최신 전체 CI 및 DB 결과 미확인, 미병합.
