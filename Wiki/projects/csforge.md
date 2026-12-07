@@ -174,3 +174,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-07 Phase 6 첫 실측 성공 및 후속 검증
 
 #369 d4f14de0 전체 CI, browser 80건/origin 363건 성공. e46f6da1에 실제 browser raw/집계, Revision write·lock·WAL, 공통 원본 Reader cold/warm, daily audit 비교 추가. [12월 Journal](../journal/csforge/2026-12.md) 참조. 최신 47751715978 실행 중, 최종 ADR 미확정·미병합. Phase 5 main 배포/readiness CI 성공, 직접 운영 smoke 미확인.
+
+## Phase 6 Revision 쓰기·Reader 실측
+
+#369 e46f6da1에서 write 66건/Reader 80건 성공, daily 역사적 기준선 한도 위반 실패. 4dd3a1dd에 기존 위반과 신규 회귀를 구분하는 gate 및 write/origin raw 보존. [12월 Journal](../journal/csforge/2026-12.md) 참조. 최신 CI 및 최종 ADR 미완료.
