@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2026-12-05
+updated_at: 2026-12-07
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -18,9 +18,21 @@ sources:
   - https://github.com/guseoh/hermit/blob/e893b27b975f4695cac6865ca533669eb8b43850/workspace.js
   - https://github.com/guseoh/hermit/blob/e893b27b975f4695cac6865ca533669eb8b43850/panels.js
   - https://github.com/guseoh/hermit/blob/e893b27b975f4695cac6865ca533669eb8b43850/renderer/agents/orchestrator.mjs
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/renderer/agents/orchestrator.mjs
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/renderer/views/approval-dock.mjs
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/renderer/core/composer-queue.mjs
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/renderer/views/composer-dock.mjs
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/renderer/views/chat-tab.mjs
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/renderer/views/agent-usage.mjs
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/renderer/core/statusbar-config.mjs
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/workspace.js
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/palette.js
+  - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/main/handoff-context.cjs
+  - https://github.com/guseoh/hermit/pull/31
+  - https://github.com/guseoh/hermit/pull/27
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -76,3 +88,15 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003]
 - 실제 기본 패널 단축키는 Alt+1/Alt+2이며 기존 Ctrl+B/Ctrl+L 제안과 다르다. 이는 소스에서 확인한 구현 상태이지 별도 사용자 정책 변경을 확정하는 기록이 아니다.
 - 검증 범위: 병합 PR에서 단위 테스트 255개 및 UI 스모크 통과를 보고했다. 실제 CLI 전체 파이프라인, 실제 재시작 복원, Zellij 실기는 미확인이라고 명시했다. 정적 분석에서 기능 완성도와 동작 보장을 구분한다.
 - 후속 후보(미확정): 붙여넣기와 자동 제출 간 확인 가능한 경계, 병렬 결과 선택과 실제 반영 증거 연결, 파이프라인 저장 오류 및 이벤트 중복 처리, 터미널 목록의 안정적인 키 기반 부분 갱신, 프로젝트 경로 정규화, 외부 제어 권한·ACL 검증, Windows IME·대량 출력·업데이트 중 작업 보존 실기. 상세 재사용 원리는 [SHK-0003](../knowledge/SHK-0003.md)의 후속 절 참조.
+
+## 2026-12-07 — OMH 비교 재검토와 V2 범위
+
+- 최신 기준 [Hermit main 59712bf](https://github.com/guseoh/hermit/commit/59712bf060192dbd8aac59339d2d8dec827c8500), [PR #31](https://github.com/guseoh/hermit/pull/31), [v0.1.46](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.46). 위의 채팅 제거 이력은 과거 상태이며 M3에서 Claude·Codex 네이티브 채팅과 터미널 양방향 전환이 다시 도입됐다.
+- 현재 구현: Spaces 트리/우선순위·상태 필터·셸 숨김, 통합 팔레트, 칸반, 분할과 레이아웃 프리셋, 글로벌 승인, 스마트 컴포저/큐, 체크포인트, CLI/Skill 진단, Worktree hooks, localhost 미리보기, 기존 파이프라인·역할·경쟁형 병렬·지문 기반 검증·전달 확인. 신규 구현으로 중복 계획하지 않는다.
+- 사용자 확정: [SHD-0002](../decisions/SHD-0002.md) — 푸터 사용량 디자인과 표시·설정 유지. V1 U19 제외.
+- 남은 제안: P0 승인 구분·큐 전송 실패/불명 복구, P1 협업형 DAG 및 실행 계약/Evidence, 역할 정책, P2 Issue 기반 실행 및 제한적 UI 개선. 기존 Wiki/Handoff 활용 우선. 별도 기억 저장소와 프레임워크 변경 제외 후보. 상세 근거와 Phase 0~6은 [SHK-0003의 후속 기록](../knowledge/SHK-0003.md#2026-12-07--oh-my-hermes-비교-및-v2-중복-제거).
+- Release CI 성공과 PR #31 테스트 322/322 보고를 확인했다. 소스 정적 검토만 수행했으며 V2 구현, 실제 Windows 실행 및 최신 전체 CLI 검증은 미수행이다. 기존 과거 기록은 이력으로 보존한다.
+
+## 2026-12-07 — 기술 글 주제 추출
+
+- Hermit·OMH 비교에서 출발한 [독립 기술 블로그 글 주제 51개](../knowledge/SHK-0004.md)를 별도 기록했다. 사용자는 연재가 아닌 독립 글 작성 방식을 확정했다. 우선 추천 15개와 DAG 첫 글 목차는 제안이며 실제 글 작성 및 발행은 미확인이다. 프로젝트 구현 계획과 분리한다.

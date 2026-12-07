@@ -4,10 +4,11 @@ type: project
 project: csforge
 status: active
 created_at: 2026-11-03
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 evidence_level: source-verified
 capture_mode: full
 sources:
+  - https://github.com/guseoh/csforge/commit/536668229e6540ef39539a23c0d5c153448c8687
   - https://github.com/guseoh/csforge/commit/c6d108cff8224c531d5d82e148ef35d9055075e0
   - https://github.com/guseoh/csforge/pull/344
   - https://github.com/guseoh/csforge/actions/runs/45946929715
@@ -25,9 +26,12 @@ sources:
   - https://github.com/guseoh/csforge/blob/main/.github/workflows/content-sync.yml
 depends_on: []
 supersedes: []
-related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-0007, CSK-0001, CSF-0008, CSF-0009]
+related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-0007, CSK-0001, CSF-0008, CSF-0009, CSF-0010]
 ---
-# CSForge — source-verified project snapshot
+# CSForge — 검증된 프로젝트 현황
+
+## 최신 상태 (2026-12-07)
+Phase 0~6 아키텍처 개선 전체 병합 완료. main `53666822`, #369 merged / #368 closed. [최종 결정 CSF-0010](../decisions/CSF-0010.md), [후속 기존 성능 부채 #370](https://github.com/guseoh/csforge/issues/370) open. 최신 PR CI 성공, 병합 후 운영 배포·실제 smoke 미확인. 다음 작업은 [CSF-0009](../decisions/CSF-0009.md)에 따른 강의식 학습이다. 이전 기록은 각 시점 상태로 보존한다.
 
 ## Current state (latest merge checks 2026-11-09; earlier entries noted separately)
 - **2026-12-06 소스 확인:** 최신 main [c6d108c](https://github.com/guseoh/csforge/commit/c6d108cff8224c531d5d82e148ef35d9055075e0) 기준 AuthGate가 세션 확인 중 AppShell 전체를 차단하는 원인을 확인했다. 운영 배포 SHA·응답 지연 원인·성능은 미측정이다. [초기 진입 및 Hybrid Rendering 설계 분석](../knowledge/CSK-0001.md)을 참고한다. 후속 Phase 0~1은 아래 PR #359 검토 기록을 따른다. 공개 캐싱 및 선택적 Hybrid Rendering은 아직 도입되지 않았다.
