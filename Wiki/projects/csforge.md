@@ -170,3 +170,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-07 Phase 5 병합 및 Phase 6 착수
 
 #367 squash merge main 2998f6ab, #366 closed, 최종 전체 CI·18개 browser scenario 성공. #368 및 Draft #369 d4f14de0에 고정 SHA 종합 실측 harness 추가. [12월 Journal](../journal/csforge/2026-12.md) 참조. Phase 6 측정 및 ADR 미완료, 운영 smoke 미확인. Wiki PR은 별도 검토 대상.
+
+## 2026-12-07 Phase 6 첫 실측 성공 및 후속 검증
+
+#369 d4f14de0 전체 CI, browser 80건/origin 363건 성공. e46f6da1에 실제 browser raw/집계, Revision write·lock·WAL, 공통 원본 Reader cold/warm, daily audit 비교 추가. [12월 Journal](../journal/csforge/2026-12.md) 참조. 최신 47751715978 실행 중, 최종 ADR 미확정·미병합. Phase 5 main 배포/readiness CI 성공, 직접 운영 smoke 미확인.
