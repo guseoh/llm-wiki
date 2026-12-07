@@ -154,3 +154,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## Phase 5 PWA 자동 저장 테스트 교정
 
 #367 HEAD 8d2e193b. 5888ef16 PWA QA의 실패 screenshot에서 초안 복원·저장됨을 확인, 자동 저장보다 먼저 장애를 해제한 테스트 순서를 교정했다. [12월 Journal](../journal/csforge/2026-12.md)에 근거와 검증 한계 기록. 최신 CI 미확인, 미병합.
+
+## Phase 5 PWA 통과 및 후속 복구
+
+#367 8d2e193b 전체 CI·6개 PWA 시나리오 성공. 17c620e8 Lazy Chunk 자동 reload 방어 및 8개 PWA 시나리오 성공. 최신 4d4b180f 다중 탭 복구 구현·검증 추가. [12월 Journal](../journal/csforge/2026-12.md)에 근거와 한계 기록. 최신 CI 진행 중, #367 미병합.
