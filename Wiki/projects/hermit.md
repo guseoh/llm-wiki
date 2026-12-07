@@ -32,7 +32,7 @@ sources:
   - https://github.com/guseoh/hermit/pull/27
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -96,3 +96,7 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002]
 - 사용자 확정: [SHD-0002](../decisions/SHD-0002.md) — 푸터 사용량 디자인과 표시·설정 유지. V1 U19 제외.
 - 남은 제안: P0 승인 구분·큐 전송 실패/불명 복구, P1 협업형 DAG 및 실행 계약/Evidence, 역할 정책, P2 Issue 기반 실행 및 제한적 UI 개선. 기존 Wiki/Handoff 활용 우선. 별도 기억 저장소와 프레임워크 변경 제외 후보. 상세 근거와 Phase 0~6은 [SHK-0003의 후속 기록](../knowledge/SHK-0003.md#2026-12-07--oh-my-hermes-비교-및-v2-중복-제거).
 - Release CI 성공과 PR #31 테스트 322/322 보고를 확인했다. 소스 정적 검토만 수행했으며 V2 구현, 실제 Windows 실행 및 최신 전체 CLI 검증은 미수행이다. 기존 과거 기록은 이력으로 보존한다.
+
+## 2026-12-07 — 기술 글 주제 추출
+
+- Hermit·OMH 비교에서 출발한 [독립 기술 블로그 글 주제 51개](../knowledge/SHK-0004.md)를 별도 기록했다. 사용자는 연재가 아닌 독립 글 작성 방식을 확정했다. 우선 추천 15개와 DAG 첫 글 목차는 제안이며 실제 글 작성 및 발행은 미확인이다. 프로젝트 구현 계획과 분리한다.
