@@ -150,3 +150,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-07 Phase 4 병합 및 Phase 5 통합
 
 #365 squash merge main 0bf08811, #364 closed. #367 HEAD 5888ef16에서 최신 main 통합 및 실패한 PWA QA의 모달 클릭 경계 교정. [12월 Journal](../journal/csforge/2026-12.md)에 실제 실패 증거와 미검증 범위 기록. #367 미병합, Phase 5 미완료.
+
+## Phase 5 PWA 자동 저장 테스트 교정
+
+#367 HEAD 8d2e193b. 5888ef16 PWA QA의 실패 screenshot에서 초안 복원·저장됨을 확인, 자동 저장보다 먼저 장애를 해제한 테스트 순서를 교정했다. [12월 Journal](../journal/csforge/2026-12.md)에 근거와 검증 한계 기록. 최신 CI 미확인, 미병합.
