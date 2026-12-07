@@ -162,3 +162,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## Phase 5 API 및 DB 장애 복구 검증
 
 #367 4d4b180f 전체 CI와 PWA 10개 성공, 75ba29b2 실제 Chromium HTTP/인증 장애 포함 18개 성공. 최종 378f6bf3에 격리 PostgreSQL 연결 장애·generation 복구 테스트 추가. [12월 Journal](../journal/csforge/2026-12.md)에 원본 시간·검증 한계 기록. 최신 전체 CI 및 DB 결과 미확인, 미병합.
+
+## Phase 5 DB 장애 주입 교정
+
+#367 378f6bf3 PWA/API·Visual·Vercel 성공, Backend tests 1개 실패. 879847c3에서 postgres maintenance 연결과 대상 DB 세션 종료 검증으로 교정. [12월 Journal](../journal/csforge/2026-12.md)에 원인·수정·미검증 범위 기록. 최종 CI 미확인, 미병합.
