@@ -146,3 +146,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## Phase 5 브라우저 복구 검증 착수
 
 [PR #367](https://github.com/guseoh/csforge/pull/367) HEAD 7eceef85. Vite 환경 타입 회귀 교정 및 실제 base/head SHA의 PWA 전환·Note/Quiz 복구 harness 추가. [12월 Journal](../journal/csforge/2026-12.md)에 CI 실패와 검증 한계 기록. 최신 CI 진행 중, 원본 미병합.
+
+## 2026-12-07 Phase 4 병합 및 Phase 5 통합
+
+#365 squash merge main 0bf08811, #364 closed. #367 HEAD 5888ef16에서 최신 main 통합 및 실패한 PWA QA의 모달 클릭 경계 교정. [12월 Journal](../journal/csforge/2026-12.md)에 실제 실패 증거와 미검증 범위 기록. #367 미병합, Phase 5 미완료.
