@@ -166,3 +166,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## Phase 5 DB 장애 주입 교정
 
 #367 378f6bf3 PWA/API·Visual·Vercel 성공, Backend tests 1개 실패. 879847c3에서 postgres maintenance 연결과 대상 DB 세션 종료 검증으로 교정. [12월 Journal](../journal/csforge/2026-12.md)에 원인·수정·미검증 범위 기록. 최종 CI 미확인, 미병합.
+
+## 2026-12-07 Phase 5 병합 및 Phase 6 착수
+
+#367 squash merge main 2998f6ab, #366 closed, 최종 전체 CI·18개 browser scenario 성공. #368 및 Draft #369 d4f14de0에 고정 SHA 종합 실측 harness 추가. [12월 Journal](../journal/csforge/2026-12.md) 참조. Phase 6 측정 및 ADR 미완료, 운영 smoke 미확인. Wiki PR은 별도 검토 대상.
