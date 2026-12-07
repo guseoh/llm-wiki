@@ -178,3 +178,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## Phase 6 Revision 쓰기·Reader 실측
 
 #369 e46f6da1에서 write 66건/Reader 80건 성공, daily 역사적 기준선 한도 위반 실패. 4dd3a1dd에 기존 위반과 신규 회귀를 구분하는 gate 및 write/origin raw 보존. [12월 Journal](../journal/csforge/2026-12.md) 참조. 최신 CI 및 최종 ADR 미완료.
+
+## Phase 6 종합 실측 완료 및 ADR 후보
+
+#369 4dd3a1dd 전체 CI 성공, Daily 26조건 신규 SQL 회귀 0. 기존 Quiz result/Review budget 위반 등 #370으로 후속 추적. 0f0aeab0에 실측 원본·ADR·누락 검출 보강. [12월 Journal](../journal/csforge/2026-12.md) 참조. 최신 전체 CI와 병합 승인 대기, #369 미병합. 운영 측정의 한계 및 강의 시작 조건 유지.
