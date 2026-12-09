@@ -18,13 +18,13 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | --- | --- | --- |
 | LLM Wiki 자체 | [PRJ-LLM-WIKI](projects/llm-wiki.md) · [PR 병합 후 브랜치 정리](decisions/WIKI-0004.md) · [Obsidian 연동](decisions/WIKI-0007.md) | 2026-11-27 |
 | 공통 개발 환경 (Orca·Obsidian) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) · [Image Grid 캡션](projects/development-tooling.md#2026-12-01-obsidian-image-grid-캡션-호환성) | 2026-12-01 |
-| Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) | 2026-12-05 |
+| Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) · [푸터 사용량 보존](decisions/SHD-0002.md) · [독립 기술 글 주제 51개](knowledge/SHK-0004.md) | 2026-12-07 |
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
-| 백엔드 학습 (Java·Spring·JPA·Security) | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [Board 도메인 확장·채용 요건](decisions/BLR-0020.md) · [Board 시스템 설계·장애 학습](decisions/BLR-0019.md) · [Board 3일 집중 Slice 학습](decisions/BLR-0018.md) · [Board REST 기본기 우선](decisions/BLR-0017.md) · [Board 작업 분담](decisions/BLR-0015.md) · [Spring 학습 형식](decisions/BLR-0016.md) · [운영 가이드](knowledge/BLK-0003.md) | 2026-12-03 |
+| 백엔드 학습 (Java·Spring·JPA·Security) | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [개념 학습 절충안](decisions/BLR-0022.md) · [이전 핵심·구현 우선 학습](decisions/BLR-0021.md) · [Board 도메인 확장·채용 요건](decisions/BLR-0020.md) · [Board 시스템 설계·장애 학습](decisions/BLR-0019.md) · [Board 3일 집중 Slice 학습](decisions/BLR-0018.md) · [Board REST 기본기 우선](decisions/BLR-0017.md) · [Board 작업 분담](decisions/BLR-0015.md) · [Spring 학습 형식](decisions/BLR-0016.md) · [운영 가이드](knowledge/BLK-0003.md) | 2026-12-08 |
 | 통합 백엔드 학습 연구실 (백엔드·시스템 설계·RAG) | [PRJ-BACKEND-SYSTEMS-LAB](projects/backend-systems-lab.md) · [6개 독립 앱](decisions/BSL-0001.md) · [학습 범위·교재 우선순위](decisions/BSL-0003.md) · [교재 장기 계획](decisions/BSL-0002.md) · [학습 맵](knowledge/BSK-0001.md) · [진행 기록](journal/backend-systems-lab/2026-11.md) | 2026-11-19 |
 | 물류 모듈 상세 학습 (통합 저장소의 첫 독립 앱) | [PRJ-LOGISTICS-LEARNING](projects/logistics-learning.md) · [도메인·기록 결정](decisions/LGR-0001.md) · [학습 로드맵 초안](knowledge/LGK-0001.md) · [진척 기록](journal/logistics-learning/2026-11.md) | 2026-11-19 |
 | AgentLab (Spring AI / Agent study) | [PRJ-AGENTLAB](projects/agentlab.md) | 2026-11-05 |
-| CSForge | [PRJ-CSFORGE](projects/csforge.md) · [#295 종료 및 통합 작업 보존](journal/csforge/2026-11.md#2026-11-26--pr-295-종료-및-통합-작업-보존) · [콘텐츠 일괄 release·배포·동기화 (#344)](https://github.com/guseoh/csforge/pull/344) · [Network audit blocked (#299)](https://github.com/guseoh/csforge/pull/299) · [Production sync failure (#300)](https://github.com/guseoh/csforge/issues/300) | 2026-11-27 |
+| CSForge | [PRJ-CSFORGE](projects/csforge.md) · [완료 후 강의식 시스템 설계 학습](decisions/CSF-0008.md) · [초기 진입·Hybrid Rendering 설계](knowledge/CSK-0001.md) · [#295 종료 및 통합 작업 보존](journal/csforge/2026-11.md#2026-11-26--pr-295-종료-및-통합-작업-보존) · [콘텐츠 일괄 release·배포·동기화 (#344)](https://github.com/guseoh/csforge/pull/344) · [Network audit blocked (#299)](https://github.com/guseoh/csforge/pull/299) · [Production sync failure (#300)](https://github.com/guseoh/csforge/issues/300) | 2026-12-06 |
 | Dark Todo Planner | [PRJ-DARK-TODO](projects/dark-todo.md) · [Windows 전용 배포·자동 업데이트](decisions/DTD-0009.md) · [CI/CD 경량화·배포 및 의존성 관리](decisions/DTD-0010.md) · [최신 확인 Windows 릴리스 v0.3.6](https://github.com/guseoh/dark-todo-planner/releases/tag/tern-v0.3.6) · [운영 안정화 PR #180](https://github.com/guseoh/dark-todo-planner/pull/180) · [이전 데스크톱 우선 결정](decisions/DTD-0006.md) · [이전 웹/PWA 정책](decisions/DTD-0004.md) · [메모·낙서장 통합 편집기](decisions/DTD-0005.md) · [오늘 작업 공간](decisions/DTD-0008.md) | 2026-11-24 |
 | PawCycle Commerce | [PRJ-PAWCYCLE](projects/pawcycle.md) · [기술 포트폴리오 템플릿 V1](decisions/PWC-0147.md) · [V11 해체 분석 집중](decisions/PWC-0146.md) · [프로젝트 교재화·병렬 트랙·설계 토론](decisions/PWC-0145.md) · [로드맵 개편 전 남은 작업](journal/pawcycle/2026-11.md#2026-11-27-pawcycle-로드맵-개편-전-남은-작업) · [Wiki 기본 위임·하네스 정비](decisions/PWC-0144.md) · [AWS·RDS 시간제 운영 결정](decisions/PWC-0143.md) · [세션 인수인계 11/18](journal/pawcycle/2026-11-18-session-handoff.md) · [3단계 저장소 범위 완료](journal/pawcycle/2026-11.md#2026-11-18-pawcycle-3단계-운영-배포-계약-확장과-저장소-범위-완료) · [2단계 종료·3단계 R3·R4·R11](journal/pawcycle/2026-11.md#2026-11-17-pawcycle-2단계-종료와-3단계-r3r4r11-저장소-반영) · [병렬 트랙 3개 병합](journal/pawcycle/2026-11.md#2026-11-17-pawcycle-병렬-트랙-3개-병합) · [결제 실패 복구와 SKU 재입고 알림 설계](journal/pawcycle/2026-11-17-design-queue.md) · [로컬 장애 리허설 결과](journal/pawcycle/2026-11.md#2026-11-17-pawcycle-2단계-로컬-장애-리허설-결과) · [리허설 착수 전 계획](journal/pawcycle/2026-11.md#2026-11-17-다음-작업-계획-2단계-로컬-장애-리허설과-알림-전달-검증) · [2단계 장애 관측 구현](journal/pawcycle/2026-11.md#2026-11-17-pawcycle-2단계-장애-관측-구현) · [1단계 정합성 착수](journal/pawcycle/2026-11.md#2026-11-15-pawcycle-1단계-정합성-착수) · [0단계 정리 마무리](journal/pawcycle/2026-11.md#2026-11-14-pawcycle-0단계-정리-마무리) · [문서 분류·학습 노트 이동](journal/pawcycle/2026-11.md#2026-11-14-pawcycle-문서-분류와-pr-학습-노트-이동) · [고도화 설계 검토](journal/pawcycle/2026-11.md#2026-11-14-pawcycle-고도화-설계-구체화) · [AI 도입·운영·성능 검토](journal/pawcycle/2026-11.md#2026-11-13-pawcycle-ai-도입과-시스템-고도화-검토) · [로컬 A1 감시 11/16](journal/pawcycle/2026-11.md#2026-11-16-oci-a1-로컬-용량-감시-타임아웃-개선과-복구-관찰) · [A1 로그 잠금 종료 진단](journal/pawcycle/2026-11.md#2026-11-16-oci-a1-로컬-감시-로그-파일-잠금으로-인한-종료-원인-확인) | 2026-11-27 |
 | DevPedia (설계 중심 기록·직접 구현/Codex 가이드 우선) | [PRJ-DEVPEDIA](projects/devpedia.md) | 2026-11-21 |
@@ -35,6 +35,9 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | ID | State | Decision | Project |
 | --- | --- | --- | --- |
 | [SHD-0001](decisions/SHD-0001.md) | accepted | 개발 작업 도구를 Orca로 통일 | shared |
+| [SHD-0002](decisions/SHD-0002.md) | accepted | Hermit 푸터 사용량 바 현행 디자인·설정 보존 | shared |
+| [SHD-0003](decisions/SHD-0003.md) | accepted | 기술 자체 구현·비교 실험 단일 연구 저장소 | shared |
+| [SHD-0004](decisions/SHD-0004.md) | accepted | 초기 연구 Java 고정 및 교재 학습 독립 운영 | shared |
 | [WIKI-0001](decisions/WIKI-0001.md) | accepted | Separate AI Wiki from Study | llm-wiki |
 | [WIKI-0002](decisions/WIKI-0002.md) | accepted | Existing GitHub Markdown as common source | llm-wiki |
 | [WIKI-0003](decisions/WIKI-0003.md) | accepted | PawCycle AI Project Memory: exhaustive source dispositions and continuous capture | llm-wiki |
@@ -49,6 +52,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [CSF-0004](decisions/CSF-0004.md) | accepted | Network Pilot Pack: five concept-sized diagram units beginning with TCP handshake | csforge |
 | [CSF-0005](decisions/CSF-0005.md) | accepted | Complete Network N-01–N-05 together, then consolidate QA without per-diagram approvals | csforge |
 | [CSF-0007](decisions/CSF-0007.md) | accepted | 콘텐츠 개수 테스트는 고정값 대신 콘텐츠 선언에서 계산 | csforge |
+| [CSF-0008](decisions/CSF-0008.md) | accepted | 전체 개선 완료 후 ChatGPT와 강의식 시스템 디자인·아키텍처 학습 | csforge |
 | [DTD-0001](decisions/DTD-0001.md) | accepted | Neutral content-first UI | dark-todo |
 | [DTD-0002](decisions/DTD-0002.md) | accepted | Remove Inbox UI without deleting legacy data | dark-todo |
 | [DTD-0003](decisions/DTD-0003.md) | accepted | Today reorder and compact Calendar detail | dark-todo |
@@ -72,7 +76,9 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [BLR-0009](decisions/BLR-0009.md) | accepted | Select Spring Core/Boot concepts from PDFs for proportional backend-focused study; full redesign pending | backend-learning |
 | [BLR-0010](decisions/BLR-0010.md) | accepted | Approve the 7-track 34-unit Spring curriculum and restart at unit 01 | backend-learning |
 | [BLR-0011](decisions/BLR-0011.md) | accepted | Explain project reverse engineering for backend job seekers | backend-learning |
-| [BLR-0012](decisions/BLR-0012.md) | accepted | Java·Spring 재시작 및 JPA·Security 별도 학습: 핵심 이해와 선택적 정리 | backend-learning |
+| [BLR-0022](decisions/BLR-0022.md) | accepted | 설명 품질 유지·범위 제한·질문 기반 심화의 절충안 | backend-learning |
+| [BLR-0021](decisions/BLR-0021.md) | superseded | 핵심·구현 우선 개념 학습 및 질문 기반 선택적 심화 | backend-learning |
+| [BLR-0012](decisions/BLR-0012.md) | superseded | Java·Spring 재시작 및 JPA·Security 별도 학습: 핵심 이해와 선택적 정리 | backend-learning |
 | [AGT-0001](decisions/AGT-0001.md) | accepted | AgentLab: backend-focused Agent fundamentals and 13-stage roadmap | agentlab |
 | [AGT-0002](decisions/AGT-0002.md) | accepted | AgentLab stage-bounded, theory-rich, evidence-aware teaching | agentlab |
 | [PWC-0003](decisions/PWC-0003.md) | accepted | First MVP: narrow SKU subscription scope | pawcycle |
@@ -195,6 +201,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 
 | ID | Status | Knowledge | Project |
 | --- | --- | --- | --- |
+| [CSK-0001](knowledge/CSK-0001.md) | draft | CSForge 초기 진입 UX와 Hybrid Rendering — 백엔드·시스템 설계 분석 | csforge |
 | [PWK-0001](knowledge/PWK-0001.md) | published | PawCycle 전체 시스템·아키텍처·설계 이력·운영 리버스 엔지니어링 가이드 (2026-11-05) | pawcycle |
 | [PWK-0007](knowledge/PWK-0007.md) | published | PawCycle 4단계 G-2 학습 노트 — 혼합 부하 측정 도구와 1만 기준선(설계·코드·리뷰 7건·질문) | pawcycle |
 | [PWK-0008](knowledge/PWK-0008.md) | draft | Java/Spring 백엔드 이력서·포트폴리오 통합 설계 검토 | pawcycle |
@@ -209,7 +216,8 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [BLK-0003](knowledge/BLK-0003.md) | published | Java·Spring·JPA·Security 학습 재시작과 핵심 이해 중심 운영 가이드 | backend-learning |
 | [SHK-0001](knowledge/SHK-0001.md) | published | AWS Emulator: API fidelity, security boundaries, AI-agent validation loops (2026-11-13) | shared |
 | [SHK-0002](knowledge/SHK-0002.md) | published | Obsidian Vault 안정화·성능 실측, 설정 정리·플러그인 업데이트, 시작 화면 저장본 깨짐 원인과 CSS 보정 (2026-11-27) | shared |
-| [SHK-0003](knowledge/SHK-0003.md) | published | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (12월 4일 터미널 기반 ADE 후속 검토 포함) | shared |
+| [SHK-0003](knowledge/SHK-0003.md) | published | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (12월 7일 OMH 비교 및 V2 재검토 포함) | shared |
+| [SHK-0004](knowledge/SHK-0004.md) | draft | 독립 기술 블로그 글 주제 51개 및 우선 작성 후보 | shared |
 | [GRK-0001](knowledge/GRK-0001.md) | draft | 한국어 개인 블로그·공식 자료·교양서 분야별 읽을거리 후보(매회 검증 필요) | general-reading |
 
 ## Lesson index
@@ -541,7 +549,7 @@ UTC 승인/STOP/재승인, F07 query-only, lease 범위 종료, 최종 HEAD revi
 | [BLR-0013](decisions/BLR-0013.md) | accepted | 예제 중심 아키텍처 학습 및 공개 8섹션 커리큘럼 | [#35](https://github.com/guseoh/cs/pull/35), [#36](https://github.com/guseoh/cs/pull/36) |
 | [BLR-0014](decisions/BLR-0014.md) | accepted | 채팅에 완성 코드 제공·사용자 로컬 작성, 어려운 기술은 힌트 우선, 사용자 최종 결정 | backend-learning |
 | [BLR-0015](decisions/BLR-0015.md) | accepted | Large-scale Board 1단계: 사용자는 main 코드, AI는 테스트·스크립트·측정 도구 작성 | backend-learning |
-| [BLR-0016](decisions/BLR-0016.md) | accepted | Spring 학습을 구조화된 정리·문제 해결·점진적 코드 개선 중심으로 전환 | backend-learning |
+| [BLR-0016](decisions/BLR-0016.md) | superseded | Spring 학습을 구조화된 정리·문제 해결·점진적 코드 개선 중심으로 전환 | backend-learning |
 | [BLR-0017](decisions/BLR-0017.md) | accepted | Large-scale Board는 REST API 기초 완성 후 필요성과 실험을 근거로 고급 설계 도입 | backend-learning |
 | [BLR-0018](decisions/BLR-0018.md) | accepted | Large-scale Board 3일 집중 구현·Slice 완성 코드·과잉 방어 방지 및 점진적 설계 | backend-learning |
 | [BLR-0019](decisions/BLR-0019.md) | accepted | Large-scale Board의 Spring·JPA·Security 기본기, 시스템 설계·장애 실험 및 후속 Batch 학습 | backend-learning |
