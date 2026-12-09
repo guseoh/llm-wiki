@@ -4,10 +4,11 @@ type: project
 project: csforge
 status: active
 created_at: 2026-11-03
-updated_at: 2026-12-06
+updated_at: 2026-12-07
 evidence_level: source-verified
 capture_mode: full
 sources:
+  - https://github.com/guseoh/csforge/commit/536668229e6540ef39539a23c0d5c153448c8687
   - https://github.com/guseoh/csforge/commit/c6d108cff8224c531d5d82e148ef35d9055075e0
   - https://github.com/guseoh/csforge/pull/344
   - https://github.com/guseoh/csforge/actions/runs/45946929715
@@ -25,12 +26,15 @@ sources:
   - https://github.com/guseoh/csforge/blob/main/.github/workflows/content-sync.yml
 depends_on: []
 supersedes: []
-related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-0007, CSK-0001, CSF-0008]
+related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-0007, CSK-0001, CSF-0008, CSF-0009, CSF-0010]
 ---
-# CSForge — source-verified project snapshot
+# CSForge — 검증된 프로젝트 현황
+
+## 최신 상태 (2026-12-07)
+Phase 0~6 아키텍처 개선 전체 병합 완료. main `53666822`, #369 merged / #368 closed. [최종 결정 CSF-0010](../decisions/CSF-0010.md), [후속 기존 성능 부채 #370](https://github.com/guseoh/csforge/issues/370) open. 최신 PR CI 성공, 병합 후 운영 배포·실제 smoke 미확인. 다음 작업은 [CSF-0009](../decisions/CSF-0009.md)에 따른 강의식 학습이다. 이전 기록은 각 시점 상태로 보존한다.
 
 ## Current state (latest merge checks 2026-11-09; earlier entries noted separately)
-- **2026-12-06 소스 확인:** 최신 main [c6d108c](https://github.com/guseoh/csforge/commit/c6d108cff8224c531d5d82e148ef35d9055075e0) 기준 AuthGate가 세션 확인 중 AppShell 전체를 차단하는 원인을 확인했다. 운영 배포 SHA·응답 지연 원인·성능은 미측정이다. [초기 진입 및 Hybrid Rendering 설계 분석](../knowledge/CSK-0001.md)을 참고한다. CSR 개선을 먼저 검증하고 공개 캐싱 및 선택적 Hybrid Rendering을 단계적으로 검토하는 제안이며 아직 승인·구현되지 않았다.
+- **2026-12-06 소스 확인:** 최신 main [c6d108c](https://github.com/guseoh/csforge/commit/c6d108cff8224c531d5d82e148ef35d9055075e0) 기준 AuthGate가 세션 확인 중 AppShell 전체를 차단하는 원인을 확인했다. 운영 배포 SHA·응답 지연 원인·성능은 미측정이다. [초기 진입 및 Hybrid Rendering 설계 분석](../knowledge/CSK-0001.md)을 참고한다. 후속 Phase 0~1은 아래 PR #359 검토 기록을 따른다. 공개 캐싱 및 선택적 Hybrid Rendering은 아직 도입되지 않았다.
 - **2026-11-27 최신 source-verified main:** [`0be6da81`](https://github.com/guseoh/csforge/commit/0be6da81037c123844ecea46b0025f811e0c9c55) — release [#344](https://github.com/guseoh/csforge/pull/344)로 퀴즈·복습 루프(#320)와 15개 영역 콘텐츠 확충(#321~#340, canonical 문항 2,549 → 3,176), 기준 개수 테스트 교정(#343·#346, [CSF-0007](../decisions/CSF-0007.md))을 반영했다. main push [Validation·Cloud Run 배포](https://github.com/guseoh/csforge/actions/runs/45946929715) 성공(리비전 `csforge-00132-zus` 100%), [운영 content-sync](https://github.com/guseoh/csforge/actions/runs/45947830785)의 4개 Job 실행 성공. **Job 내부 건수·운영 DB 실제 문항 수·배포 화면 사용 확인은 미확인**이다. 11-08 [#300](https://github.com/guseoh/csforge/issues/300) 실패 이후 자동 동기화는 3회 연속 성공했지만 #300의 원인 확정과는 별개다. [작업 기록](../journal/csforge/2026-11.md)
 - **2026-11-15 Database G1의 별도 검증 상태:** [Draft PR #301](https://github.com/guseoh/csforge/pull/301)은 Database 38개 Concept에서 17개 SVG를 작성했고 [격리 QA #43705932453](https://github.com/guseoh/csforge/actions/runs/43705932453)에서 PostgreSQL 16.4 Import/재import·Spring API·Frontend 테스트를 통과했습니다. Vercel Preview 배포 READY는 신규 canonical Markdown의 DB 동기화나 실제 Reader #122 화면을 증명하지 않습니다. 운영 DB·Neon 정합성·실배포 E2E는 그 시점 미확인입니다. [작업 기록](../journal/csforge/2026-11.md)을 참고합니다.
 - **2026-11-15 Network G1 refactor 선별 통합:** [PR #303](https://github.com/guseoh/csforge/pull/303)은 Network 53개 도식의 필수 연결만 옮기면서 Reference 메타데이터 충돌로 발생한 재import `UNCHANGED` 불일치를 교정했습니다. [CI #43706478668](https://github.com/guseoh/csforge/actions/runs/43706478668) PASS 및 `refactor` squash `8f01a8ba`는 해당 소스 브랜치 검증이며, G2 재개·운영 DB 동기화 및 Production 배포의 증거가 아닙니다. [CSF-0006](../decisions/CSF-0006.md)을 참고합니다.
@@ -62,7 +66,7 @@ related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-000
 - 후속 권장 순서: 기존 refactor 보존 → 별도 통합 브랜치에서 main 충돌 해결 및 #304 회귀 테스트 검토 → 최종 SHA의 전체 QA·격리 Import → 새 통합 PR. #292·#278·#300은 미완료 유지. 새 PR 생성, 병합, 운영 APPLY는 이번 작업에 포함하지 않았다.
 
 ## Accepted decisions
-- [CSF-0008](../decisions/CSF-0008.md): Codex로 승인된 개선 작업을 진행하고 전체 완료 이후 ChatGPT와 시스템 디자인·아키텍처를 개념부터 원리·이유·코드·트레이드오프까지 강의식으로 학습한다. 외부 강의 수강은 전제로 하지 않는다.
+- [CSF-0009](../decisions/CSF-0009.md): 남은 아키텍처 개선 작업은 ChatGPT가 직접 구현·검증·PR 관리. 전체 완료 후 강의식 학습 계약은 [CSF-0008](../decisions/CSF-0008.md)에서 승계한다.
 - [CSF-0007](../decisions/CSF-0007.md): 콘텐츠 개수 테스트는 고정값 대신 콘텐츠 선언에서 기대값을 계산하고, 정본 근거가 없는 값은 하한선으로 둔다.
 - [CSF-0005](../decisions/CSF-0005.md): build and review N-01–N-05 together without serial user approval checkpoints.
 - [CSF-0004](../decisions/CSF-0004.md): prioritize five compact Network diagram units beginning with N-01.
@@ -93,8 +97,92 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 
 ## 2026-12-06 초기 진입 및 렌더링 아키텍처 검토
 
-[CSK-0001](../knowledge/CSK-0001.md)에 CSR/SSR/SSG/ISR, 인증 경계, CDN·HTTP 캐시, Import 트랜잭션과 콘텐츠 revision, 장애·동시성·PWA, 성능 비교 및 단계별 실험 계획을 기록했다. 현재 다음 후보는 AuthGate 개선과 기준선 계측이며, 별도 도입 승인 전에는 프레임워크나 백엔드를 변경하지 않는다. [12월 작업 기록](../journal/csforge/2026-12.md)을 참고한다.
+[CSK-0001](../knowledge/CSK-0001.md)에 CSR/SSR/SSG/ISR, 인증 경계, CDN·HTTP 캐시, Import 트랜잭션과 콘텐츠 revision, 장애·동시성·PWA, 성능 비교 및 단계별 실험 계획을 기록했다. 당시 다음 후보는 AuthGate 개선과 기준선 계측이었으며, 별도 도입 승인 전에는 프레임워크나 백엔드를 변경하지 않는다. [12월 작업 기록](../journal/csforge/2026-12.md)을 참고한다.
 
 ## 2026-12-06 후속 강의 학습 결정
 
 [CSF-0008](../decisions/CSF-0008.md)에 학습 시점 및 방식, 역할 분담, 강의 목차 후보, 증거 보존 및 시작 조건을 확정 기록했다. 다음 단계는 Codex의 개선 PR 및 검증이며, 전체 작업 완료 전에는 강의 착수하지 않는다. 실제 완료된 범위를 확인하여 목차를 조정한다. 학습 정책 승인과 Hybrid Rendering 채택 승인은 별개다.
+
+## 2026-12-06 Phase 0~1 PR 재검토
+
+[PR #359](https://github.com/guseoh/csforge/pull/359)의 HEAD [0908a4ee](https://github.com/guseoh/csforge/commit/0908a4eece5cdf44f4ac5ce8bfac0a4a85c48026)에서 인증 경계 개선·세션 신선도·공통 401·generation 및 저장 초안 복구를 확인했다. 이전 P1/P2 수정과 CI 성공, 합성 측정 원본 재집계 결과는 [12월 작업 기록](../journal/csforge/2026-12.md)에 보존했다. 병합 권장 상태이나 Draft이며 실제 운영 및 병합은 미확인/미완료다. 사용자 승인 후 병합·운영 확인을 진행하고 Phase 2는 별도로 결정한다. 전체 완료 후 강의 원칙은 유지한다.
+
+## 2026-12-06 — Phase 0~1 병합 및 Phase 2 착수 결정
+
+사용자 승인 후 [CSForge PR #359](https://github.com/guseoh/csforge/pull/359)의 HEAD 0908a4ee와 base/main c6d108cf, 최신 CI 성공 및 리뷰 스레드를 재확인하고 Draft 해제 및 squash merge했다. 병합 커밋 [d399d166](https://github.com/guseoh/csforge/commit/d399d16627f839a14a2d23ea71efea5fd27de21f)이 main에 존재함을 확인했다. Vercel 커밋 상태 success를 확인했으나 실제 운영 브라우저 진입·OAuth·서버 지연은 독립 검증하지 않았다.
+
+[Phase 2 Issue #360](https://github.com/guseoh/csforge/issues/360)을 생성했다. 공개 읽기 API의 ETag/304, 보안·캐시 키 격리, 실험용 CDN HIT/MISS 및 원본 비용 측정이 범위다. 성공한 공개 응답만 명시적으로 허용하며 긍정 TTL 공유 캐시는 격리 실험에서만 활성화하고 운영 적용은 Phase 3 정합성/게시 철회 계약 이후 검토한다. SpaCsrfTokenRequestHandler의 eager csrfToken.get()에 따른 Set-Cookie 가능성을 검증한다. Redis/Kafka/SSR/신규 유료 인프라 제외. Codex 구현 및 PR 검증은 미착수/미확인 상태이며 강의는 전체 개선 완료 후 시작한다.
+
+## 2026-12-06 Phase 2 리뷰
+
+[PR #361](https://github.com/guseoh/csforge/pull/361)의 HEAD ecd1c91a를 검토했다. 공개 GET 3개 Shallow ETag/304, 캐시·CSRF 격리 및 합성 Vercel TTL 실험을 확인했다. 본문 전송량 감소와 Hibernate SQL 유지, 실험 한계 및 P2 집계 명확화는 [12월 작업 기록](../journal/csforge/2026-12.md)에 보존했다. P1 없음, 병합 권장, Draft/Open 상태이며 운영 검증·병합은 미완료. Phase 3 정합성 계약 확정 이전에 운영 양의 공유 TTL을 켜지 않는다.
+
+## 2026-12-06 — Phase 2 병합 및 Phase 3 착수
+
+사용자 승인 후 [PR #361](https://github.com/guseoh/csforge/pull/361)의 HEAD ecd1c91a, base/main d399d166, 최신 CI·Vercel 성공 및 미해결 리뷰 스레드 부재를 확인하고 Draft 해제 후 squash merge했다. 병합 커밋 [94aa65f5](https://github.com/guseoh/csforge/commit/94aa65f5246882e6c6eef91256e06330f6a2b962)이 main에 존재하며 [Issue #360](https://github.com/guseoh/csforge/issues/360)은 Closed다. 병합 SHA의 Vercel 상태는 success이나 백엔드 배포 및 운영 브라우저/API 검증은 별도 미확인이다.
+
+[Phase 3 Issue #362](https://github.com/guseoh/csforge/issues/362)를 생성했다. 공개 표현 의존성 감사, 전역 public content revision 후보, Import와 동일 트랜잭션에서 버전 갱신, 일관된 snapshot의 early conditional GET, no-op/rollback/동시 읽기·쓰기, 게시 철회 및 cache invalidation 실험이 범위다. 버전은 Git SHA·contentKey와 구분하며 representation version 및 DB 복구 시 재사용 위험을 검토한다. 기존 ImportGuard·checkpoint·개인 이력 보호를 유지한다. ContentSyncService의 outer transaction과 bootstrap의 배치별 commit은 서로 다른 경계다. 단순 AFTER_COMMIT 이벤트는 내구성 있는 전달이 아니며 DB/CDN 원자적 commit이나 purge의 즉시 전파를 가정하지 않는다.
+
+현재 코드 및 문서에 근거한 설계 후보이지 구현 결과가 아니다. 전역 revision의 무효화 범위 및 200 경로 추가 비용과 304 절감량을 실측하여 채택 여부를 결정한다. 운영 positive TTL·purge·부하 실험, Redis/Kafka/Outbox 런타임, SSR/SSG/ISR은 제외한다. 게시 철회 요구가 해결되지 않으면 max-age=0,must-revalidate 유지. Phase 2 집계 문서 보완 포함. Codex 구현·검증 후 PR 검토 예정이며 전체 개선 완료 후 강의 진행 원칙은 유지한다.
+
+## 2026-12-06 Phase 3 리뷰
+
+[PR #363](https://github.com/guseoh/csforge/pull/363) HEAD d6a79cb8의 V22 DB trigger, revision ETag, REPEATABLE READ, CDN 철회 실험 및 CI를 검토했다. 304 SQL 5→1, 200 SQL 5→6, 전역 revision false miss와 trigger 쓰기 비용의 한계를 [12월 Journal](../journal/csforge/2026-12.md)에 보존했다. P1 없음/병합 권장이나 Draft/Open 및 운영 미검증. Phase 4는 병합 승인 이후 별도 설계. 운영 양의 TTL은 여전히 보류한다.
+
+## 2026-12-06 — Phase 3 병합 및 Phase 4 착수
+
+사용자 승인 후 [PR #363](https://github.com/guseoh/csforge/pull/363)의 HEAD d6a79cb8, base/main 94aa65f5, 최신 CI·Vercel 성공과 리뷰 스레드 부재를 확인했다. Draft 해제 후 squash merge, [5d69f141](https://github.com/guseoh/csforge/commit/5d69f1413c0b00114c51e0bb54b7d61fbca5ab71) main 반영 및 [Issue #362](https://github.com/guseoh/csforge/issues/362) Closed 확인. 병합 커밋 Vercel status success, Cloud Run/V22 운영 migration 및 실제 API smoke는 미확인.
+
+[Phase 4 Issue #364](https://github.com/guseoh/csforge/issues/364)를 생성했다. 기존 SessionPage는 인증 결과를 기다린 뒤 공개 Reader를 마운트하며 이후 공개 API를 조회한다. 비교군 A 기존 Phase 3 CSR, B 공개 데이터 선조회 CSR, C 대표 공개 Concept의 요청 시 HTML SSR/hydration. 렌더링 이득과 waterfall 제거 이득을 분리한다. 현재 React/Vite/TanStack Router/Query 기반 manual SSR과 TanStack Start selective SSR을 비교하며 전체 migration은 승인하지 않았다. 기존 public Reader/Markdown/도식·CSS 재사용, 요청별 router/QueryClient, 서버 공개 REST만 사용, 개인 데이터·쿠키 직렬화 금지, 인증 후 기존 개인 CSR 전환. SSG/ISR은 비교 설계이며 제한 실험 선택 가능. 기본 운영 CSR 유지, pilot HTML no-store, 양의 TTL 및 운영 SSG/ISR 금지. JSON ETag를 HTML validator와 혼동하지 않는다. 게시 철회 404/원본 실패·PWA·OAuth·라우팅·hydrate·local-first 회귀 및 동일 환경의 성능·서버 비용 검증을 계약에 포함했다. SSR 미채택도 유효한 실험 결론이다. 현재 구현은 Codex 착수 전, Phase 5~6 및 전체 완료 후 ChatGPT 강의는 후속 상태다.
+
+## 2026-12-06 Phase 4 리뷰
+
+[PR #365](https://github.com/guseoh/csforge/pull/365) HEAD a01ba903, A/B/C 280건 재집계, manual SSR 격리·공개 데이터 보호·revision 철회 및 CI 검토. ADR은 기본 CSR 유지, 선조회 CSR 후속 후보, 운영 SSR 보류이며 리뷰어 동의(병합 승인 전). Phase 3 main Cloud Run 배포/readiness는 성공 확인, 운영 validator smoke는 작성자 원본. 세부 실측과 실패·복구 및 후속 P2는 [12월 Journal](../journal/csforge/2026-12.md). P1 없음/병합 권장, Draft/Open. Phase 5 안정성 및 Phase 6 벤치마크는 이후 별도 설계.
+
+## 2026-12-06 — 직접 구현 전환 및 Phase 5 첫 Slice
+
+[CSF-0009](../decisions/CSF-0009.md)에 따라 ChatGPT 직접 구현으로 전환했다. #365는 Draft/Open, main 5d69f141로 유지한다. [Issue #366](https://github.com/guseoh/csforge/issues/366) 생성, [Draft PR #367](https://github.com/guseoh/csforge/pull/367) HEAD a39ef84a에 배포 identity 조회의 5초 timeout·single-flight·검증된 SHA만 상태 반영·online 재확인·UNKNOWN local 요청 생략 및 Vitest 회귀 추가. 기존 PWA 저장/업데이트 계약 유지. 최신 CI 조회 시 Repository Validation 진행 중/Visual QA 대기, 독립 테스트 실행 및 실제 배포 전환 미검증. Phase 5 첫 Slice이며 #365 승인/병합 후 통합 검증 필요.
+
+## 2026-12-06 Phase 5 후속 구현
+
+[PR #367](https://github.com/guseoh/csforge/pull/367) HEAD aa89cfef, CI 회귀 교정, PWA activation/reload 저장 보호 및 native SW 등록, HTTP read timeout/retry 정책 추가. [12월 Journal](../journal/csforge/2026-12.md)에 실패 및 근거를 기록했다. 최신 CI 진행 중, 실제 브라우저/원본 장애 검증은 남아 있다. #365와 #367 미병합.
+
+## Phase 5 브라우저 복구 검증 착수
+
+[PR #367](https://github.com/guseoh/csforge/pull/367) HEAD 7eceef85. Vite 환경 타입 회귀 교정 및 실제 base/head SHA의 PWA 전환·Note/Quiz 복구 harness 추가. [12월 Journal](../journal/csforge/2026-12.md)에 CI 실패와 검증 한계 기록. 최신 CI 진행 중, 원본 미병합.
+
+## 2026-12-07 Phase 4 병합 및 Phase 5 통합
+
+#365 squash merge main 0bf08811, #364 closed. #367 HEAD 5888ef16에서 최신 main 통합 및 실패한 PWA QA의 모달 클릭 경계 교정. [12월 Journal](../journal/csforge/2026-12.md)에 실제 실패 증거와 미검증 범위 기록. #367 미병합, Phase 5 미완료.
+
+## Phase 5 PWA 자동 저장 테스트 교정
+
+#367 HEAD 8d2e193b. 5888ef16 PWA QA의 실패 screenshot에서 초안 복원·저장됨을 확인, 자동 저장보다 먼저 장애를 해제한 테스트 순서를 교정했다. [12월 Journal](../journal/csforge/2026-12.md)에 근거와 검증 한계 기록. 최신 CI 미확인, 미병합.
+
+## Phase 5 PWA 통과 및 후속 복구
+
+#367 8d2e193b 전체 CI·6개 PWA 시나리오 성공. 17c620e8 Lazy Chunk 자동 reload 방어 및 8개 PWA 시나리오 성공. 최신 4d4b180f 다중 탭 복구 구현·검증 추가. [12월 Journal](../journal/csforge/2026-12.md)에 근거와 한계 기록. 최신 CI 진행 중, #367 미병합.
+
+## Phase 5 API 및 DB 장애 복구 검증
+
+#367 4d4b180f 전체 CI와 PWA 10개 성공, 75ba29b2 실제 Chromium HTTP/인증 장애 포함 18개 성공. 최종 378f6bf3에 격리 PostgreSQL 연결 장애·generation 복구 테스트 추가. [12월 Journal](../journal/csforge/2026-12.md)에 원본 시간·검증 한계 기록. 최신 전체 CI 및 DB 결과 미확인, 미병합.
+
+## Phase 5 DB 장애 주입 교정
+
+#367 378f6bf3 PWA/API·Visual·Vercel 성공, Backend tests 1개 실패. 879847c3에서 postgres maintenance 연결과 대상 DB 세션 종료 검증으로 교정. [12월 Journal](../journal/csforge/2026-12.md)에 원인·수정·미검증 범위 기록. 최종 CI 미확인, 미병합.
+
+## 2026-12-07 Phase 5 병합 및 Phase 6 착수
+
+#367 squash merge main 2998f6ab, #366 closed, 최종 전체 CI·18개 browser scenario 성공. #368 및 Draft #369 d4f14de0에 고정 SHA 종합 실측 harness 추가. [12월 Journal](../journal/csforge/2026-12.md) 참조. Phase 6 측정 및 ADR 미완료, 운영 smoke 미확인. Wiki PR은 별도 검토 대상.
+
+## 2026-12-07 Phase 6 첫 실측 성공 및 후속 검증
+
+#369 d4f14de0 전체 CI, browser 80건/origin 363건 성공. e46f6da1에 실제 browser raw/집계, Revision write·lock·WAL, 공통 원본 Reader cold/warm, daily audit 비교 추가. [12월 Journal](../journal/csforge/2026-12.md) 참조. 최신 47751715978 실행 중, 최종 ADR 미확정·미병합. Phase 5 main 배포/readiness CI 성공, 직접 운영 smoke 미확인.
+
+## Phase 6 Revision 쓰기·Reader 실측
+
+#369 e46f6da1에서 write 66건/Reader 80건 성공, daily 역사적 기준선 한도 위반 실패. 4dd3a1dd에 기존 위반과 신규 회귀를 구분하는 gate 및 write/origin raw 보존. [12월 Journal](../journal/csforge/2026-12.md) 참조. 최신 CI 및 최종 ADR 미완료.
+
+## Phase 6 종합 실측 완료 및 ADR 후보
+
+#369 4dd3a1dd 전체 CI 성공, Daily 26조건 신규 SQL 회귀 0. 기존 Quiz result/Review budget 위반 등 #370으로 후속 추적. 0f0aeab0에 실측 원본·ADR·누락 검출 보강. [12월 Journal](../journal/csforge/2026-12.md) 참조. 최신 전체 CI와 병합 승인 대기, #369 미병합. 운영 측정의 한계 및 강의 시작 조건 유지.
