@@ -12,7 +12,7 @@
     "question": "Java Spring 재시작과 JPA Security 분리 학습 때 채택하지 않은 대안은?",
     "project": "backend-learning",
     "expected_id": "BLR-0012",
-    "status": "accepted",
+    "status": "superseded",
     "evidence": "채택하지 않은 대안"
   },
   {
@@ -97,5 +97,14 @@
     "evidence": "사용자에게 필요한 개념과 현재 상태, 대안, 트레이드오프를 충분히 설명하고 토론한 후 사용자 판단에 따라 구현한다",
     "source_url": "https://github.com/guseoh/pawcycle-commerce/pull/558",
     "supersedes": "PWC-0141"
+  },
+  {
+    "intent": "현재 개념 학습 절충안",
+    "question": "BLR-0021 이후 대체 결정인 현재 개념 학습 절충안과 참고 자료 및 선택적 심화 기준은?",
+    "project": "backend-learning",
+    "expected_id": "BLR-0022",
+    "status": "accepted",
+    "evidence": "추가 학습 주제는 이름만 제시하고 질문이나 필요가 생길 때 설명한다",
+    "supersedes": "BLR-0021"
   }
 ]
