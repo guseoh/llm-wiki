@@ -8,9 +8,10 @@ updated_at: 2026-12-14
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
-  - https://github.com/guseoh/large-scale-board/blob/main/README.md
-  - https://github.com/guseoh/large-scale-board/blob/main/docs/ROADMAP.md
-  - https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md
+  - https://github.com/guseoh/cs/blob/main/Wiki/decisions/BLR-0024.md
+  - https://github.com/guseoh/cs/blob/main/Wiki/knowledge/BLK-0002.md
+  - https://docs.spring.io/spring-framework/reference/
+  - https://docs.spring.io/spring-boot/reference/
 depends_on: []
 supersedes: []
 related_to: [BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
@@ -18,35 +19,38 @@ related_to: [BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-000
 
 # 백엔드 학습 — 프로젝트 공통 현황
 
-## 2026-12-14 — Spring 전용 학습 범위와 대규모 게시판 실습
+## 2026-12-14 — Spring 전용 학습 범위·이미지 활용 및 인수인계
 
-[확정 결정 BLR-0024](../decisions/BLR-0024.md)에 따라 이 학습 트랙은 김영한 Spring 7개 과정·34개 주제만 다룬다. 기존 34개 주제의 L1/L2 배정도 사용자 승인으로 확정했다. 모든 주제에서 L1(Practical Usage)을 확보하고 22개 주제는 L2(Design & Mechanism)까지 학습하며, L3(Internals & Research)는 후속 심화로 둔다. 기존 커리큘럼의 7과정·34주제·17개 우선 심화 순서는 유지한다.
+[확정 결정 BLR-0024](../decisions/BLR-0024.md)에 따라 이 학습 트랙은 김영한 Spring 7개 과정·34개 주제만 다룬다. 모든 주제에서 L1(Practical Usage)을 확보하고, 지정된 22개 주제는 L2(Design & Mechanism)까지 학습한다. L3(Internals & Research)는 후속 심화로 둔다. 기존 커리큘럼의 주제 순서와 17개 우선 심화 순서는 유지한다.
 
-별도 커머스 프로젝트나 새 Spring 학습 저장소를 만들지 않고, 실습 Output은 기존 [guseoh/large-scale-board](https://github.com/guseoh/large-scale-board)로 확정한다. Spring 이론은 기존 강의 PDF와 BLK-0002의 순서를 따라 학습하고, 실제 게시판 Slice에서 적용할 수 있는 Spring 개념은 직접 구현·테스트·요청 흐름으로 검증한다. 게시판에 자연스럽게 적용되지 않는 Spring 기능은 기능을 억지로 추가하지 않고 작은 독립 예제로 확인한다.
+새 채팅 세션에서 사용자가 김영한 Spring 7개 과정 전체가 포함된 로드맵 PDF를 업로드할 예정이다. 이 PDF를 강의 자료와 커리큘럼 페이지 매핑의 기본 원본으로 사용한다. 별도 PDF를 제작하거나 챕터별 파일로 나누어 다시 업로드하도록 요구하지 않는다. 각 수업에서는 현재 주제에 해당하는 페이지를 확인하고, 강의 자료의 이미지·개념도·아키텍처 그림·코드 흐름을 적극적으로 찾아 채팅 본문에 직접 배치한다.
 
-이 학습 트랙에서 다루는 범위는 Spring Framework/Spring Boot뿐이다. 대규모 게시판 저장소의 기존 S01~S08, Phase 0~13, 커뮤니티 확장, JPA, Spring Security, SQL·DB 심화, 동시성, 메시징 및 운영 영역의 구현 순서와 완료 기준을 이 트랙에서 다시 설계하거나 대신 관리하지 않는다. JPA·Security 등 별도 학습 영역의 상세 이론은 해당 공간에서 진행하고, Spring과 직접 맞닿는 통합 지점만 필요한 만큼 설명한다.
+Spring Framework 및 Spring Boot 공식 문서에 현재 주제와 관련된 이미지나 구조도가 있으면 함께 찾아 본문에 배치하고 출처를 표시한다. 그림의 구성 요소, 연결 방향, 호출 순서와 개념적 의미를 해설한다. PDF 이미지가 텍스트 추출에서 누락되면 원본 페이지를 이미지로 확인한다. 자체 제작 도식은 원본 그림을 대체하지 않고 필요한 경우 보조 자료로 사용한다.
 
-프로젝트의 권위 원본은 저장소의 [README](https://github.com/guseoh/large-scale-board/blob/main/README.md), [학습 로드맵](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_ROADMAP.md), [진행 체크리스트](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_PROGRESS.md), [Phase 0~13 상세 로드맵](https://github.com/guseoh/large-scale-board/blob/main/docs/ROADMAP.md), [AGENTS.md](https://github.com/guseoh/large-scale-board/blob/main/AGENTS.md)다. 2026-12-14 GitHub 확인 시 원격 main은 1e4352d91517c0edf8b6169bf9444b372c24a58d(2026-12-04)였고, 체크리스트에는 S01~S03 완료, S04의 SQL 관찰·변경 실패 롤백 검증 미완료, S05 수정·삭제·목록 Slice가 다음 작업으로 기록되어 있다. 이 기록은 원격 문서 기준이며, 로컬 미푸시 변경은 확인하지 않았다. 다음 실제 구현 전에 로컬·원격 작업 트리를 다시 대조한다.
+실습은 주제별 작은 독립 Java/Spring 예제와 테스트로 진행한다. 별도의 도메인 프로젝트나 저장소를 학습의 선행 조건으로 삼지 않는다. JPA, Spring Security, 데이터베이스 심화, 동시성 및 다른 기술 영역은 각각의 별도 학습 트랙에서 진행하고 이 Spring 학습에서는 필요한 연결 맥락만 최소한으로 설명한다. DevPedia도 별도로 운영한다.
+
 ### 새 채팅 세션 인수인계
 
 새 채팅은 아래 계약을 읽고 즉시 Spring Core 01부터 시작한다.
 
-1. **학습 시작점:** Spring Core 01 — 객체지향 설계와 IoC·DI. 목표 깊이는 L2다. 과거 대화에서 설명한 내용이 있더라도 완료로 간주하지 않는다.
-2. **자료:** 기존 김영한 Spring 강의 PDF를 Input으로 사용한다. 새 PDF를 만들지 않는다. 새 채팅에서 필요한 PDF가 보이지 않으면 전체 자료를 다시 요구하지 말고 현재 주제에 해당하는 챕터만 요청한다. PDF의 API·버전은 학습 시점의 공식 Spring 문서와 대조한다.
-3. **강의법:** 문제와 요구 → 단순한 접근 → 한계 → Spring의 해결 방식 → 설계 이유 → 핵심 실행 흐름 → 실제 사용 순서로 Bottom-up 설명한다. 원리를 생략하지 않되 모든 역사적 중간 구현과 내부 소스 분석을 현재 선행 조건으로 만들지 않는다.
-4. **깊이:** 모든 34개 주제에서 L1을 확보하고 BLR-0024의 L2 지정 22개는 설계·핵심 동작까지 이해한다. L3는 추후 복습·실제 문제·별도 연구가 필요할 때 진행한다.
-5. **실습 Output:** 별도 커머스 프로젝트나 새 Spring 학습 저장소를 만들지 않는다. 기존 [guseoh/large-scale-board](https://github.com/guseoh/large-scale-board)를 실제 적용 사례로 사용한다. 모든 Spring 주제를 게시판 기능에 억지로 넣지 말고 자연스러운 적용 지점이 없으면 작은 독립 예제로 검증한다.
-6. **범위 제한:** 이 채팅은 Spring Framework/Spring Boot 학습만 담당한다. JPA, Spring Security, SQL·DB 심화, 동시성, 메시징, Linux 등은 다른 학습 공간의 범위다. Spring과 직접 연결되는 통합 지점만 필요한 만큼 설명하고 별도 커리큘럼을 만들지 않는다. DevPedia는 전혀 연결하지 않는다.
-7. **사용자 주도 구현:** 사용자가 코드를 직접 작성한다. ChatGPT는 강사·설계 조력자·리뷰어·디버깅 파트너다. 완성 코드를 선제적으로 대량 생성하거나 저장소를 대신 수정하지 않는다. 먼저 개념·설계·짧은 예제·힌트를 제공하고, 사용자가 작성한 코드와 오류를 검토한다. 사용자가 명시적으로 요청한 범위에서만 더 완성된 코드를 제공한다.
-8. **프로젝트 경계:** Large-Board의 README, AGENTS.md, LEARNING_ROADMAP.md, LEARNING_PROGRESS.md, PROJECT_HANDOFF.md, ROADMAP.md가 프로젝트 구현의 권위 원본이다. 이 Spring 학습 세션은 해당 저장소의 S/Phase/다른 기술 영역 로드맵이나 진행 체크리스트를 임의로 변경하지 않는다. 실제 프로젝트 구현을 변경해야 하면 사용자 지시와 저장소 규칙을 먼저 확인한다.
-9. **마지막으로 확인한 원격 상태:** 2026-12-14 조회 시 Large-Board main은 `1e4352d91517c0edf8b6169bf9444b372c24a58d`(2026-12-04)이었다. 원격 진행표는 S01~S03 완료, S04의 SQL 관찰 및 변경 실패 롤백 검증 미완료, S05 수정·삭제·목록 Slice가 다음 작업이었다. 이는 마지막 확인 시점의 원격 문서 상태일 뿐 로컬 작업 트리나 이후 미푸시 변경을 의미하지 않는다. 게시판 코드를 실제 참조하기 전에 새 채팅에서 최신 main·진행표·로컬 변경을 다시 확인한다.
-10. **학습 기록:** 실제로 설명·구현·테스트한 범위만 완료 처리한다. L1 사용 가능, L2 설명·설계 가능, L3 내부 분석 완료를 서로 구분한다. 이전 설명이나 단순 코드 생성만으로 학습 완료를 선언하지 않는다.
+1. **학습 시작점:** Spring Core 01 — 객체지향 설계와 IoC·DI. 목표 깊이는 L2다. 과거 대화에서 일부 설명을 들었더라도 완료로 간주하지 않고 이해 수준을 확인한다.
+2. **전체 강의 PDF:** 사용자가 새 채팅에 김영한 Spring 7개 과정 전체가 포함된 로드맵 PDF를 업로드할 예정이다. 이를 기본 교재이자 커리큘럼 목차 원본으로 사용한다. 먼저 PDF 목차와 페이지 구성을 확인해 7개 과정·34개 주제의 위치를 파악한다. PDF를 챕터별로 다시 업로드하도록 요구하지 않는다. 새 PDF를 별도로 제작하지 않는다.
+3. **이미지 중심 강의:** 매 주제마다 PDF 안의 관련 이미지·도식·아키텍처·객체 관계·요청 처리 흐름·코드 실행 그림을 우선 탐색한다. 적절한 자료는 설명과 함께 채팅 본문에 직접 배치하고 PDF 페이지와 강의 주제를 표시한다. 이미지가 텍스트 추출에서 누락되면 원본 PDF 페이지를 이미지로 확인한다.
+4. **Spring 공식 문서 이미지:** [Spring Framework Reference](https://docs.spring.io/spring-framework/reference/)와 [Spring Boot Reference](https://docs.spring.io/spring-boot/reference/)를 적극적으로 확인한다. 공식 문서에 관련 아키텍처 그림이나 구조도가 있으면 본문에 직접 배치하고 원문 링크를 출처로 표시한다. 강의 PDF의 설명과 공식 문서의 최신 API·버전 정보를 구분해 검증한다.
+5. **그림 해설:** 이미지 자체를 보여주는 것으로 끝내지 않는다. 각 요소의 책임, 화살표와 호출 방향, 실행 순서, 해결하려는 문제를 설명하고 현재 주제의 코드와 연결한다. 적절한 원본 그림이 없을 때만 자체 도식을 보조 자료로 만들며, 원본 자료와 구분한다.
+6. **강의법:** 문제와 요구 → 단순한 접근 → 한계 → Spring의 해결 방식 → 설계 이유 → 핵심 실행 흐름 → 실제 사용 순서로 Bottom-up 설명한다. 원리를 생략하지 않되 모든 역사적 중간 구현과 내부 소스 분석을 현재 선행 조건으로 만들지 않는다.
+7. **학습 깊이:** 모든 34개 주제에서 L1을 확보하고 BLR-0024의 L2 지정 22개는 설계·핵심 동작까지 이해한다. L3는 추후 복습·실제 문제·별도 연구가 필요할 때 진행한다.
+8. **범위 제한:** 이 채팅은 Spring Framework/Spring Boot 학습만 담당한다. JPA, Spring Security, SQL·DB 심화, 동시성, 메시징, Linux 등은 다른 학습 공간의 범위다. Spring과 직접 연결되는 통합 지점만 필요한 만큼 설명하고 별도 커리큘럼을 만들지 않는다. DevPedia는 전혀 연결하지 않는다.
+9. **독립 실습:** 별도의 도메인 프로젝트나 저장소를 선행 조건으로 만들지 않는다. 현재 주제에 필요한 작은 독립 예제와 테스트로 사용법과 실행 흐름을 검증한다.
+10. **사용자 주도 구현:** 사용자가 코드를 직접 작성한다. ChatGPT는 강사·설계 조력자·리뷰어·디버깅 파트너다. 완성 코드를 선제적으로 대량 생성하지 않는다. 먼저 개념·설계·짧은 예제·힌트를 제공하고 사용자가 작성한 코드와 오류를 검토한다. 사용자가 명시적으로 요청한 범위에서만 더 완성된 코드를 제공한다.
+11. **학습 기록:** 실제로 설명·구현·테스트한 범위만 완료 처리한다. L1 사용 가능, L2 설명·설계 가능, L3 내부 분석 완료를 서로 구분한다. 이전 설명이나 단순 코드 생성만으로 학습 완료를 선언하지 않는다.
 
-**첫 수업의 범위:** 객체지향 설계와 IoC·DI의 문제 배경, 관심사 분리, 역할·책임, 의존 방향, DIP/OCP의 실질적 의미, 생성자 주입의 이유를 다룬다. 처음부터 Spring Container 내부 구현으로 진입하지 않는다. 먼저 순수 객체 협력과 의존성 관리 문제를 이해한 뒤 Spring의 IoC/DI로 연결한다.
+**첫 수업의 범위:** 객체지향 설계와 IoC·DI의 문제 배경, 관심사 분리, 역할·책임, 의존 방향, DIP/OCP의 실질적 의미, 생성자 주입의 이유를 다룬다. 처음부터 Spring Container 내부 구현으로 진입하지 않는다. 먼저 순수 Java 객체 협력과 의존성 관리 문제를 이해한 뒤 Spring의 IoC/DI로 연결한다.
+
 
 ## 이전 범위 — DevPedia 직접 구현을 중심으로 한 Spring 실무 우선 학습 (BLR-0023, 대체됨)
 
-2026-12-14 이전에는 DevPedia를 Spring 학습의 Output으로 연결하는 방안을 검토했다. 사용자가 DevPedia와 Spring 전체 학습을 별도 운영하고, 기존 대규모 게시판을 실습 Output으로 사용하기로 범위를 바로잡아 해당 결정은 대체됐다. 당시 판단 근거와 상세 경위는 [BLR-0023](../decisions/BLR-0023.md)에 보존한다. 현재 학습 범위에는 적용하지 않는다.
+2026-12-14 이전에는 DevPedia를 Spring 학습의 Output으로 연결하는 방안을 검토했다. 사용자가 DevPedia와 Spring 학습을 별도로 운영하기로 확정하면서 해당 결정은 대체됐다. 당시 판단 근거와 상세 경위는 [BLR-0023](../decisions/BLR-0023.md)에 보존한다. 현재 학습 범위에는 적용하지 않는다.
 
 ## 2026-12-08 — 설명 품질 유지와 범위 제한의 절충안
 
@@ -248,7 +252,6 @@ The user **approved the detailed curriculum** documented in [BLK-0002](../knowle
 - [DevPedia](devpedia.md) remains the user-implemented project with **design-only** Wiki capture; AI may support explanations and reviews but must not claim code authorship.
 - [PawCycle](pawcycle.md) retains its existing AI-assisted/harness/reverse-engineering/operations track and **full** Wiki capture policy. Historical audit belongs in [merged PR #18](https://github.com/guseoh/cs/pull/18), separate from this learning decision set.
 - CSForge remains on its existing **full** mode and Dark Todo on **manual** capture; this learning note does not change them.
-- Large-scale Board's own repo and [GitHub Wiki](https://github.com/guseoh/large-scale-board/wiki) remain authoritative for its detailed project-specific design evolution and experiments. This central AI Wiki stores the cross-project plan and relevant decisions.
 
 ## Open questions and next actions
 
@@ -256,7 +259,6 @@ The user **approved the detailed curriculum** documented in [BLK-0002](../knowle
 
 - **Ubuntu track:** start [BLK-0001 phase 0](../knowledge/BLK-0001.md) by discovering the actual Windows/WSL installation state, then proceed only from observed outputs. The local Ubuntu version, VM product, installed tools, completed exercises and real configuration are **not yet verified**.
 
-- Large-scale Board: [BLR-0018](../decisions/BLR-0018.md)에 따라 3일 집중 Slice 학습을 진행한다. 깨끗한 기준점 재시작 방안은 검토 중이며, 실제 코드·테스트 상태는 Board 저장소와 Wiki 진행표에서 확인한다. 2026-11-19의 1-B 진행 기록은 과거 이력으로 보존한다.
 - **새 통합 학습 프로젝트는 여섯 독립 앱 및 설계 교재 1·2권 트랙으로 확정**했다. 첫 집중 분야는 물류이며 실제 저장소·코드·세부 기술 스택과 각 영역의 일정/완료 기준은 아직 미정이다.
 - Sentry installation milestone, portfolio tool selection and measured benefits are **not verified**.
 - Cloud and AI study expansion has no fixed start date. Backend-versus-adjacent-role boundaries may be refined through actual requirements.
