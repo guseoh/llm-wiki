@@ -4,7 +4,7 @@ type: project
 project: backend-learning
 status: active
 created_at: 2026-11-04
-updated_at: 2026-12-14
+updated_at: 2026-12-16
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -15,7 +15,7 @@ sources:
   - https://docs.spring.io/spring-boot/reference/
 depends_on: []
 supersedes: []
-related_to: [BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
@@ -68,6 +68,14 @@ Spring Framework와 Spring Boot에 집중한다. JPA 상세 학습, Spring Secur
 ## 2026-12-08 — 핵심·구현 우선 개념 학습 (이전 결정)
 
 [BLR-0021](../decisions/BLR-0021.md)을 현재 개념 학습의 우선 기준으로 적용한다. Java·Spring 등은 핵심 이해와 당장 필요한 사용법을 먼저 학습하고, 내부 구현·설계 원리·상세 정리는 이해가 막히거나 실제 구현에 필요하거나 질문이 발생할 때만 확장한다. 이전 개념 학습 방식의 상충하는 규칙보다 우선하며 기존 목차·프로젝트 계약·노트는 보존한다. 실제 진도와 효과는 미검증이다.
+
+## 2026-12-16 — Large-scale Board 실전 교재형 기술 실험 트랙
+
+[BLR-0028](../decisions/BLR-0028.md)의 사용자 확정 방향을 적용한다. 게시판은 다양한 백엔드 기술·설계·성능·장애 실험을 경험하는 강의형 프로젝트다. 파일별 완성 권장 코드를 먼저 제시하고 해당 코드 바로 아래 해설한다. 사용자가 앱 코드를 직접 작성하며, AI는 검증·실험 도구를 지원한다. Lombok을 적용하고 JPA 관계/ERD 전수 학습을 위한 테이블 확대는 별도 과정으로 분리한다. 필요한 데이터 품질·보안·트랜잭션은 그대로 유지하며 기술 블로그는 선택 심화다. 독립 Spring 이론 트랙의 운영 결정과 혼동하지 않는다.
+
+[Board PR #11](https://github.com/guseoh/large-scale-board/pull/11)은 기존 Phase 0~13의 실험 기준을 보존한 18개 Chapter/77개 Slice 개정안과 강의 지침을 포함한다. 세부 목차는 검토안이며 개별 기능·기술 적용·실험이 끝났다는 뜻이 아니다. 문서 7개 원격 대조 및 기존 Phase 내용·검증 기록 보존을 확인했다. 원본 PR은 미병합이고 실행 코드/설정이나 애플리케이션 검증은 이번 작업에 포함되지 않았다. 다음 수업은 C01-S01 Lombok 전환, 이어서 미완료 Article 수정·삭제·목록이다. 실제 진도와 이후 PR 상태는 [Board 진행표](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_PROGRESS.md)와 원본 PR에서 재확인한다.
+
+후속 문서 정리(2026-12-16): [프로젝트 Wiki Home](https://github.com/guseoh/large-scale-board/wiki), [Roadmap](https://github.com/guseoh/large-scale-board/wiki/Roadmap), 사이드바, [이전 인수인계](https://github.com/guseoh/large-scale-board/wiki/Handoff-Continue-On-Another-PC), [Decisions](https://github.com/guseoh/large-scale-board/wiki/Decisions)를 실제 원격 페이지에서 갱신하고 저장 후 표시를 확인했다. 기존 31개 Wiki 페이지를 삭제하지 않았고, 이전 Roadmap 원문은 접기 영역·수정 이력에 보존했다. README는 PR #11의 e2c3c4f5d18ab98f31271c8eb46d4d5890a6541e에서 소개·기술 학습 범위·문서 탐색 중심으로 정리했다. 두 PR의 병합 및 실제 실행 변경은 별도다.
 
 ## 2026-12-03 — Large-scale Board 시스템 설계·장애 실험과 기술 학습
 
