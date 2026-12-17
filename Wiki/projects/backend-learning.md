@@ -4,7 +4,7 @@ type: project
 project: backend-learning
 status: active
 created_at: 2026-11-04
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -15,7 +15,7 @@ sources:
   - https://docs.spring.io/spring-boot/reference/
 depends_on: []
 supersedes: []
-related_to: [BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLR-0031, BLR-0030, BLR-0029, BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
@@ -68,6 +68,18 @@ Spring Framework와 Spring Boot에 집중한다. JPA 상세 학습, Spring Secur
 ## 2026-12-08 — 핵심·구현 우선 개념 학습 (이전 결정)
 
 [BLR-0021](../decisions/BLR-0021.md)을 현재 개념 학습의 우선 기준으로 적용한다. Java·Spring 등은 핵심 이해와 당장 필요한 사용법을 먼저 학습하고, 내부 구현·설계 원리·상세 정리는 이해가 막히거나 실제 구현에 필요하거나 질문이 발생할 때만 확장한다. 이전 개념 학습 방식의 상충하는 규칙보다 우선하며 기존 목차·프로젝트 계약·노트는 보존한다. 실제 진도와 효과는 미검증이다.
+
+## 2026-12-17 — Large-scale Board 실무 수준 완성 코드 기준
+
+[BLR-0029](../decisions/BLR-0029.md)에 따라 모든 Slice의 권장 코드는 현재 요구와 확정된 후속 로드맵을 고려하여 OOP·SOLID·Spring 관례·필수 방어·예외·데이터 무결성·검증을 처음부터 반영한다. 정상 동작만을 목표로 품질 보완을 미루지 않고, 불필요한 미래 추상화도 강제하지 않는다. 시스템 규모나 요구 변화에 따른 기술 실험은 유지한다. 사용자 직접 앱 코드 작성과 AI 검증 지원 역할은 동일하다.
+
+원본 Board PR #11 병합 및 main 7bdb5c74b357fa61ed7573ed32aff80e8126db67의 문서 상태를 확인했다. C03-S01은 사용자 보고이며 원격 진행표 및 로컬 코드와의 대조는 미완료다. 페이지 응답 계약 및 회원 가입 예외 처리 구조의 구체 설계는 검토 후보이며 코드 변경·테스트는 수행하지 않았다. 다음 작업은 원본 지침의 품질 기준 반영과 C01~C03의 기존 코드 검토다.
+
+후속 검토: [PR #12](https://github.com/guseoh/large-scale-board/pull/12)에 실무 코드 품질 게이트와 지침 v3을 반영했다. [BLR-0030](../decisions/BLR-0030.md)에 따라 Flyway는 미도입하고 Docker 의존 신규 실습은 후속 도입한다. 현재 Board main 1cace3c6824a19e9ae4e7a44423be7bea347a409에서 Article CRUD/목록과 회원 엔티티·서비스 일부, 초기 DDL의 작성자 FK를 확인했다. CI #29 빌드 성공, test NO-SOURCE. 원본 지침 PR이 미병합이며 코드·DB 변경과 테스트 실행은 수행하지 않았다. 다음은 C03-S01까지 필요한 코드 품질 보완·회귀 검증 후 C03-S02 재개다.
+
+후속 결정 [BLR-0031](../decisions/BLR-0031.md): 테스트 작성·실행과 앱/DB 검증은 사용자가 요청할 후속 단계로 미룬다. 정적 설계/품질 검토와 기존 검증 완료 기준은 유지한다. C03-S01은 예외 처리부터 검토하며 다른 개선은 후속이다. Board PR #12의 f74f886118a35c715f5ba26d3afe84405d9e0555에서 지침 v3.1을 대조했으며 원본 PR 미병합, 실제 구체 예외 구현 및 테스트는 미수행이다.
+
+후속 확정(2026-12-17): 사용자는 예외 처리에 한정하지 않고 모든 코드 품질 기준을 지침에 반영하도록 명확히 요청했다. [통합 품질 지침 v4](https://github.com/guseoh/large-scale-board/blob/28a385a059e737608d5e3ad2b9338c72f3dd730d/docs/PROJECT_HANDOFF.md)를 [PR #12](https://github.com/guseoh/large-scale-board/pull/12)로 main `28a385a059e737608d5e3ad2b9338c72f3dd730d`에 병합했다. 독립된 품질 기준은 OOP/SOLID와 계층 책임, Java 및 가독성·유지보수, API/DTO/조회 계약 및 확장성, 적정 방어·보안, 예외 설계, Spring/JPA·트랜잭션, 데이터 무결성·동시성·성능이다. 모든 Slice의 코드 제시 전 정적 품질 게이트에 적용한다. 현재 요구에 적절한 설계를 택하며 추상화·패턴을 강제하지 않는다. 문서 6개만 변경했고 18개 Chapter/77개 Slice ID/순서를 보존했다. PR head 자동 CI 성공을 확인했으나 앱/DB 변경·수동 테스트·기능 및 실험 검증은 수행하지 않았다. Flyway 미도입, Docker 후속 도입, 테스트/앱 검증의 별도 진행([BLR-0030](../decisions/BLR-0030.md), [BLR-0031](../decisions/BLR-0031.md))은 유지한다. C03-S01의 예외 처리를 먼저 검토하되 통합 품질 기준으로 이후 코드를 설계한다.
 
 ## 2026-12-16 — Large-scale Board 실전 교재형 기술 실험 트랙
 
