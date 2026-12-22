@@ -88,6 +88,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [BLR-0029](decisions/BLR-0029.md) | accepted | Large-scale Board 실무 수준 객체지향·SOLID·방어·예외·검증 품질 기준 | backend-learning |
 | [BLR-0030](decisions/BLR-0030.md) | accepted | Large-scale Board Flyway 미도입·SQL DDL 관리·Docker 후속 도입 | backend-learning |
 | [BLR-0031](decisions/BLR-0031.md) | accepted | Large-scale Board 구현 우선·테스트 및 실행 검증 별도 진행 | backend-learning |
+| [BLR-0032](decisions/BLR-0032.md) | accepted | 데이터 스토어 B 상품 검색 검증·복구 우선, A 사용량 원장과 C 웹훅은 후속 보존 | backend-learning |
 | [BLR-0023](decisions/BLR-0023.md) | superseded | DevPedia 직접 구현 중심 Spring 학습 (이전 범위) | backend-learning |
 | [BLR-0021](decisions/BLR-0021.md) | superseded | 핵심·구현 우선 개념 학습 및 질문 기반 선택적 심화 | backend-learning |
 | [BLR-0012](decisions/BLR-0012.md) | superseded | Java·Spring 재시작 및 JPA·Security 별도 학습: 핵심 이해와 선택적 정리 | backend-learning |
@@ -231,6 +232,12 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHK-0002](knowledge/SHK-0002.md) | published | Obsidian Vault 안정화·성능 실측, 설정 정리·플러그인 업데이트, 시작 화면 저장본 깨짐 원인과 CSS 보정 (2026-11-27) | shared |
 | [SHK-0003](knowledge/SHK-0003.md) | published | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (12월 7일 OMH 및 멀티 에이전트 하네스 확장 벤치마킹 포함) | shared |
 | [SHK-0004](knowledge/SHK-0004.md) | draft | 독립 기술 블로그 글 주제 51개 및 우선 작성 후보 | shared |
+| [SHK-0015](knowledge/SHK-0015.md) | draft | 데이터 스토어 연구 D01–D04 · 저장 경로·복구 가설과 백엔드 도메인 비교 | shared |
+| [SHK-0016](knowledge/SHK-0016.md) | draft | A · 문서 변환 API의 사용량 원장과 정정 시스템 | shared |
+| [SHK-0017](knowledge/SHK-0017.md) | draft | B · 상품 검색 인덱스를 검증하고 복구하는 변경 로그 저장소 | shared |
+| [SHK-0018](knowledge/SHK-0018.md) | draft | C · 파트너 웹훅의 전달 이력과 선택적 복구 플랫폼 | shared |
+| [SHK-0019](knowledge/SHK-0019.md) | draft | 세 제품의 로컬 구성 요소 실측, 수요 조사와 후속 검증 설계 | shared |
+| [SHK-0020](knowledge/SHK-0020.md) | draft | 데이터 스토어 설계 토론·AI 자율권·코드 학습과 검색 재구축 반례 | shared |
 | [GRK-0001](knowledge/GRK-0001.md) | draft | 한국어 개인 블로그·공식 자료·교양서 분야별 읽을거리 후보(매회 검증 필요) | general-reading |
 
 ## Lesson index
