@@ -22,7 +22,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
 | 백엔드 학습 — Spring 전용 학습 트랙 | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [Spring 강의 방식·범위·이미지 활용](decisions/BLR-0025.md) · [이전 범위·깊이 결정](decisions/BLR-0024.md) · [34개 주제 정본](knowledge/BLK-0002.md) · [개념 학습 절충안](decisions/BLR-0022.md) | 2026-12-14 |
 | 대규모 게시판 — 실전 기술 학습/실험 트랙 | [백엔드 학습 현황](projects/backend-learning.md#2026-12-16--large-scale-board-실전-교재형-기술-실험-트랙) · [교재형 운영 및 기술 실험](decisions/BLR-0028.md) · [완성 코드 품질 기준](decisions/BLR-0029.md) · [초기 인프라 기술 정책](decisions/BLR-0030.md) · [구현 우선·후속 검증](decisions/BLR-0031.md) · [지침 개정 PR #12](https://github.com/guseoh/large-scale-board/pull/12) · [개정안 PR #11](https://github.com/guseoh/large-scale-board/pull/11) | 2026-12-17 |
-| 통합 백엔드 학습 연구실 (백엔드·시스템 설계·RAG) | [PRJ-BACKEND-SYSTEMS-LAB](projects/backend-systems-lab.md) · [6개 독립 앱](decisions/BSL-0001.md) · [학습 범위·교재 우선순위](decisions/BSL-0003.md) · [교재 장기 계획](decisions/BSL-0002.md) · [학습 맵](knowledge/BSK-0001.md) · [진행 기록](journal/backend-systems-lab/2026-11.md) | 2026-11-19 |
+| 통합 백엔드 학습 연구실 (백엔드·시스템 설계·RAG) | [PRJ-BACKEND-SYSTEMS-LAB](projects/backend-systems-lab.md) · [6개 독립 앱](decisions/BSL-0001.md) · [학습 범위·교재 우선순위](decisions/BSL-0003.md) · [교재 장기 계획](decisions/BSL-0002.md) · [개정 학습 방식](decisions/BSL-0004.md) · [29장 학습 맵](knowledge/BSK-0001.md) · [12월 진행 기록](journal/backend-systems-lab/2026-12.md) | 2026-12-23 |
 | 물류 모듈 상세 학습 (통합 저장소의 첫 독립 앱) | [PRJ-LOGISTICS-LEARNING](projects/logistics-learning.md) · [도메인·기록 결정](decisions/LGR-0001.md) · [학습 로드맵 초안](knowledge/LGK-0001.md) · [진척 기록](journal/logistics-learning/2026-11.md) | 2026-11-19 |
 | AgentLab (Spring AI / Agent study) | [PRJ-AGENTLAB](projects/agentlab.md) | 2026-11-05 |
 | CSForge | [PRJ-CSFORGE](projects/csforge.md) · [직접 구현 및 완료 후 강의식 학습](decisions/CSF-0009.md) · [초기 진입·Hybrid Rendering 설계](knowledge/CSK-0001.md) · [최종 아키텍처](decisions/CSF-0010.md) · [Phase 0~6 검토·실험 기록](journal/csforge/2026-12.md) · [#295 종료 및 통합 작업 보존](journal/csforge/2026-11.md#2026-11-26--pr-295-종료-및-통합-작업-보존) · [콘텐츠 일괄 release·배포·동기화 (#344)](https://github.com/guseoh/csforge/pull/344) · [Network audit blocked (#299)](https://github.com/guseoh/csforge/pull/299) · [Production sync failure (#300)](https://github.com/guseoh/csforge/issues/300) | 2026-12-07 |
@@ -580,6 +580,7 @@ UTC 승인/STOP/재승인, F07 query-only, lease 범위 종료, 최종 HEAD revi
 | [BSL-0002](decisions/BSL-0002.md) | accepted | 시스템 설계 교재 1·2권을 같은 저장소의 별도 설계 트랙으로 운영 | backend-systems-lab |
 | [BSL-0003](decisions/BSL-0003.md) | accepted | 백엔드·시스템 설계·RAG 중심 학습 및 교재 1·2권 후순위 | backend-systems-lab |
 | [BSK-0001](knowledge/BSK-0001.md) | draft | 6개 도메인과 교재 1·2권의 학습 목표·연계·실험 가이드 초안 | backend-systems-lab |
+| [BSL-0004](decisions/BSL-0004.md) | accepted | 시스템 설계 29장 질문 중심 개념·아키텍처 학습 및 독립 기술 글 | backend-systems-lab |
 | [LGR-0001](decisions/LGR-0001.md) | accepted | 물류 학습 프로젝트 선택·현재 채팅 진행·중앙/프로젝트 Wiki 이중 기록 | logistics-learning |
 | [LGK-0001](knowledge/LGK-0001.md) | draft | 물류 시스템 요구사항·설계·구현·실험 로드맵 초안 | logistics-learning |
 | [PWC-0138](decisions/PWC-0138.md) | superseded | A1 확보와 로컬 개발 병렬 진행(당시 결정) | [#26](https://github.com/guseoh/cs/pull/26) |
