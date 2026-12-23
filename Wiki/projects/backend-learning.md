@@ -4,7 +4,7 @@ type: project
 project: backend-learning
 status: active
 created_at: 2026-11-04
-updated_at: 2026-12-22
+updated_at: 2026-12-23
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -15,10 +15,14 @@ sources:
   - https://docs.spring.io/spring-boot/reference/
 depends_on: []
 supersedes: []
-related_to: [BLR-0032, BLR-0031, BLR-0030, BLR-0029, BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [SHK-0022, BLR-0032, BLR-0031, BLR-0030, BLR-0029, BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
+
+## 2026-12-23 — 새 프로젝트 후보 재검토
+
+[SHK-0022](../knowledge/SHK-0022.md)에 대규모 시스템 설계와 측정·개선을 중심으로 한 후보를 기록했다. 1순위 제안은 웹훅·알림 전달 플랫폼이며 착수 주제는 미확정이다. 아래의 B 우선 결정([BLR-0032](../decisions/BLR-0032.md))은 대체하지 않았다.
 
 ## 2026-12-22 — 데이터 스토어 진행 순서
 

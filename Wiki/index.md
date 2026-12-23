@@ -238,6 +238,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHK-0018](knowledge/SHK-0018.md) | draft | C · 파트너 웹훅의 전달 이력과 선택적 복구 플랫폼 | shared |
 | [SHK-0019](knowledge/SHK-0019.md) | draft | 세 제품의 로컬 구성 요소 실측, 수요 조사와 후속 검증 설계 | shared |
 | [SHK-0020](knowledge/SHK-0020.md) | draft | 데이터 스토어 설계 토론·AI 자율권·코드 학습과 검색 재구축 반례 | shared |
+| [SHK-0022](knowledge/SHK-0022.md) | draft | 새 백엔드 포트폴리오 후보(웹훅 전달·메트릭 수집·뉴스피드)와 선정 기준, 미확정 | shared |
 | [GRK-0001](knowledge/GRK-0001.md) | draft | 한국어 개인 블로그·공식 자료·교양서 분야별 읽을거리 후보(매회 검증 필요) | general-reading |
 
 ## Lesson index
