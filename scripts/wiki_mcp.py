@@ -46,6 +46,7 @@ TOOLS = [
                 "scope": {"type": "string", "enum": ["records", "journal", "history", "all"], "default": "records"},
                 "exclude_superseded": {"type": "boolean", "default": False},
                 "expand_graph": {"type": "boolean", "default": False, "description": "Attach 1-hop supersedes/depends_on neighbors to top 3 hits"},
+                "engine": {"type": "string", "enum": ["auto", "fts5", "hybrid"], "default": "auto", "description": "auto uses FTS5+Vector RRF when embeddings exist and falls back to FTS5"},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 25, "default": 5},
             },
             "required": ["query"],
@@ -120,6 +121,7 @@ TOOLS = [
                 "project": {"type": "string", "description": "Optional project slug filter"},
                 "stale_days": {"type": "integer", "minimum": 1, "default": 30},
                 "inbox_stale_days": {"type": "integer", "minimum": 1, "default": 14},
+                "semantic": {"type": "boolean", "default": False, "description": "Also flag high-cosine unlinked accepted decision pairs using stored embeddings"},
             },
         },
     },
@@ -129,6 +131,8 @@ TOOLS = [
 def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.ROOT, wiki_dir=wiki_index.WIKI):
     args = arguments or {}
     if name == "wiki_search":
+        eng = args.get("engine", "auto")
+        hybrid_mode = "hybrid" if eng == "hybrid" else ("auto" if eng == "auto" else False)
         return wiki_index.search_index(
             args["query"],
             db_path=db_path,
@@ -143,6 +147,7 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
             scope=args.get("scope", "records"),
             limit=int(args.get("limit", 5)),
             expand_graph=bool(args.get("expand_graph", False)),
+            hybrid=hybrid_mode,
         )
     if name == "wiki_get":
         rid = str(args["record_id"]).strip().upper()
@@ -201,6 +206,8 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
             project=args.get("project"),
             stale_days=int(args.get("stale_days", 30)),
             inbox_stale_days=int(args.get("inbox_stale_days", 14)),
+            semantic=bool(args.get("semantic", False)),
+            db_path=db_path,
         )
     raise ValueError(f"unknown tool: {name}")
 

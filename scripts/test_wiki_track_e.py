@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Unit tests for Track E: chunking, float32 BLOB vector math, incremental sync_embeddings, RRF hybrid search, fallback, and semantic lint."""
+from datetime import date
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import wiki_embed
+import wiki_index
+import wiki_lint
+
+
+def _write_record(wiki_dir, folder, rid, rec_type, project, status, updated_at, title, body="Details.", supersedes="", related_to=""):
+    path = wiki_dir / folder / f"{rid}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        f"---\n"
+        f"id: {rid}\n"
+        f"type: {rec_type}\n"
+        f"project: {project}\n"
+        f"status: {status}\n"
+        f"evidence_level: user-confirmed\n"
+        f"created_at: {updated_at}\n"
+        f"updated_at: {updated_at}\n"
+        f"sources: []\n"
+        f"depends_on: []\n"
+        f"supersedes: [{supersedes}]\n"
+        f"related_to: [{related_to}]\n"
+        f"---\n"
+        f"# {title}\n\n{body}\n",
+        encoding="utf-8",
+    )
+
+
+class MockConceptProvider(wiki_embed.EmbeddingProvider):
+    """Deterministic 4-dim semantic mock mapping cross-lingual concepts to shared axes."""
+
+    provider_name = "mock"
+
+    def __init__(self, model_id="mock-embed-v1", dimensions=4, fail_query=False):
+        self.model_id = model_id
+        self.dimensions = dimensions
+        self.fail_query = fail_query
+        self.doc_calls = 0
+
+    def _encode(self, text):
+        t = text.lower()
+        # Axis 0: TLS / certificate / nginx / web server
+        a0 = 1.0 if any(k in t for k in ("tls", "인증서", "nginx", "웹서버", "renewal")) else 0.05
+        # Axis 1: Redis / cache / memory caching
+        a1 = 1.0 if any(k in t for k in ("redis", "캐시", "caching", "메모리")) else 0.05
+        # Axis 2: Payment / checkout / order
+        a2 = 1.0 if any(k in t for k in ("결제", "checkout", "payment", "주문")) else 0.05
+        # Axis 3: Test / assertion / hardcoded
+        a3 = 1.0 if any(k in t for k in ("테스트", "hardcoded", "assertion", "고정값")) else 0.05
+        vec = [a0, a1, a2, a3]
+        if self.dimensions > 4:
+            vec.extend([0.0] * (self.dimensions - 4))
+        return wiki_embed.l2_normalize(vec[: self.dimensions])
+
+    def embed_documents(self, texts, titles=None):
+        self.doc_calls += len(texts)
+        return [self._encode(t) for t in texts]
+
+    def embed_query(self, query):
+        if self.fail_query:
+            raise RuntimeError("simulated offline timeout")
+        return self._encode(query)
+
+
+class TrackETests(unittest.TestCase):
+    def test_chunking_and_vector_roundtrip(self):
+        long_body = "## Section A\n" + ("Alpha paragraph. " * 120) + "\n\n## Section B\n" + ("Beta paragraph. " * 120)
+        chunks = wiki_embed.chunk_document("DM-0001", "records", "demo", "decision", "accepted", "Long Title", long_body)
+        self.assertGreaterEqual(len(chunks), 2)
+        self.assertTrue(all("[ID: DM-0001 | Project: demo" in c.text for c in chunks))
+
+        raw = wiki_embed.l2_normalize([3.0, 4.0, 0.0, 0.0])
+        blob = wiki_embed.pack_vector(raw)
+        unpacked = wiki_embed.unpack_vector(blob)
+        self.assertAlmostEqual(wiki_embed.dot_product(raw, unpacked), 1.0, places=5)
+
+    def test_incremental_sync_model_reset_and_rebuild_preservation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            wiki = root / "Wiki"
+            db = root / ".wiki-index" / "wiki.sqlite"
+            (wiki / "index.md").parent.mkdir(parents=True, exist_ok=True)
+            (wiki / "index.md").write_text("# Index\n", encoding="utf-8")
+            _write_record(wiki, "decisions", "DM-0001", "decision", "demo", "accepted", "2026-12-01", "인증서 renewal과 Nginx reload 복구")
+            _write_record(wiki, "decisions", "DM-0002", "decision", "demo", "accepted", "2026-12-02", "Redis 캐시 전략")
+
+            p1 = MockConceptProvider(model_id="mock-v1", dimensions=4)
+            r1 = wiki_index.sync_embeddings(db_path=db, root=root, wiki_dir=wiki, provider=p1)
+            self.assertEqual(r1["status"], "ok")
+            self.assertEqual(r1["embedded_chunks"], 2)
+            self.assertEqual(r1["reused_chunks"], 0)
+
+            # Second sync without changes must reuse 100% (0 API calls)
+            p2 = MockConceptProvider(model_id="mock-v1", dimensions=4)
+            r2 = wiki_index.sync_embeddings(db_path=db, root=root, wiki_dir=wiki, provider=p2)
+            self.assertEqual(r2["embedded_chunks"], 0)
+            self.assertEqual(r2["reused_chunks"], 2)
+            self.assertEqual(p2.doc_calls, 0)
+
+            # Full atomic FTS rebuild preserves existing chunk embeddings
+            wiki_index.build_index(db_path=db, root=root, wiki_dir=wiki)
+            st = wiki_index.index_status(db_path=db, root=root, wiki_dir=wiki)
+            self.assertEqual(st["embeddings"]["chunk_count"], 2)
+
+            # Model change triggers automatic reset (prevents mixed embedding spaces)
+            p3 = MockConceptProvider(model_id="mock-v2", dimensions=6)
+            r3 = wiki_index.sync_embeddings(db_path=db, root=root, wiki_dir=wiki, provider=p3)
+            self.assertTrue(r3["reset_performed"])
+            self.assertEqual(r3["embedded_chunks"], 2)
+            self.assertEqual(r3["dimensions"], 6)
+
+    def test_hybrid_search_recovers_semantic_miss_and_falls_back_cleanly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            wiki = root / "Wiki"
+            db = root / ".wiki-index" / "wiki.sqlite"
+            (wiki / "index.md").parent.mkdir(parents=True, exist_ok=True)
+            (wiki / "index.md").write_text("# Index\n", encoding="utf-8")
+            _write_record(wiki, "decisions", "DM-0001", "decision", "demo", "accepted", "2026-12-01", "인증서 renewal과 Nginx reload 복구", "만료 시 영속 상태로 대기한다.")
+            _write_record(wiki, "decisions", "DM-0002", "decision", "demo", "accepted", "2026-12-02", "Redis 캐시 전략", "반복 조회 비용을 줄인다.")
+            _write_record(wiki, "decisions", "DM-0003", "decision", "demo", "accepted", "2026-12-03", "결제 멈춤 복구", "주문을 수동 확인한다.")
+
+            provider = MockConceptProvider()
+            wiki_index.sync_embeddings(db_path=db, root=root, wiki_dir=wiki, provider=provider)
+
+            # Pure FTS5 misses "TLS 웹서버" (no lexical overlap with "인증서 Nginx")
+            fts_hits = wiki_index.search_index("TLS 웹서버", db_path=db, root=root, wiki_dir=wiki, hybrid=False)
+            self.assertEqual(fts_hits, [])
+
+            # Hybrid RRF recovers DM-0001 at rank 1!
+            hyb_hits = wiki_index.search_index("TLS 웹서버", db_path=db, root=root, wiki_dir=wiki, hybrid=True, provider=provider)
+            self.assertTrue(hyb_hits)
+            self.assertEqual(hyb_hits[0]["id"], "DM-0001")
+            self.assertEqual(hyb_hits[0]["engine"], "hybrid")
+
+            # Failing provider falls back cleanly to FTS5 with fallback_reason
+            failing = MockConceptProvider(fail_query=True)
+            fb_hits = wiki_index.search_index("Redis 캐시", db_path=db, root=root, wiki_dir=wiki, hybrid="hybrid", provider=failing)
+            self.assertTrue(fb_hits)
+            self.assertEqual(fb_hits[0]["id"], "DM-0002")
+            self.assertEqual(fb_hits[0]["engine"], "fts5")
+            self.assertIn("fallback_reason", fb_hits[0])
+
+    def test_semantic_lint_flags_high_cosine_unlinked_pair(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            wiki = root / "Wiki"
+            db = root / ".wiki-index" / "wiki.sqlite"
+            (wiki / "index.md").parent.mkdir(parents=True, exist_ok=True)
+            (wiki / "index.md").write_text("# Index\n", encoding="utf-8")
+            # Different wording (zero lexical Jaccard) but identical semantic concept (Redis/caching)
+            _write_record(wiki, "decisions", "DM-0001", "decision", "demo", "accepted", "2026-12-01", "Redis 메모리 계층 도입")
+            _write_record(wiki, "decisions", "DM-0002", "decision", "demo", "accepted", "2026-12-02", "caching layer adoption")
+
+            provider = MockConceptProvider()
+            wiki_index.sync_embeddings(db_path=db, root=root, wiki_dir=wiki, provider=provider)
+            report = wiki_lint.lint_wiki(wiki_dir=wiki, root=root, as_of=date(2026, 12, 24), semantic=True, db_path=db)
+            self.assertEqual(report["summary"]["potential_contradictions"], 0)
+            self.assertEqual(report["summary"]["semantic_contradictions"], 1)
+            pair = report["semantic_contradictions"][0]
+            self.assertEqual({pair["a_id"], pair["b_id"]}, {"DM-0001", "DM-0002"})
+
+
+if __name__ == "__main__":
+    unittest.main()
