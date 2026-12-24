@@ -4,7 +4,7 @@ type: project
 project: llm-wiki
 status: active
 created_at: 2026-11-03
-updated_at: 2026-11-27
+updated_at: 2026-12-24
 evidence_level: source-verified
 sources:
   - https://github.com/guseoh/cs
@@ -16,7 +16,7 @@ sources:
   - https://github.com/guseoh/cs/actions/runs/45943919468
 depends_on: []
 supersedes: []
-related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007]
+related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, WIKI-0008]
 ---
 
 # LLM Wiki 프로젝트 스냅샷
@@ -30,8 +30,8 @@ related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007]
 
 ## 확정된 결정
 
-- [WIKI-0001](../decisions/WIKI-0001.md) — Wiki와 Study의 역할을 분리한다.
-- [WIKI-0002](../decisions/WIKI-0002.md) — 기존 공개 GitHub Markdown 저장소를 공통 근거로 사용한다.
+- [WIKI-0008](../decisions/WIKI-0008.md) — 기존 학습 저장소를 notes로 이름 변경하고 신규 공개 llm-wiki를 구축하며 다중 에이전트 규칙 및 검색을 고도화한다. 이관은 아직 미실행이다.
+- [WIKI-0001](../decisions/WIKI-0001.md), [WIKI-0002](../decisions/WIKI-0002.md)는 동일 저장소 운영의 역사적 근거이며 목표 아키텍처 결정에서는 대체되었다.
 
 ## 제약 조건
 
@@ -61,3 +61,13 @@ related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007]
 
 - [WIKI-0007](../decisions/WIKI-0007.md): 프로젝트 AGENTS.md를 진입점으로 활용하고 공식 스킬·CLI 또는 GitHub 원문으로 접근한다. 기존 정책과 검증 경계는 유지한다. 사용자 보고상 로컬 CLI와 Claude Code·Antigravity 플러그인 활성화가 성공했으나 Codex 실제 활성화, 각 앱의 종단간 연결은 미확인이다. 최초 기록 당시 규칙 변경의 CI·병합·로컬 반영도 미확인이었다.
 - 후속 확인: [PR #112](https://github.com/guseoh/cs/pull/112) 검증·병합 및 임시 브랜치 자동 삭제 완료. 사용자가 제공한 실행 결과에서 현재 기기 Git 동기화와 Obsidian CLI를 통한 WIKI-0007 읽기 성공을 확인했다. ChatGPT의 GitHub 경유 접근 및 기록은 검증되었으며 다른 기기와 각 로컬 에이전트의 규칙 로드는 미검증이다.
+
+## 2026-12-24 저장소 분리와 V3 설계
+
+- 사용자 확정: 기존 공개 cs는 notes로 이름 변경, 신규 공개 llm-wiki 생성, 기존 Obsidian 학습 환경과 학습 원칙 보존, Claude Code·Codex·ChatGPT 등의 전역 규칙 및 검색 고도화. [WIKI-0008](../decisions/WIKI-0008.md)을 따른다.
+- 확인 범위: 기준 main SHA의 파일 및 브랜치/PR 변경 경로, 현행 정책과 검색 코드, 참고 프로젝트. 마이그레이션·CI 실행·실기기 동기화·전역 규칙 설치·검색 구현은 미실행이며, 기존 cs/main이 전환 전 운영 정본이다.
+- 다음 작업: 최신 refs/미병합 작업 및 ID 충돌 원장, 백업·쓰기 경로 검증부터 진행한다. 이후 신규 Wiki 이관을 검증한 뒤 학습 저장소 정리와 이름 변경을 수행한다.
+
+### 분리 준비 점검
+
+[분리 준비 원장](../history/2026-12-24-llm-wiki-migration-phase-0.md)에 원격 기준 SHA, 13개 PR, 3개 중복 ID, 파일 및 자동화 이관 대상과 백업 검증을 기록했다. 15개 브랜치 Git 백업은 복원 검증을 통과했다. 초안 PR 최신 ref와 양 기기 Vault 전체 백업, 쓰기 정지가 남아 이관은 대기 중이다.

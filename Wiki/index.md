@@ -16,7 +16,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 
 | Project | Snapshot | Last checked |
 | --- | --- | --- |
-| LLM Wiki 자체 | [PRJ-LLM-WIKI](projects/llm-wiki.md) · [PR 병합 후 브랜치 정리](decisions/WIKI-0004.md) · [Obsidian 연동](decisions/WIKI-0007.md) | 2026-11-27 |
+| LLM Wiki 자체 | [PRJ-LLM-WIKI](projects/llm-wiki.md) · [Notes 분리 및 V3 추진](decisions/WIKI-0008.md) · [분리 준비 원장](history/2026-12-24-llm-wiki-migration-phase-0.md) · [PR 병합 후 브랜치 정리](decisions/WIKI-0004.md) · [Obsidian 연동](decisions/WIKI-0007.md) | 2026-12-24 |
 | 공통 개발 환경 (Orca·Obsidian) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) · [Image Grid 캡션](projects/development-tooling.md#2026-12-01-obsidian-image-grid-캡션-호환성) · [시작 성능 기준선](knowledge/SHK-0002.md#2026-12-09-후속-성능-최적화와-기준선) | 2026-12-09 |
 | Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) · [푸터 사용량 보존](decisions/SHD-0002.md) · [독립 기술 글 주제 51개](knowledge/SHK-0004.md) | 2026-12-07 |
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
@@ -41,13 +41,14 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHD-0003](decisions/SHD-0003.md) | accepted | 기술 자체 구현·비교 실험 단일 연구 저장소 | shared |
 | [SHD-0004](decisions/SHD-0004.md) | accepted | 초기 연구 Java 고정 및 교재 학습 독립 운영 | shared |
 | [SHD-0005](decisions/SHD-0005.md) | accepted | 기술 연구 저장소 내부 학습 문서 및 README 주제 색인 | shared |
-| [WIKI-0001](decisions/WIKI-0001.md) | accepted | Separate AI Wiki from Study | llm-wiki |
-| [WIKI-0002](decisions/WIKI-0002.md) | accepted | Existing GitHub Markdown as common source | llm-wiki |
+| [WIKI-0001](decisions/WIKI-0001.md) | superseded | Separate AI Wiki from Study | llm-wiki |
+| [WIKI-0002](decisions/WIKI-0002.md) | superseded | Existing GitHub Markdown as common source | llm-wiki |
 | [WIKI-0003](decisions/WIKI-0003.md) | accepted | PawCycle AI Project Memory: exhaustive source dispositions and continuous capture | llm-wiki |
 | [WIKI-0004](decisions/WIKI-0004.md) | accepted | Wiki PR 병합 후 일회성 원격 브랜치 정리 | llm-wiki |
 | [WIKI-0005](decisions/WIKI-0005.md) | accepted | Wiki 및 에이전트 운영 규칙 V2 | llm-wiki |
 | [WIKI-0006](decisions/WIKI-0006.md) | accepted | 한국어 및 맥락 복원 중심 Wiki 작성 기준 | llm-wiki |
 | [WIKI-0007](decisions/WIKI-0007.md) | accepted | 프로젝트 공통 규칙을 통한 Obsidian 연동 | llm-wiki |
+| [WIKI-0008](decisions/WIKI-0008.md) | accepted | 학습 저장소 분리 및 LLM Wiki V3 추진 | llm-wiki |
 | [GRD-0001](decisions/GRD-0001.md) | accepted | 분야를 넘나드는 한국어 교양 칼럼 + 개인 블로그·전문 자료·도서 링크 + 사용자 직접 사색 | general-reading |
 | [CSF-0001](decisions/CSF-0001.md) | accepted | Guard canonical content sync to preserve history | csforge |
 | [CSF-0002](decisions/CSF-0002.md) | accepted | Java editorial diagram semantics | csforge |
