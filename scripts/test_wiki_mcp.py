@@ -32,6 +32,32 @@ class WikiMcpTests(unittest.TestCase):
         )
         self.assertTrue(missing["result"]["isError"])
 
+    def test_get_pages_long_bodies_and_selects_sections(self):
+        body = "# T\n\n## A\n```bash\n# not a heading\n```\nalpha\n\n### A1\nchild\n\n## B\n" + "x" * 50
+        self.assertEqual([h[2] for h in wiki_mcp._headings(body)], ["T", "A", "A1", "B"])
+        section = wiki_mcp._page_body(body, section="a")["markdown"]
+        self.assertIn("child", section)
+        self.assertNotIn("## B", section)
+
+        text, offset = "", 0
+        while offset is not None:
+            page = wiki_mcp._page_body(body, max_chars=20, offset=offset)
+            text += page["markdown"]
+            offset = page.get("next_offset")
+        self.assertEqual(text, body)
+        self.assertNotIn("outline", wiki_mcp._page_body(body))
+        with self.assertRaisesRegex(ValueError, "## B"):
+            wiki_mcp._page_body(body, section="missing")
+
+    def test_compact_hits_drop_bulk_but_keep_trust_and_locator_fields(self):
+        base = {"id": "X", "status": "accepted", "evidence_level": "unverified", "updated_at": "2026-12-01",
+                "path": "Wiki/x.md", "sources": ["https://example.com"], "superseded_by": [], "score": 1.0}
+        self.assertEqual(
+            wiki_mcp._compact_hit({**base, "scope": "records"}),
+            {"id": "X", "status": "accepted", "evidence_level": "unverified", "updated_at": "2026-12-01"},
+        )
+        self.assertEqual(wiki_mcp._compact_hit({**base, "scope": "journal"})["path"], "Wiki/x.md")
+
     def test_stdio_newline_jsonrpc_roundtrip(self):
         script = str(Path(__file__).resolve().with_name("wiki_mcp.py"))
         reqs = "\n".join([

@@ -16,7 +16,7 @@ import re
 import sqlite3
 import unicodedata
 
-from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids
+from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids, configure_utf8_output
 try:
     import wiki_embed
     import wiki_index
@@ -400,4 +400,5 @@ def main():
 
 
 if __name__ == "__main__":
+    configure_utf8_output()
     raise SystemExit(main())

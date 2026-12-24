@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 import wiki_index
-from wiki_validate import RECORD_FOLDERS, ROOT, WIKI, check_public_safety, frontmatter
+from wiki_validate import RECORD_FOLDERS, ROOT, WIKI, check_public_safety, frontmatter, configure_utf8_output
 
 TYPE_TO_FOLDER = {
     "decision": "decisions",
@@ -255,4 +255,5 @@ def main():
 
 
 if __name__ == "__main__":
+    configure_utf8_output()
     raise SystemExit(main())

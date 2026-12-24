@@ -15,7 +15,7 @@ from pathlib import Path
 import re
 import sys
 
-from wiki_validate import RECORD_FOLDERS, ROOT, WIKI, frontmatter, list_ids
+from wiki_validate import RECORD_FOLDERS, ROOT, WIKI, frontmatter, list_ids, configure_utf8_output
 
 INDEXES_DIR = WIKI / "indexes"
 ID_SPLIT_RE = re.compile(r"^([A-Z]+)-(\d+)$")
@@ -214,4 +214,5 @@ def main():
 
 
 if __name__ == "__main__":
+    configure_utf8_output()
     raise SystemExit(main())
