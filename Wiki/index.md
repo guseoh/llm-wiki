@@ -21,6 +21,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) · [푸터 사용량 보존](decisions/SHD-0002.md) · [독립 기술 글 주제 51개](knowledge/SHK-0004.md) | 2026-12-07 |
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
 | 백엔드 학습 — Spring 전용 학습 트랙 | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [Spring 강의 방식·범위·이미지 활용](decisions/BLR-0025.md) · [이전 범위·깊이 결정](decisions/BLR-0024.md) · [34개 주제 정본](knowledge/BLK-0002.md) · [개념 학습 절충안](decisions/BLR-0022.md) | 2026-12-14 |
+| 백엔드 학습 — Spring Security 학습 트랙 | [PRJ-BACKEND-LEARNING](projects/backend-learning.md#2026-12-24--spring-security-학습-트랙-로드맵-재구성과-강의-자료-기준) · [6부 24강 로드맵](knowledge/BLK-0005.md) · [강의 자료 작성 기준](decisions/BLR-0033.md) | 2026-12-24 |
 | 대규모 게시판 — 실전 기술 학습/실험 트랙 | [백엔드 학습 현황](projects/backend-learning.md#2026-12-16--large-scale-board-실전-교재형-기술-실험-트랙) · [교재형 운영 및 기술 실험](decisions/BLR-0028.md) · [완성 코드 품질 기준](decisions/BLR-0029.md) · [초기 인프라 기술 정책](decisions/BLR-0030.md) · [구현 우선·후속 검증](decisions/BLR-0031.md) · [지침 개정 PR #12](https://github.com/guseoh/large-scale-board/pull/12) · [개정안 PR #11](https://github.com/guseoh/large-scale-board/pull/11) | 2026-12-17 |
 | 통합 백엔드 학습 연구실 (백엔드·시스템 설계·RAG) | [PRJ-BACKEND-SYSTEMS-LAB](projects/backend-systems-lab.md) · [6개 독립 앱](decisions/BSL-0001.md) · [학습 범위·교재 우선순위](decisions/BSL-0003.md) · [교재 장기 계획](decisions/BSL-0002.md) · [개정 학습 방식](decisions/BSL-0004.md) · [29장 학습 맵](knowledge/BSK-0001.md) · [12월 진행 기록](journal/backend-systems-lab/2026-12.md) | 2026-12-23 |
 | 물류 모듈 상세 학습 (통합 저장소의 첫 독립 앱) | [PRJ-LOGISTICS-LEARNING](projects/logistics-learning.md) · [도메인·기록 결정](decisions/LGR-0001.md) · [학습 로드맵 초안](knowledge/LGK-0001.md) · [진척 기록](journal/logistics-learning/2026-11.md) | 2026-11-19 |
@@ -89,6 +90,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [BLR-0030](decisions/BLR-0030.md) | accepted | Large-scale Board Flyway 미도입·SQL DDL 관리·Docker 후속 도입 | backend-learning |
 | [BLR-0031](decisions/BLR-0031.md) | accepted | Large-scale Board 구현 우선·테스트 및 실행 검증 별도 진행 | backend-learning |
 | [BLR-0032](decisions/BLR-0032.md) | accepted | 데이터 스토어 B 상품 검색 검증·복구 우선, A 사용량 원장과 C 웹훅은 후속 보존 | backend-learning |
+| [BLR-0033](decisions/BLR-0033.md) | accepted | Spring Security 로드맵 재구성과 강의 자료 작성 기준 | backend-learning |
 | [BLR-0023](decisions/BLR-0023.md) | superseded | DevPedia 직접 구현 중심 Spring 학습 (이전 범위) | backend-learning |
 | [BLR-0021](decisions/BLR-0021.md) | superseded | 핵심·구현 우선 개념 학습 및 질문 기반 선택적 심화 | backend-learning |
 | [BLR-0012](decisions/BLR-0012.md) | superseded | Java·Spring 재시작 및 JPA·Security 별도 학습: 핵심 이해와 선택적 정리 | backend-learning |
@@ -228,6 +230,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [BLK-0001](knowledge/BLK-0001.md) | published | Ubuntu/Linux/web-server 0–7 stage roadmap with evidence-based exercise gates | backend-learning |
 | [BLK-0002](knowledge/BLK-0002.md) | published | Approved Spring Core/Boot 7-course / 34-unit curriculum; 17 priority deep dives | backend-learning |
 | [BLK-0003](knowledge/BLK-0003.md) | published | Java·Spring·JPA·Security 학습 재시작과 핵심 이해 중심 운영 가이드 | backend-learning |
+| [BLK-0005](knowledge/BLK-0005.md) | published | Spring Security 학습 로드맵 6부 24강과 순서의 기술 근거 | backend-learning |
 | [SHK-0001](knowledge/SHK-0001.md) | published | AWS Emulator: API fidelity, security boundaries, AI-agent validation loops (2026-11-13) | shared |
 | [SHK-0002](knowledge/SHK-0002.md) | published | Obsidian Vault 안정화·성능 실측, 설정 정리·플러그인 업데이트, 시작 화면 저장본 깨짐 원인과 CSS 보정 (2026-11-27) | shared |
 | [SHK-0003](knowledge/SHK-0003.md) | published | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (12월 7일 OMH 및 멀티 에이전트 하네스 확장 벤치마킹 포함) | shared |

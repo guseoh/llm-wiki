@@ -4,7 +4,7 @@ type: project
 project: backend-learning
 status: active
 created_at: 2026-11-04
-updated_at: 2026-12-23
+updated_at: 2026-12-24
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -15,10 +15,14 @@ sources:
   - https://docs.spring.io/spring-boot/reference/
 depends_on: []
 supersedes: []
-related_to: [SHK-0022, BLR-0032, BLR-0031, BLR-0030, BLR-0029, BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLK-0005, BLR-0033, SHK-0022, BLR-0032, BLR-0031, BLR-0030, BLR-0029, BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
+
+## 2026-12-24 — Spring Security 학습 트랙: 로드맵 재구성과 강의 자료 기준
+
+[BLR-0033](../decisions/BLR-0033.md)에 따라 Security는 [6부 24강 로드맵](../knowledge/BLK-0005.md)을 순서대로 진행한다. 강의마다 그림, 링크를 열지 않아도 되는 자료 요약, 적용 코드와 확인 테스트를 담은 강의 자료를 만들며 코드는 실행하지 않고 검토한다. 다음 작업은 01강(인증·인가와 위협 모델) 작성이다. 강의 작성과 학습 진도는 아직 없다.
 
 ## 2026-12-23 — 새 프로젝트 후보 재검토
 
