@@ -16,7 +16,7 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 0 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-21 | 155 | 7 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-23 | 14 | 25 | 0 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-24 | 14 | 25 | 0 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
@@ -25,6 +25,8 @@
 | 2026-12-24 | [WIKI-0008](../decisions/WIKI-0008.md) | decision | accepted | `llm-wiki` | 학습 저장소 분리 및 LLM Wiki V3 추진 |
 | 2026-12-24 | [WIKI-0002](../decisions/WIKI-0002.md) | decision | superseded | `llm-wiki` | Use existing GitHub Markdown repository as Wiki source |
 | 2026-12-24 | [WIKI-0001](../decisions/WIKI-0001.md) | decision | superseded | `llm-wiki` | Separate Wiki from Study |
+| 2026-12-24 | [SHK-0001](../knowledge/SHK-0001.md) | knowledge | published | `shared` | AWS Emulator — 로컬 AWS API 검증과 AI 에이전트 개발 루프 (2026-11-13) |
+| 2026-12-24 | [PWK-0002](../knowledge/PWK-0002.md) | knowledge | published | `shared` | JVM 워밍업 비용과 CRaC — 330초에서 2~3초로 단축한 운영 사례 |
 | 2026-12-24 | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | project | active | `llm-wiki` | LLM Wiki 프로젝트 스냅샷 |
 | 2026-12-24 | [PRJ-BACKEND-LEARNING](../projects/backend-learning.md) | project | active | `backend-learning` | 백엔드 학습 — 프로젝트 공통 현황 |
 | 2026-12-24 | [BLR-0033](../decisions/BLR-0033.md) | decision | accepted | `backend-learning` | Spring Security 학습 트랙 — 로드맵 재구성과 강의 자료 작성 기준 |
@@ -35,5 +37,3 @@
 | 2026-12-23 | [PRJ-BACKEND-SYSTEMS-LAB](../projects/backend-systems-lab.md) | project | active | `backend-systems-lab` | 백엔드 시스템 설계·구현 연구실 — 통합 학습 프로젝트 |
 | 2026-12-23 | [PRJ-AGENTLAB](../projects/agentlab.md) | project | active | `agentlab` | AgentLab — Spring AI and Agent fundamentals |
 | 2026-12-23 | [BSL-0004](../decisions/BSL-0004.md) | decision | accepted | `backend-systems-lab` | 대규모 시스템 설계 교재 1·2권의 장별 개념·설계·사례 중심 학습과 질문형 블로그 기록 |
-| 2026-12-23 | [BSK-0001](../knowledge/BSK-0001.md) | knowledge | draft | `backend-systems-lab` | 여섯 도메인과 대규모 시스템 설계 1·2권의 학습 목표·연계 설계안 |
-| 2026-12-22 | [SHK-0021](../knowledge/SHK-0021.md) | knowledge | published | `shared` | 검색 인덱스 정합성 검증·복구의 유사 도구와 운영 사례 |
