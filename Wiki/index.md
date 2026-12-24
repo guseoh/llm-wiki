@@ -317,6 +317,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [PWL-0041](lessons/PWL-0041.md) | fake lifecycle 통과 뒤에도 실제 승인 image의 main bootstrap 경로를 rehearsal해야 한다 | pawcycle |
 | [PWL-0042](lessons/PWL-0042.md) | Hikari queue 증폭 경로와 최초 포화 trigger는 다른 인과 주장이다 | pawcycle |
 | [PWL-0058](lessons/PWL-0058.md) | 리팩토링 CI에서 드러난 인코딩 손상·동결 응답 계약·ArchUnit 위임 조합 | pawcycle |
+| [WKL-0001](lessons/WKL-0001.md) | 테스트가 통과해도 에이전트가 받는 출력에서 정보가 유실될 수 있다 | llm-wiki |
 
 
 ## 2026-11-04 재개분의 신규 기록

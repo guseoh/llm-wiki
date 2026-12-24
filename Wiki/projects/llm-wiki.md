@@ -16,7 +16,7 @@ sources:
   - https://github.com/guseoh/cs/actions/runs/45943919468
 depends_on: []
 supersedes: []
-related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, WIKI-0008]
+related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, WIKI-0008, WKL-0001]
 ---
 
 # LLM Wiki 프로젝트 스냅샷

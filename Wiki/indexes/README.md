@@ -13,7 +13,7 @@
 | `dark-todo` | [PRJ-DARK-TODO](../projects/dark-todo.md) | 2026-11-24 | 10 | 0 | 0 | [dark-todo.md](dark-todo.md) |
 | `devpedia` | [PRJ-DEVPEDIA](../projects/devpedia.md) | 2026-12-15 | 1 | 0 | 0 | [devpedia.md](devpedia.md) |
 | `general-reading` | [PRJ-GENERAL-READING](../projects/general-reading.md) | 2026-11-21 | 1 | 1 | 0 | [general-reading.md](general-reading.md) |
-| `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 0 | [llm-wiki.md](llm-wiki.md) |
+| `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-21 | 155 | 7 | 58 | [pawcycle.md](pawcycle.md) |
 | `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-24 | 14 | 25 | 0 | [shared.md](shared.md) |
@@ -22,6 +22,7 @@
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | [WKL-0001](../lessons/WKL-0001.md) | lesson | draft | `llm-wiki` | 테스트가 통과해도 에이전트가 받는 출력에서 정보가 유실될 수 있다 |
 | 2026-12-24 | [WIKI-0008](../decisions/WIKI-0008.md) | decision | accepted | `llm-wiki` | 학습 저장소 분리 및 LLM Wiki V3 추진 |
 | 2026-12-24 | [WIKI-0002](../decisions/WIKI-0002.md) | decision | superseded | `llm-wiki` | Use existing GitHub Markdown repository as Wiki source |
 | 2026-12-24 | [WIKI-0001](../decisions/WIKI-0001.md) | decision | superseded | `llm-wiki` | Separate Wiki from Study |
@@ -36,4 +37,3 @@
 | 2026-12-23 | [SHK-0022](../knowledge/SHK-0022.md) | knowledge | draft | `shared` | 새 백엔드 포트폴리오 프로젝트 후보: 대규모 설계와 측정·개선 중심 비교 |
 | 2026-12-23 | [PRJ-BACKEND-SYSTEMS-LAB](../projects/backend-systems-lab.md) | project | active | `backend-systems-lab` | 백엔드 시스템 설계·구현 연구실 — 통합 학습 프로젝트 |
 | 2026-12-23 | [PRJ-AGENTLAB](../projects/agentlab.md) | project | active | `agentlab` | AgentLab — Spring AI and Agent fundamentals |
-| 2026-12-23 | [BSL-0004](../decisions/BSL-0004.md) | decision | accepted | `backend-systems-lab` | 대규모 시스템 설계 교재 1·2권의 장별 개념·설계·사례 중심 학습과 질문형 블로그 기록 |
