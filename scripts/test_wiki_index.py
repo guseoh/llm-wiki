@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests for derived SQLite FTS5 indexing, staleness, corruption recovery, and retrieval."""
+"""Offline tests for incremental SQLite FTS5 indexing, narrative scope, corruption recovery, and secret guard."""
 from pathlib import Path
 import sys
 import tempfile
@@ -7,6 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wiki_index
+import wiki_validate
 
 
 def write_record(wiki_dir: Path, folder: str, filename: str, frontmatter_dict: dict, title: str, body: str):
@@ -77,15 +78,22 @@ class WikiIndexTests(unittest.TestCase):
             "학습 저장소 분리 및 LLM Wiki V3",
             "기존 저장소를 guseoh/notes로 분리하고 SQLite 검색 색인을 도입한다.",
         )
+        j = self.wiki / "journal" / "pawcycle" / "2026-12.md"
+        j.parent.mkdir(parents=True, exist_ok=True)
+        j.write_text("# PawCycle 2026-12 Journal\n\n결제 복구 리허설 영수증.\n", encoding="utf-8")
+        h = self.wiki / "history" / "2026-12.md"
+        h.parent.mkdir(parents=True, exist_ok=True)
+        h.write_text("# 2026-12 History\n\n전환 이력 요약.\n", encoding="utf-8")
 
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_build_status_and_stale_rebuild(self):
+    def test_build_status_and_incremental_update(self):
         self.assertEqual(wiki_index.index_status(self.db, self.root, self.wiki)["state"], "MISSING")
         info = wiki_index.build_index(self.db, self.root, self.wiki)
         self.assertEqual(info["record_count"], 2)
         self.assertEqual(info["edge_count"], 1)
+        self.assertEqual(info["narrative_count"], 2)
         self.assertEqual(wiki_index.index_status(self.db, self.root, self.wiki)["state"], "FRESH")
 
         target = self.wiki / "decisions" / "WIKI-0008.md"
@@ -94,9 +102,25 @@ class WikiIndexTests(unittest.TestCase):
         self.assertEqual(st["state"], "STALE")
         self.assertTrue(any("modified files" in r for r in st["reasons"]))
 
+        upd = wiki_index.update_index(self.db, self.root, self.wiki)
+        self.assertEqual(upd["mode"], "incremental")
+        self.assertEqual(upd["updated_files"], 1)
+
         hits = wiki_index.search_index("복구", self.db, self.root, self.wiki)
         self.assertEqual([h["id"] for h in hits], ["WIKI-0008"])
         self.assertEqual(wiki_index.index_status(self.db, self.root, self.wiki)["state"], "FRESH")
+
+    def test_narrative_scope_search(self):
+        wiki_index.build_index(self.db, self.root, self.wiki)
+        j_hits = wiki_index.search_index("결제 복구 리허설", self.db, self.root, self.wiki, scope="journal")
+        self.assertEqual(len(j_hits), 1)
+        self.assertEqual(j_hits[0]["scope"], "journal")
+        self.assertEqual(j_hits[0]["project"], "pawcycle")
+        h_hits = wiki_index.search_index("전환 이력", self.db, self.root, self.wiki, scope="history")
+        self.assertEqual(len(h_hits), 1)
+        self.assertEqual(h_hits[0]["scope"], "history")
+        all_hits = wiki_index.search_index("결제 복구", self.db, self.root, self.wiki, scope="all")
+        self.assertTrue(any(h["scope"] == "journal" for h in all_hits))
 
     def test_corrupt_db_detected_and_rebuilt(self):
         self.db.parent.mkdir(parents=True, exist_ok=True)
@@ -134,6 +158,16 @@ class WikiIndexTests(unittest.TestCase):
         self.assertEqual(st["state"], "STALE")
         hits = wiki_index.search_index("WIKI-0001", self.db, self.root, self.wiki)
         self.assertEqual([h["id"] for h in hits], ["WIKI-0008"])
+
+    def test_public_safety_guard_detects_secrets_and_personal_paths(self):
+        safe = self.root / "safe.md"
+        safe.write_text("Use {{LLM_WIKI_PATH}} or C:\\Users\\<user>\\wiki.\n", encoding="utf-8")
+        self.assertEqual(wiki_validate.check_public_safety([safe], root=self.root), [])
+
+        leaked = self.root / "leaked.md"
+        leaked.write_text("token = ghp_" + "a" * 36 + "\npath = C:\\Users\\alice\\secret\n", encoding="utf-8")
+        findings = wiki_validate.check_public_safety([leaked], root=self.root)
+        self.assertEqual(len(findings), 2)
 
 
 if __name__ == "__main__":
