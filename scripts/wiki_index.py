@@ -87,9 +87,9 @@ def load_index_entries(wiki_dir=WIKI):
     if not index_path.is_file():
         return entries
     for line in index_path.read_text(encoding="utf-8-sig").splitlines():
-        if not line.startswith("|"):
+        if not (line.startswith("|") or line.lstrip().startswith("- ")):
             continue
-        for record_id in re.findall(r"\[([A-Z][A-Z0-9-]+)\]\(", line):
+        for record_id in re.findall(r"\[([A-Z][A-Z0-9-]+)(?:\s*·[^\]]*)?\]\(", line):
             entries.setdefault(record_id, line)
     return entries
 

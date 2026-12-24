@@ -71,3 +71,10 @@ related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, W
 ### 분리 준비 점검
 
 [분리 준비 원장](../history/2026-12-24-llm-wiki-migration-phase-0.md)에 원격 기준 SHA, 13개 PR, 3개 중복 ID, 파일 및 자동화 이관 대상과 백업 검증을 기록했다. 15개 브랜치 Git 백업은 복원 검증을 통과했다. 초안 PR 최신 ref와 양 기기 Vault 전체 백업, 쓰기 정지가 남아 이관은 대기 중이다.
+
+## 2026-12-24 분리 전환 및 V3 기반 반영
+
+- 기존 `guseoh/cs`를 [`guseoh/notes`](https://github.com/guseoh/notes)로 이름 변경(공개 유지)하고 [분리 PR #175](https://github.com/guseoh/notes/pull/175)로 Wiki 전용 492개 파일을 분리했다.
+- 독립 공개 저장소 [`guseoh/llm-wiki`](https://github.com/guseoh/llm-wiki)에 492개 파일 이력(`9a00077e`)을 추출하고, [PR #1](https://github.com/guseoh/llm-wiki/pull/1)(V3 기반, SQLite FTS5 + trigram 파생 색인, 교차 저장소 링크 정리, 전역 에이전트 템플릿) 및 [PR #2](https://github.com/guseoh/llm-wiki/pull/2)(`WIKI-0008`, Phase 0 원장)를 CI 검증 후 병합했다.
+- `PWL-0049`를 색인 표에 정식 등록하고 파생 색인의 불릿 링크 인식을 보강했다.
+
