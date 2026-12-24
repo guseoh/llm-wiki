@@ -24,8 +24,9 @@ Prefer structured tools over loading the full 78 KB `Wiki/index.md`:
 
 Always distinguish `status` (`accepted` vs `superseded` vs `proposed`), `evidence_level`, `updated_at`, and merged code vs live production verification.
 
-## 2. Safe Authoring & Capture
+## 2. Safe Authoring & Post-Work Capture Prompt
 
+0. **Proactive end-of-task capture check**: After completing a substantive task (architecture/design decision, rejected alternative, bug root-cause/lesson, or policy change — skip trivial Q&A, greetings, or typo fixes), append a concise 2–3 line `Wiki 기록 후보` block at the end of the reply (type, project, 1-line summary, and any `wiki_similar` match) and ask whether to open a review PR in `guseoh/llm-wiki`. Never write or commit without user confirmation.
 1. Check `Wiki/capture-policy.md` (`full` / `design-only` / `manual`). Never write private chats, secrets, tokens, or personal local paths (`C:\Users\<name>\...`).
 2. Before creating a record, check duplicates/supersession and allocate a collision-free ID:
    ```bash
