@@ -1,6 +1,6 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 44건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 45건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
@@ -27,6 +27,7 @@
 | [SHD-0014](../decisions/SHD-0014.md) | accepted | 2026-12-19 | VS Code · Obsidian 기술 블로그 작성 환경 충돌 방지 및 고도화 |
 | [SHD-0015](../decisions/SHD-0015.md) | accepted | 2026-12-25 | Hermit에서 한 에이전트 대화는 한 곳에서만 실행한다 |
 | [SHD-0016](../decisions/SHD-0016.md) | accepted | 2026-12-25 | Hermit에서 터미널 상태 신호는 표시에만 쓰고 자동 진행은 훅 확인을 기다린다 |
+| [SHD-0017](../decisions/SHD-0017.md) | accepted | 2026-12-25 | Hermit의 대화 화면은 세 CLI를 ACP 하나로 연결한다 |
 
 ## 지식 (`knowledge`)
 

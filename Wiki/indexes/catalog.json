@@ -1,5 +1,5 @@
 {
-  "record_count": 355,
+  "record_count": 356,
   "projects": {
     "agentlab": {
       "count": 4,
@@ -52,7 +52,7 @@
       "snapshot": "PRJ-PAWCYCLE"
     },
     "shared": {
-      "count": 44,
+      "count": 45,
       "latest_updated_at": "2026-12-25",
       "snapshot": "PRJ-DEVELOPMENT-TOOLING"
     }
@@ -75,7 +75,7 @@
     "PWC": "PWC-0154",
     "PWK": "PWK-0009",
     "PWL": "PWL-0059",
-    "SHD": "SHD-0017",
+    "SHD": "SHD-0018",
     "SHK": "SHK-0025",
     "SHL": "SHL-0002",
     "WIKI": "WIKI-0009",
