@@ -22,3 +22,6 @@ Thumbs.db
 .env.*
 *.local.json
 backups/
+
+# Local Obsidian viewer settings (if opened as a separate Vault)
+.obsidian/
