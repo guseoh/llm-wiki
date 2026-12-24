@@ -1,0 +1,162 @@
+[
+  {
+    "intent": "한영 교차: JVM 콜드 스타트 최적화",
+    "category": "cross-lingual",
+    "question": "자바 서버 기동 시간 콜드 스타트 단축 사례",
+    "project": "shared",
+    "expected_id": "PWK-0002",
+    "status": "published"
+  },
+  {
+    "intent": "한영 교차: 동시 결제 재고 잠금",
+    "category": "cross-lingual",
+    "question": "how did we handle database row locking and optimistic version check during concurrent checkout",
+    "project": "pawcycle",
+    "expected_id": "PWC-0017",
+    "status": "accepted"
+  },
+  {
+    "intent": "한영 교차: 로컬 클라우드 에뮬레이션",
+    "category": "cross-lingual",
+    "question": "local cloud emulation for testing AWS APIs without a real account",
+    "project": "shared",
+    "expected_id": "SHK-0001",
+    "status": "published"
+  },
+  {
+    "intent": "한영 교차: 윈도우 앱 서명 자동 업데이트",
+    "category": "cross-lingual",
+    "question": "desktop app signed auto-updater distribution on Windows",
+    "project": "dark-todo",
+    "expected_id": "DTD-0009",
+    "status": "accepted"
+  },
+  {
+    "intent": "한영 교차: 리버스 프록시 로그인 브루트포스 방어",
+    "category": "cross-lingual",
+    "question": "prevent brute force login attacks at reverse proxy layer with security headers",
+    "project": "pawcycle",
+    "expected_id": "PWC-0096",
+    "status": "accepted"
+  },
+  {
+    "intent": "한영 교차: 트래픽 급증 시 메시지 큐 미도입 이유",
+    "category": "cross-lingual",
+    "question": "why did we avoid introducing a message broker for burst traffic spikes",
+    "project": "pawcycle",
+    "expected_id": "PWC-0012",
+    "status": "accepted"
+  },
+  {
+    "intent": "한영 교차: 학습 볼트와 AI 장기기억 저장소 분리",
+    "category": "cross-lingual",
+    "question": "separating personal study vault from AI long-term memory repository",
+    "project": "llm-wiki",
+    "expected_id": "WIKI-0008",
+    "status": "accepted"
+  },
+  {
+    "intent": "한영 교차: DB 트랜잭션 외부 AI 호출 원칙",
+    "category": "cross-lingual",
+    "question": "keeping external AI inference calls outside database transaction boundaries",
+    "project": "pawcycle",
+    "expected_id": "PWC-0020",
+    "status": "accepted"
+  },
+  {
+    "intent": "한영 교차: 하드코딩 테스트 카운트 제거",
+    "category": "cross-lingual",
+    "question": "avoiding hardcoded item count assertions in automated tests",
+    "project": "csforge",
+    "expected_id": "CSF-0007",
+    "status": "accepted"
+  },
+  {
+    "intent": "한영 교차: 검색 엔진과 원본 DB 불일치 복구 도구",
+    "category": "cross-lingual",
+    "question": "comparing tools that detect and repair drift between primary database and search engine",
+    "project": "shared",
+    "expected_id": "SHK-0021",
+    "status": "published"
+  },
+  {
+    "intent": "동의어/의역: 반복 읽기 부하 메모리 캐싱",
+    "category": "synonym",
+    "question": "반복 조회 부하를 줄이기 위한 메모리 캐싱 전략",
+    "project": "pawcycle",
+    "expected_id": "PWC-0009",
+    "status": "accepted"
+  },
+  {
+    "intent": "동의어/의역: 머지 뒤 임시 브랜치 삭제 규칙",
+    "category": "synonym",
+    "question": "작업이 합쳐진 뒤 임시 작업 가지를 어떻게 청소하는가",
+    "project": "llm-wiki",
+    "expected_id": "WIKI-0004",
+    "status": "accepted"
+  },
+  {
+    "intent": "동의어/의역: TLS 갱신 후 웹서버 재기동 실패 복구",
+    "category": "synonym",
+    "question": "TLS 만료 갱신 뒤 웹서버 재적용 실패 시 안전장치",
+    "project": "pawcycle",
+    "expected_id": "PWC-0095",
+    "status": "accepted"
+  },
+  {
+    "intent": "동의어/의역: AI 추천 경계와 서버 권위",
+    "category": "paraphrase",
+    "question": "인공지능 추천 엔진이 구매 가능 여부를 임의로 바꾸지 못하게 하는 규칙",
+    "project": "pawcycle",
+    "expected_id": "PWC-0010",
+    "status": "accepted"
+  },
+  {
+    "intent": "동의어/의역: 다중 쿼리 성능 저하 일괄 조회 해소",
+    "category": "paraphrase",
+    "question": "연쇄 데이터베이스 조회로 생기는 성능 저하를 묶음 조회로 막은 방식",
+    "project": "pawcycle",
+    "expected_id": "PWC-0042",
+    "status": "accepted"
+  },
+  {
+    "intent": "동의어/의역: 에디터와 노트 앱 블로그 문법 충돌 회피",
+    "category": "paraphrase",
+    "question": "코드 편집기와 마크다운 노트 앱을 함께 쓸 때 포맷 충돌 회피 방안",
+    "project": "shared",
+    "expected_id": "SHD-0014",
+    "status": "accepted"
+  },
+  {
+    "intent": "동의어/의역: 결제 멈춤 상태 수동 복구 절차",
+    "category": "paraphrase",
+    "question": "결제 중간 단계에서 멈춘 주문을 안전하게 수동 복구하는 절차",
+    "project": "pawcycle",
+    "expected_id": "PWC-0016",
+    "status": "accepted"
+  },
+  {
+    "intent": "동의어/의역: 기성 도구 대신 직접 구현을 택한 학습 기준",
+    "category": "paraphrase",
+    "question": "기성 도구를 쓰지 않고 직접 만들어 배우는 편을 택한 기준",
+    "project": "shared",
+    "expected_id": "SHD-0012",
+    "status": "accepted"
+  },
+  {
+    "intent": "동의어/의역: 복잡한 동적 조회 전용 쿼리 빌더 제한",
+    "category": "paraphrase",
+    "question": "복잡한 동적 조회에만 쿼리 빌더를 허용하고 의존성 확산을 막는 규칙",
+    "project": "pawcycle",
+    "expected_id": "PWC-0110",
+    "status": "accepted"
+  },
+  {
+    "intent": "동의어/의역: 보안 토큰 오류 시 프론트엔드 자동 재전송 금지",
+    "category": "paraphrase",
+    "question": "보안 토큰 불일치 오류 시 화면에서 자동 재전송을 막고 인증 세대를 확인하는 규칙",
+    "project": "pawcycle",
+    "expected_id": "PWC-0045",
+    "status": "accepted"
+  }
+]

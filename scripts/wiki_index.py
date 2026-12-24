@@ -881,6 +881,70 @@ def _search_narratives_sql(conn, terms, scope, project=None, since=None, limit=5
     ]
 
 
+def _attach_graph_context(conn, results, max_hits=3, max_neighbors=3):
+    """Attach 1-hop supersedes / superseded_by / depends_on neighbors to top record hits."""
+    record_hits = [r for r in results if r.get("scope") == "records"][:max_hits]
+    if not record_hits:
+        return results
+    hit_ids = [r["id"] for r in record_hits]
+    placeholders = ",".join("?" for _ in hit_ids)
+    edge_rows = conn.execute(
+        f"SELECT source, relation, target FROM edges "
+        f"WHERE relation IN ('supersedes', 'depends_on') "
+        f"AND (source IN ({placeholders}) OR target IN ({placeholders}))",
+        hit_ids + hit_ids,
+    ).fetchall()
+    neighbor_ids = set()
+    by_hit = {hid: [] for hid in hit_ids}
+    priority = {
+        ("supersedes", "incoming"): 0,  # superseded_by
+        ("supersedes", "outgoing"): 1,
+        ("depends_on", "outgoing"): 2,
+        ("depends_on", "incoming"): 3,
+    }
+    for row in edge_rows:
+        src, rel, tgt = row["source"], row["relation"], row["target"]
+        if src in by_hit and tgt != src:
+            by_hit[src].append((priority.get((rel, "outgoing"), 9), rel, "outgoing", tgt))
+            neighbor_ids.add(tgt)
+        if tgt in by_hit and src != tgt:
+            label = "superseded_by" if rel == "supersedes" else "depended_on_by"
+            by_hit[tgt].append((priority.get((rel, "incoming"), 9), label, "incoming", src))
+            neighbor_ids.add(src)
+    meta_map = {}
+    if neighbor_ids:
+        n_list = sorted(neighbor_ids)
+        n_ph = ",".join("?" for _ in n_list)
+        for row in conn.execute(
+            f"SELECT id, type, status, updated_at, path, title FROM records WHERE id IN ({n_ph})",
+            n_list,
+        ).fetchall():
+            meta_map[row["id"]] = dict(row)
+    for hit in record_hits:
+        seen = set()
+        linked = []
+        for _, rel_label, direction, nid in sorted(by_hit[hit["id"]], key=lambda x: (x[0], x[3])):
+            if nid in seen or nid not in meta_map:
+                continue
+            seen.add(nid)
+            info = meta_map[nid]
+            linked.append(
+                {
+                    "id": nid,
+                    "relation": rel_label,
+                    "direction": direction,
+                    "status": info["status"],
+                    "updated_at": info["updated_at"],
+                    "path": info["path"],
+                    "title": info["title"],
+                }
+            )
+            if len(linked) >= max_neighbors:
+                break
+        hit["linked_context"] = linked
+    return results
+
+
 def search_index(
     question,
     db_path=DEFAULT_DB,
@@ -895,6 +959,7 @@ def search_index(
     scope="records",
     limit=5,
     auto_rebuild=True,
+    expand_graph=False,
 ):
     if limit < 1:
         raise ValueError("limit must be positive")
@@ -942,12 +1007,13 @@ def search_index(
                     limit=limit,
                 )
             )
+        if scope == "all":
+            results.sort(key=lambda r: (-r["score"], 0 if r["scope"] == "records" else 1, r["id"]))
+            results = results[:limit]
+        if expand_graph:
+            _attach_graph_context(conn, results)
     finally:
         conn.close()
-
-    if scope == "all":
-        results.sort(key=lambda r: (-r["score"], 0 if r["scope"] == "records" else 1, r["id"]))
-        results = results[:limit]
     return results
 
 
@@ -976,6 +1042,7 @@ def main():
     sr.add_argument("--since")
     sr.add_argument("--scope", choices=("records", "journal", "history", "all"), default="records")
     sr.add_argument("--exclude-superseded", action="store_true")
+    sr.add_argument("--expand-graph", action="store_true")
     sr.add_argument("--limit", type=int, default=5)
     sr.add_argument("--json", action="store_true")
 
@@ -1002,6 +1069,7 @@ def main():
         exclude_superseded=args.exclude_superseded,
         scope=args.scope,
         limit=args.limit,
+        expand_graph=args.expand_graph,
     )
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
