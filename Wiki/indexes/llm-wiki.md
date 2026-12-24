@@ -1,6 +1,6 @@
 # `llm-wiki` Wiki 색인 (자동 생성)
 
-> 총 9건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 10건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
@@ -23,3 +23,9 @@
 | --- | --- | --- |
 | [WIKI-0001](../decisions/WIKI-0001.md) | 2026-12-24 | Separate Wiki from Study |
 | [WIKI-0002](../decisions/WIKI-0002.md) | 2026-12-24 | Use existing GitHub Markdown repository as Wiki source |
+
+## 교훈 (`lesson`)
+
+| ID | 상태 | 갱신일 | 제목 |
+| --- | --- | --- | --- |
+| [WKL-0001](../lessons/WKL-0001.md) | draft | 2026-12-24 | 테스트가 통과해도 에이전트가 받는 출력에서 정보가 유실될 수 있다 |
