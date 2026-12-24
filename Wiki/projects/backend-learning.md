@@ -8,6 +8,9 @@ updated_at: 2026-12-24
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
+  - https://github.com/guseoh/cs/blob/main/Wiki/decisions/BLR-0026.md
+  - https://github.com/guseoh/cs/blob/main/Wiki/decisions/BLR-0027.md
+  - https://github.com/guseoh/cs/blob/main/Wiki/knowledge/BLK-0004.md
   - https://github.com/guseoh/cs/blob/main/Wiki/decisions/BLR-0025.md
   - https://github.com/guseoh/cs/blob/main/Wiki/decisions/BLR-0024.md
   - https://github.com/guseoh/cs/blob/main/Wiki/knowledge/BLK-0002.md
@@ -15,7 +18,7 @@ sources:
   - https://docs.spring.io/spring-boot/reference/
 depends_on: []
 supersedes: []
-related_to: [BLK-0005, BLR-0033, SHK-0022, BLR-0032, BLR-0031, BLR-0030, BLR-0029, BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLK-0005, BLR-0033, SHK-0022, BLR-0032, BLR-0031, BLR-0030, BLR-0029, BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002, BLR-0026, BLR-0027, BLK-0004]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
@@ -315,3 +318,35 @@ The learning intent and priorities come from the 2026-11-04 discussion plus user
 - [BLR-0013](../decisions/BLR-0013.md): 독립적 시스템 설계 이전에 설명형 아키텍처 학습과 Java/Spring 실행 예제, 국내 기술 사례, 역설계 및 점진적 가이드 설계를 결합합니다. 공개 강의의 8개 섹션·59개 주제는 주제 목차의 참고 근거이고, 6단계 교수법 구성은 별도의 미확정 세부 제안입니다.
 - 원래 [#35](https://github.com/guseoh/cs/pull/35)·[#36](https://github.com/guseoh/cs/pull/36)은 이 결정을 `BLR-0007`로 기록하려 했으나 해당 ID는 Ubuntu 학습 결정과 충돌합니다. 기존 Ubuntu 기록은 수정하지 않았습니다.
 - [BLR-0012](../decisions/BLR-0012.md)의 Java/Spring 핵심 집중·선택적 심화 원칙을 우선해 적용하며, 실제 강의 수강/개별 예제 실행/학습 완료 여부는 별도입니다.
+
+## 2026-12-14 — Spring 커리큘럼 V2 확정·강사형 수업
+[최신 확정 결정 BLR-0026](../decisions/BLR-0026.md)과 [커리큘럼 정본 BLK-0004](../knowledge/BLK-0004.md)에 따라 Spring 학습 트랙을 **8과정·37개 챕터**로 재설계했다. 전체 챕터에서 L1(Practical Usage)을 목표로 하고, 24개 핵심 챕터는 L2(Design & Mechanism)까지 학습한다. L3(Internals & Research)는 후속 심화로 두며 선행 조건으로 삼지 않는다. 이전 7과정·34주제는 [BLK-0002](../knowledge/BLK-0002.md)에 역사적 이력으로 보존한다.
+### 현재 과정 구조
+| 과정 | 이름 | 챕터 |
+|---|---|---:|
+| 01 | Spring Boot 시작과 프로젝트 구성 | 2 |
+| 02 | Spring Core — 객체 관리와 IoC Container | 6 |
+| 03 | Spring MVC — HTTP 요청 처리와 REST API | 9 |
+| 04 | Spring Testing — 애플리케이션 테스트 | 2 |
+| 05 | Spring JDBC — 데이터 접근 | 3 |
+| 06 | Spring Transaction — 트랜잭션 관리 | 4 |
+| 07 | Spring AOP — 프록시와 선언적 횡단 기능 | 5 |
+| 08 | Spring Boot — 설정과 운영 | 6 |
+### 학습 기준 버전과 범위
+2026-12-14 공식 문서 확인 기준 신규 예제는 Java 25, Spring Framework 7.1.x, Spring Boot 4.2.x, Gradle 9.x를 기준으로 한다. Servlet 기반 Spring MVC REST API에 집중한다. JPA, Spring Security, DB 심화, WebFlux/Reactive, Spring Batch·Cloud·AI 등은 별도 학습 트랙에 유지한다. 기존 PDF의 구버전 예제는 원본과 현재 API를 구분하고 변경 이유를 설명한다.
+### 강의 역할과 전달 방식
+ChatGPT는 강사이고 사용자는 학습자다. 강의는 **이론 설명 + 완성된 권장 코드 + 코드 해설**로 완결한다. 문제·요구사항에서 출발해 단순한 접근의 한계, Spring의 해결 방식, 객체 책임·의존 방향, 핵심 실행 흐름과 설계 이유를 Bottom-up으로 설명한다.
+코드가 핵심인 주제에서는 가능한 한 파일 단위의 완성 코드를 제시하고 클래스·메서드·애노테이션·설정·의존관계를 해설한다. 테스트 예제가 도움이 되면 검증 의도를 설명하되, 사용자의 코드 작성·수정·실행·결과 제출을 강의 조건으로 삼지 않는다. 실제 실행하지 않은 코드를 검증했다고 주장하지 않는다.
+### 과정별 PDF와 시각 자료
+각 과정에 맞는 김영한 PDF가 있으면 해당 자료의 목차·페이지·코드·그림을 확인한다. Course 01과 Course 08은 같은 Spring Boot PDF를 각기 다른 목적으로 활용할 수 있다. PDF에 충분히 수록되지 않은 신규 항목은 Spring 공식 문서로 보완한다. 강의 PDF와 공식 문서의 관련 도식은 실제 확인 후 본문에 배치하고, 구성 요소·연결 방향·호출 순서를 설명한다. 확인하지 못한 그림을 추측하지 않으며, 저작권·라이선스가 불분명한 이미지는 무단 복제하지 않는다.
+### 첫 시작점과 진도
+새 커리큘럼의 첫 강의는 **Course 01.1 — Spring Boot 프로젝트와 의존성 구성**이다. 이후 Course 01.2에서 실행 구조의 개요를 파악하고 Course 02에서 IoC·DI와 Container를 깊게 학습한다.
+진도는 사용자의 코드 제출 여부가 아니라 강의에서 목표 내용을 설명했는지를 기준으로 관리한다.
+- L1 완료: 기능의 목적·사용 조건·주요 API·기본 동작과 완성 코드의 역할을 설명했다.
+- L2 완료: L1을 포함하고 객체 책임·의존 방향·실행 흐름·대표 실패·설계 대안을 설명했다.
+- L3 완료: 별도 내부 분석·대체 구현·실험 결과가 실제로 존재하는 경우에만 표시한다.
+## 2026-12-14 — Spring 강의 설명 품질·시각 자료 기준 V3
+[BLR-0027](../decisions/BLR-0027.md)에 따라 기존 Spring 강의 지침을 실제 설명 품질을 보장하도록 구체화했다. 강의는 요약 노트가 아닌 문장형 기술 교재를 지향하며, 핵심 개념의 배경·문제·정의·구성·동작·설계 이유를 충분히 연결한다. L1은 축약형 설명이 아니고, L2는 L1 위에 설계·실행 메커니즘·실패 원인·대안을 추가한다.
+
+시각 자료는 김영한 PDF와 Spring 공식 문서뿐 아니라 국내외 기술 블로그·기업 엔지니어링 블로그의 실제 이미지와 도식을 적극적으로 탐색한다. 이미지 출처·페이지·버전·구성 요소·화살표·코드와의 대응을 해설한다. 강의는 이론과 완성된 권장 코드로 완결하며 사용자의 코드 작성·실행·테스트 제출·과제·퀴즈를 요구하지 않는다.
+V3 패키지는 /Spring Boot/ Library 폴더에 업로드했다. 8개 Markdown 파일과 README, ZIP 패키지를 포함한다. 실제 ChatGPT 프로젝트 지침란에 01_PROJECT_INSTRUCTIONS.md를 복사하고 기존 프로젝트 소스 파일을 V3로 교체하는 작업은 사용자 UI에서 수행해야 하며, 현재 완료 여부는 확인되지 않았다.
