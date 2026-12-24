@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Offline tests for Track B: generated routing indexes, context briefing, and capture CLI."""
 from datetime import date
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -87,6 +89,32 @@ class TrackBTests(unittest.TestCase):
         self.assertLessEqual(pack["chars"], 460)
         self.assertTrue(any("PRJ-SHARED" in w for w in pack["warnings"]))
         self.assertIn("SHD-0001", pack["markdown"])
+
+    def test_context_lists_accepted_first_and_reserves_room_for_lessons(self):
+        def rec(rid, rtype, status, day):
+            fields = {"id": rid, "type": rtype, "project": "demo", "status": status, "updated_at": day,
+                      "depends_on": "[]", "supersedes": "[]", "related_to": "[]"}
+            return wiki_query.Record(fields, f"Wiki/{rid}.md", f"제목 {rid} " + "가" * 30, "---\n---\n")
+
+        items = [rec(f"DM-{i:04d}", "decision", "accepted", "2026-11-01") for i in range(1, 60)]
+        items += [rec("DM-0900", "decision", "proposed", "2026-12-20"), rec("DML-0001", "lesson", "published", "2026-11-01")]
+        records = {r.id: r for r in items}
+        pack = wiki_query.build_context(records, "demo", budget=1200, as_of=date(2026, 12, 24))
+        self.assertTrue(pack["truncated"])
+        self.assertLessEqual(pack["chars"], 1260)
+        self.assertIn("DML-0001", pack["markdown"])
+        self.assertIn("DM-0059", pack["markdown"])
+        self.assertNotIn("DM-0900", pack["markdown"])
+        full = wiki_query.build_context(records, "demo", budget=20000, as_of=date(2026, 12, 24))
+        self.assertFalse(full["truncated"])
+        self.assertLess(full["markdown"].index("DM-0001"), full["markdown"].index("DM-0900"))
+
+    def test_cli_output_is_utf8_when_piped_under_legacy_code_page(self):
+        env = {**os.environ, "PYTHONIOENCODING": "cp949"}
+        script = Path(__file__).resolve().with_name("wiki_query.py")
+        proc = subprocess.run([sys.executable, str(script), "context", "agentlab"], capture_output=True, env=env, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("—", proc.stdout.decode("utf-8"))
 
 
 if __name__ == "__main__":
