@@ -22,6 +22,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import wiki_capture
 import wiki_index
+import wiki_lint
 import wiki_query
 from wiki_validate import list_ids
 
@@ -44,6 +45,7 @@ TOOLS = [
                 "since": {"type": "string", "description": "YYYY-MM-DD minimum updated_at"},
                 "scope": {"type": "string", "enum": ["records", "journal", "history", "all"], "default": "records"},
                 "exclude_superseded": {"type": "boolean", "default": False},
+                "expand_graph": {"type": "boolean", "default": False, "description": "Attach 1-hop supersedes/depends_on neighbors to top 3 hits"},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 25, "default": 5},
             },
             "required": ["query"],
@@ -109,6 +111,18 @@ TOOLS = [
             "required": ["query"],
         },
     },
+    {
+        "name": "wiki_lint",
+        "description": "Run Wiki health check (orphan records, snapshot drift, stale inbox/proposals, potential contradiction pairs).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "project": {"type": "string", "description": "Optional project slug filter"},
+                "stale_days": {"type": "integer", "minimum": 1, "default": 30},
+                "inbox_stale_days": {"type": "integer", "minimum": 1, "default": 14},
+            },
+        },
+    },
 ]
 
 
@@ -128,6 +142,7 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
             exclude_superseded=bool(args.get("exclude_superseded", False)),
             scope=args.get("scope", "records"),
             limit=int(args.get("limit", 5)),
+            expand_graph=bool(args.get("expand_graph", False)),
         )
     if name == "wiki_get":
         rid = str(args["record_id"]).strip().upper()
@@ -178,6 +193,14 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
             db_path=db_path,
             root=root,
             wiki_dir=wiki_dir,
+        )
+    if name == "wiki_lint":
+        return wiki_lint.lint_wiki(
+            wiki_dir=wiki_dir,
+            root=root,
+            project=args.get("project"),
+            stale_days=int(args.get("stale_days", 30)),
+            inbox_stale_days=int(args.get("inbox_stale_days", 14)),
         )
     raise ValueError(f"unknown tool: {name}")
 

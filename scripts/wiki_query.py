@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 import re
 import sqlite3
+import time
 import unicodedata
 
 from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids
@@ -99,6 +100,52 @@ def lookup(
     return [r for _, r in sorted(ranked, key=lambda item: (-item[0], item[1].id))[:limit]]
 
 
+def _attach_scan_graph_context(records, rows, max_hits=3, max_neighbors=3):
+    superseded_by = {}
+    depended_on_by = {}
+    for rec in records.values():
+        for tgt in list_ids(rec.fields["supersedes"]):
+            superseded_by.setdefault(tgt, []).append(rec.id)
+        for tgt in list_ids(rec.fields["depends_on"]):
+            depended_on_by.setdefault(tgt, []).append(rec.id)
+    for row in rows[:max_hits]:
+        rid = row["id"]
+        rec = records.get(rid)
+        if not rec:
+            continue
+        candidates = []
+        for nid in sorted(superseded_by.get(rid, [])):
+            candidates.append(("superseded_by", "incoming", nid))
+        for nid in sorted(list_ids(rec.fields["supersedes"])):
+            candidates.append(("supersedes", "outgoing", nid))
+        for nid in sorted(list_ids(rec.fields["depends_on"])):
+            candidates.append(("depends_on", "outgoing", nid))
+        for nid in sorted(depended_on_by.get(rid, [])):
+            candidates.append(("depended_on_by", "incoming", nid))
+        seen = set()
+        linked = []
+        for rel, direction, nid in candidates:
+            if nid in seen or nid == rid or nid not in records:
+                continue
+            seen.add(nid)
+            nrec = records[nid]
+            linked.append(
+                {
+                    "id": nid,
+                    "relation": rel,
+                    "direction": direction,
+                    "status": nrec.fields["status"],
+                    "updated_at": nrec.fields["updated_at"],
+                    "path": nrec.path,
+                    "title": nrec.title,
+                }
+            )
+            if len(linked) >= max_neighbors:
+                break
+        row["linked_context"] = linked
+    return rows
+
+
 def _search_with_engine(
     records,
     question,
@@ -112,6 +159,7 @@ def _search_with_engine(
     exclude_superseded=False,
     scope="records",
     limit=5,
+    expand_graph=False,
 ):
     use_fts = engine == "fts5" or (engine == "auto" and wiki_index is not None)
     if use_fts:
@@ -131,6 +179,7 @@ def _search_with_engine(
                 scope=scope,
                 limit=limit,
                 auto_rebuild=True,
+                expand_graph=expand_graph,
             )
             return rows
         except (sqlite3.Error, OSError):
@@ -151,7 +200,7 @@ def _search_with_engine(
     for rec in records.values():
         for target in list_ids(rec.fields["supersedes"]):
             superseded_by_map.setdefault(target, []).append(rec.id)
-    return [
+    rows = [
         {
             "id": r.id,
             "type": r.fields["type"],
@@ -171,6 +220,9 @@ def _search_with_engine(
         }
         for r in matched
     ]
+    if expand_graph:
+        _attach_scan_graph_context(records, rows)
+    return rows
 
 
 def source_urls(record):
@@ -282,11 +334,18 @@ def build_context(records, project, question=None, budget=6000, max_age=14, as_o
         reverse=True,
     )
 
-    # If a question is supplied, prioritize top FTS5/scan matches first.
+    # If a question is supplied, prioritize top FTS5/scan matches with 1-hop graph context.
     focused = []
     if question:
-        hits = _search_with_engine(records, question, project=project, exclude_superseded=True, limit=6)
-        focused = [records[h["id"]] for h in hits if h["id"] in records]
+        hits = _search_with_engine(
+            records,
+            question,
+            project=project,
+            exclude_superseded=True,
+            limit=6,
+            expand_graph=True,
+        )
+        focused = [(records[h["id"]], h.get("linked_context", [])) for h in hits if h["id"] in records]
 
     warnings = []
     for s in snaps:
@@ -311,8 +370,11 @@ def build_context(records, project, question=None, budget=6000, max_age=14, as_o
 
     if focused:
         lines += ["", f"## Focused matches for: {question}"]
-        for r in focused:
+        for r, linked in focused:
             lines.append(f"- [{r.id}] ({r.fields['status']}, {r.fields['updated_at']}) {r.title} -> `{r.path}`")
+            if linked:
+                refs = ", ".join(f"{n['relation']}:{n['id']}({n['status']})" for n in linked[:2])
+                lines.append(f"  - linked: {refs}")
 
     lines += ["", "## Active decisions"]
     for r in active_decisions:
@@ -351,10 +413,34 @@ def build_context(records, project, question=None, budget=6000, max_age=14, as_o
     }
 
 
-def evaluate(records, limit, engine="auto", db_path=None):
-    cases = json.loads((WIKI / "search-cases.json").read_text(encoding="utf-8"))
+def _load_eval_cases(suite="core", wiki_dir=WIKI):
+    cases = []
+    if suite in ("core", "all"):
+        for c in json.loads((wiki_dir / "search-cases.json").read_text(encoding="utf-8")):
+            item = dict(c)
+            item.setdefault("category", "core")
+            cases.append(item)
+    if suite in ("semantic", "all"):
+        sem_path = wiki_dir / "search-cases-semantic.json"
+        if sem_path.exists():
+            for c in json.loads(sem_path.read_text(encoding="utf-8")):
+                item = dict(c)
+                item.setdefault("category", "semantic")
+                cases.append(item)
+    return cases
+
+
+def evaluate_report(records, limit, engine="auto", db_path=None, suite="core", wiki_dir=WIKI):
+    cases = _load_eval_cases(suite=suite, wiki_dir=wiki_dir)
+    details = []
     passed = 0
+    top1 = 0
+    rr_sum = 0.0
+    total_ms = 0.0
+    by_category = {}
+
     for case in cases:
+        t0 = time.perf_counter()
         results = _search_with_engine(
             records,
             case["question"],
@@ -363,10 +449,15 @@ def evaluate(records, limit, engine="auto", db_path=None):
             project=case.get("project"),
             limit=limit,
         )
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        total_ms += elapsed_ms
         ids = [r["id"] for r in results]
         expected = records[case["expected_id"]]
-        evidence_matches = (case["evidence"] in expected.text
-                            and expected.fields["status"] == case["status"])
+        evidence_text = case.get("evidence")
+        evidence_matches = (
+            (evidence_text is None or evidence_text in expected.text)
+            and expected.fields["status"] == case["status"]
+        )
         url = case.get("source_url")
         source_matches = url is None or url in source_urls(expected)
         superseded = case.get("supersedes")
@@ -377,14 +468,70 @@ def evaluate(records, limit, engine="auto", db_path=None):
             and (superseded not in ids or
                  (expected.id in ids and ids.index(expected.id) < ids.index(superseded)))
         )
-        ok = expected.id in ids and evidence_matches and source_matches and replacement_matches
-        passed += ok
-        position = ids.index(expected.id) + 1 if expected.id in ids else "-"
+        rank = ids.index(expected.id) + 1 if expected.id in ids else None
+        ok = bool(rank is not None and evidence_matches and source_matches and replacement_matches)
+        passed += int(ok)
+        if rank == 1 and ok:
+            top1 += 1
+        if rank is not None and ok:
+            rr_sum += 1.0 / rank
+        cat = case.get("category", "core")
+        bucket = by_category.setdefault(cat, {"passed": 0, "top1": 0, "total": 0})
+        bucket["total"] += 1
+        bucket["passed"] += int(ok)
+        if rank == 1 and ok:
+            bucket["top1"] += 1
         used_engine = results[0]["engine"] if results else engine
-        print(f"{'PASS' if ok else 'FAIL'} [{used_engine}] {case['intent']}: {expected.id} rank={position} "
-              f"evidence={evidence_matches} source={source_matches} replacement={replacement_matches}")
-    print(f"{passed}/{len(cases)} cases passed at top {limit} (engine={engine})")
-    return 0 if passed == len(cases) else 1
+        details.append(
+            {
+                "intent": case["intent"],
+                "category": cat,
+                "expected_id": expected.id,
+                "rank": rank,
+                "passed": ok,
+                "evidence": evidence_matches,
+                "source": source_matches,
+                "replacement": replacement_matches,
+                "top_ids": ids[:limit],
+                "engine": used_engine,
+                "elapsed_ms": round(elapsed_ms, 2),
+            }
+        )
+
+    total = max(1, len(cases))
+    return {
+        "suite": suite,
+        "engine": engine,
+        "limit": limit,
+        "total": len(cases),
+        "passed": passed,
+        "recall_at_k": round(passed / total, 4),
+        "recall_at_1": round(top1 / total, 4),
+        "mrr": round(rr_sum / total, 4),
+        "avg_ms": round(total_ms / total, 2),
+        "by_category": by_category,
+        "cases": details,
+    }
+
+
+def evaluate(records, limit, engine="auto", db_path=None, suite="core", as_json=False):
+    report = evaluate_report(records, limit, engine=engine, db_path=db_path, suite=suite)
+    if as_json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0 if report["passed"] == report["total"] else 1
+    for item in report["cases"]:
+        pos = item["rank"] if item["rank"] is not None else "-"
+        print(
+            f"{'PASS' if item['passed'] else 'FAIL'} [{item['engine']}] {item['intent']}: "
+            f"{item['expected_id']} rank={pos} evidence={item['evidence']} "
+            f"source={item['source']} replacement={item['replacement']}"
+        )
+    print(
+        f"{report['passed']}/{report['total']} cases passed at top {limit} "
+        f"(suite={suite}, engine={engine}, R@1={report['recall_at_1']:.2%}, "
+        f"R@{limit}={report['recall_at_k']:.2%}, MRR={report['mrr']:.4f}, avg={report['avg_ms']}ms)"
+    )
+    return 0 if report["passed"] == report["total"] else 1
 
 
 def main():
@@ -399,6 +546,7 @@ def main():
     search.add_argument("--since")
     search.add_argument("--scope", choices=("records", "journal", "history", "all"), default="records")
     search.add_argument("--exclude-superseded", action="store_true")
+    search.add_argument("--expand-graph", action="store_true")
     search.add_argument("--engine", choices=("auto", "fts5", "scan"), default="auto")
     search.add_argument("--db", type=Path)
     search.add_argument("--limit", type=int, default=5)
@@ -414,6 +562,8 @@ def main():
     benchmark = commands.add_parser("evaluate")
     benchmark.add_argument("--limit", type=int, default=5)
     benchmark.add_argument("--engine", choices=("auto", "fts5", "scan"), default="auto")
+    benchmark.add_argument("--suite", choices=("core", "semantic", "all"), default="core")
+    benchmark.add_argument("--json", action="store_true")
     benchmark.add_argument("--db", type=Path)
     ctx = commands.add_parser("context")
     ctx.add_argument("project")
@@ -439,6 +589,7 @@ def main():
             exclude_superseded=args.exclude_superseded,
             scope=args.scope,
             limit=args.limit,
+            expand_graph=args.expand_graph,
         )
         if args.json:
             print(json.dumps(rows, ensure_ascii=False, indent=2))
@@ -447,7 +598,14 @@ def main():
                 print(f"{row['id']}\t{row['status']}\t{row['evidence_level']}\t{row['path']}\t{row['title']}")
         return 0
     if args.command == "evaluate":
-        return evaluate(records, args.limit, engine=args.engine, db_path=args.db)
+        return evaluate(
+            records,
+            args.limit,
+            engine=args.engine,
+            db_path=args.db,
+            suite=args.suite,
+            as_json=args.json,
+        )
     if args.command == "context":
         try:
             pack = build_context(records, args.project, question=args.question, budget=args.budget, max_age=args.max_age)

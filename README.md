@@ -25,13 +25,14 @@ python scripts/wiki_build_index.py --check
 python scripts/wiki_index.py build
 python scripts/wiki_index.py check
 
-# 검색·컨텍스트 브리핑·관계 탐색 (records + journal/history 지원)
+# 검색·컨텍스트 브리핑·관계 탐색·건강검진 (records + journal/history + 1-hop 그래프 확장)
 python scripts/wiki_query.py context llm-wiki --question "검색 구조" --budget 1200
-python scripts/wiki_query.py search "저장소 분리" --project llm-wiki --status accepted --json
+python scripts/wiki_query.py search "저장소 분리" --project llm-wiki --status accepted --expand-graph --json
 python scripts/wiki_query.py search "배치" --scope history --json
 python scripts/wiki_query.py relations PWC-0011 --relation supersedes --depth 3
 python scripts/wiki_query.py audit
-python scripts/wiki_query.py evaluate --engine fts5
+python scripts/wiki_query.py evaluate --engine fts5 --suite all
+python scripts/wiki_lint.py
 
 # 새 기록 작성 보조 (ID 충돌 방지 · 유사 기록 탐지 · 템플릿 생성)
 python scripts/wiki_capture.py next-id WIKI --remote-prs
