@@ -110,6 +110,7 @@ def _search_with_engine(
     evidence_level=None,
     since=None,
     exclude_superseded=False,
+    scope="records",
     limit=5,
 ):
     use_fts = engine == "fts5" or (engine == "auto" and wiki_index is not None)
@@ -127,6 +128,7 @@ def _search_with_engine(
                 evidence_level=evidence_level,
                 since=since,
                 exclude_superseded=exclude_superseded,
+                scope=scope,
                 limit=limit,
                 auto_rebuild=True,
             )
@@ -301,6 +303,7 @@ def main():
     search.add_argument("--status")
     search.add_argument("--evidence-level")
     search.add_argument("--since")
+    search.add_argument("--scope", choices=("records", "journal", "history", "all"), default="records")
     search.add_argument("--exclude-superseded", action="store_true")
     search.add_argument("--engine", choices=("auto", "fts5", "scan"), default="auto")
     search.add_argument("--db", type=Path)
@@ -334,6 +337,7 @@ def main():
             evidence_level=args.evidence_level,
             since=args.since,
             exclude_superseded=args.exclude_superseded,
+            scope=args.scope,
             limit=args.limit,
         )
         if args.json:

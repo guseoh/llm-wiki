@@ -19,6 +19,31 @@ STATUSES = {
     "lesson": {"draft", "published"},
 }
 RELATIONS = ("depends_on", "supersedes", "related_to")
+SECRET_PATTERNS = (
+    ("API/token secret", re.compile(r"(?i)\b(?:sk-[a-z0-9_-]{20,}|gh[opusr]_[a-z0-9]{20,}|AKIA[0-9A-Z]{16})\b")),
+    ("Private key block", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")),
+    ("Inline credential assignment", re.compile(r"(?i)\b(?:api[_-]?key|password|access[_-]?token|client[_-]?secret)\s*[=:]\s*['\"]?[^\s'\"<>{}]{12,}")),
+)
+PERSONAL_PATH_RE = re.compile(
+    r"(?:[A-Za-z]:\\Users\\(?!(?:<|example|user\b|yourname|placeholder|\{\{))[^\\\s`\"')>]+|"
+    r"/(?:Users|home)/(?!(?:<|example|user\b|yourname|runner|placeholder|\{\{))[^/\s`\"')>]+)"
+)
+
+
+def check_public_safety(paths, root=ROOT):
+    """Scan public Markdown documents for leaked secrets or personal local home paths."""
+    findings = []
+    for path in sorted(paths):
+        if not path.is_file():
+            continue
+        label = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
+        for kind, pattern in SECRET_PATTERNS:
+            if pattern.search(text):
+                findings.append(f"{label}: potential secret detected ({kind})")
+        if PERSONAL_PATH_RE.search(text):
+            findings.append(f"{label}: personal local home path detected")
+    return findings
 
 
 def frontmatter(path):
@@ -158,6 +183,9 @@ def find_errors():
         for record in records.values():
             if Path(record).name not in content:
                 problems.append("Wiki/index.md missing record: " + record)
+    public_md = [p for p in (ROOT / "AGENTS.md", ROOT / "CLAUDE.md", ROOT / "README.md") if p.is_file()]
+    public_md.extend(sorted(WIKI.rglob("*.md")))
+    problems.extend(check_public_safety(public_md, root=ROOT))
     return problems, len(records)
 
 
