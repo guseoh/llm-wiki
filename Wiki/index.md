@@ -37,6 +37,14 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | ID | State | Decision | Project |
 | --- | --- | --- | --- |
 | [SHD-0001](decisions/SHD-0001.md) | accepted | 개발 작업 도구를 Orca로 통일 | shared |
+| [SHD-0013](decisions/SHD-0013.md) | accepted | VS Code 블로그 Obsidian 작성 호환 | shared |
+| [SHD-0014](decisions/SHD-0014.md) | accepted | VS Code · Obsidian 기술 블로그 작성 환경 충돌 방지 및 고도화 | shared |
+| [SHD-0006](decisions/SHD-0006.md) | accepted | 기술적 가설 및 실제 문제 중심의 연구·개발 범위 | shared |
+| [SHD-0007](decisions/SHD-0007.md) | accepted | FCA 에이전트 구현·사용자 설계 및 연구 운영 방식 | shared |
+| [SHD-0008](decisions/SHD-0008.md) | accepted | 시스템 조사 소프트웨어 패널형 초안 및 데스크톱 지원 범위 | shared |
+| [SHD-0009](decisions/SHD-0009.md) | accepted | 시스템 조사 소프트웨어 핵심 분석 엔진 Java 선정 | shared |
+| [SHD-0010](decisions/SHD-0010.md) | accepted | 시스템 조사 소프트웨어 Spring Boot 및 JPA 채택 | shared |
+| [SHD-0011](decisions/SHD-0011.md) | accepted | Software Intelligence Workbench 프로젝트 보류 및 설계 이력 보존 | shared |
 | [SHD-0002](decisions/SHD-0002.md) | accepted | Hermit 푸터 사용량 바 현행 디자인·설정 보존 | shared |
 | [SHD-0003](decisions/SHD-0003.md) | accepted | 기술 자체 구현·비교 실험 단일 연구 저장소 | shared |
 | [SHD-0004](decisions/SHD-0004.md) | accepted | 초기 연구 Java 고정 및 교재 학습 독립 운영 | shared |
@@ -85,7 +93,9 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [BLR-0011](decisions/BLR-0011.md) | accepted | Explain project reverse engineering for backend job seekers | backend-learning |
 | [BLR-0022](decisions/BLR-0022.md) | accepted | 설명 품질 유지·범위 제한·질문 기반 심화의 절충안 | backend-learning |
 | [BLR-0024](decisions/BLR-0024.md) | superseded | Spring 전용 학습 범위와 L1·L2·L3 깊이 체계 (이전 통합 결정) | backend-learning |
-| [BLR-0025](decisions/BLR-0025.md) | accepted | Spring 강의는 이론·완성 코드 중심, 사용자 과제·코드 제출 요구 없음 | backend-learning |
+| [BLR-0025](decisions/BLR-0025.md) | superseded | Spring 강의는 이론·완성 코드 중심, 사용자 과제·코드 제출 요구 없음 | backend-learning |
+| [BLR-0026](decisions/BLR-0026.md) | accepted | Spring 커리큘럼 V2 확정 — 8과정·37개 챕터와 강사형 수업 | backend-learning |
+| [BLR-0027](decisions/BLR-0027.md) | accepted | Spring 강의 설명 품질과 시각 자료 활용 기준 확정 | backend-learning |
 | [BLR-0028](decisions/BLR-0028.md) | accepted | Large-scale Board 실전 교재형 완성 코드·기술 실험·Lombok·선택 블로그 | backend-learning |
 | [BLR-0029](decisions/BLR-0029.md) | accepted | Large-scale Board 실무 수준 객체지향·SOLID·방어·예외·검증 품질 기준 | backend-learning |
 | [BLR-0030](decisions/BLR-0030.md) | accepted | Large-scale Board Flyway 미도입·SQL DDL 관리·Docker 후속 도입 | backend-learning |
@@ -230,9 +240,21 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [AGK-0001](knowledge/AGK-0001.md) | published | Backend AI adoption, Agent roles and learning FAQ (2026-11-05) | agentlab |
 | [BLK-0001](knowledge/BLK-0001.md) | published | Ubuntu/Linux/web-server 0–7 stage roadmap with evidence-based exercise gates | backend-learning |
 | [BLK-0002](knowledge/BLK-0002.md) | published | Approved Spring Core/Boot 7-course / 34-unit curriculum; 17 priority deep dives | backend-learning |
+| [BLK-0004](knowledge/BLK-0004.md) | published | Spring Framework / Spring Boot — 8과정·37개 챕터 커리큘럼 V2 | backend-learning |
 | [BLK-0003](knowledge/BLK-0003.md) | published | Java·Spring·JPA·Security 학습 재시작과 핵심 이해 중심 운영 가이드 | backend-learning |
 | [BLK-0005](knowledge/BLK-0005.md) | published | Spring Security 학습 로드맵 6부 24강과 순서의 기술 근거 | backend-learning |
 | [SHK-0001](knowledge/SHK-0001.md) | published | AWS Emulator: API fidelity, security boundaries, AI-agent validation loops (2026-11-13) | shared |
+| [SHK-0021](knowledge/SHK-0021.md) | published | 검색 인덱스 정합성 도구·기업 사례와 비교기 9종 입력 검증 | shared |
+| [SHK-0005](knowledge/SHK-0005.md) | draft | Failure Causality Analyzer — 장애 원인 분석 소프트웨어 연구 후보 및 심층 검토 계획 | shared |
+| [SHK-0006](knowledge/SHK-0006.md) | draft | Software Intelligence Workbench R04 — 영역별 분석 알고리즘 및 연구 설계 | shared |
+| [SHK-0007](knowledge/SHK-0007.md) | draft | Software Intelligence Workbench R05 — 전체 소프트웨어 아키텍처 | shared |
+| [SHK-0008](knowledge/SHK-0008.md) | draft | Software Intelligence Workbench R06 — 통합 워크벤치 UI/UX 상세 설계 | shared |
+| [SHK-0009](knowledge/SHK-0009.md) | draft | Software Intelligence Workbench R07 — 데이터 모델 및 저장소 상세 설계 | shared |
+| [SHK-0010](knowledge/SHK-0010.md) | draft | Software Intelligence Workbench R08 — 개발 로드맵 및 실험·검증 계획 | shared |
+| [SHK-0011](knowledge/SHK-0011.md) | draft | Software Intelligence Workbench R09 — 통합 설계 교정 및 외부 검토 계약 | shared |
+| [SHK-0012](knowledge/SHK-0012.md) | draft | Software Intelligence Workbench R11 — USM v0.2 및 분석 엔진 교정 설계 | shared |
+| [SHK-0013](knowledge/SHK-0013.md) | draft | Software Intelligence Workbench R12 — 아키텍처·저장소·UI/UX 교정 및 보존 설계 | shared |
+| [SHK-0014](knowledge/SHK-0014.md) | draft | Software Intelligence Workbench R13 — 기술 스택·구현 계획 종결 및 재개 계약 | shared |
 | [SHK-0024](knowledge/SHK-0024.md) | draft | Vivarium·oh-my-hermes 독자성과 선행 제품 비교 | shared |
 | [SHK-0002](knowledge/SHK-0002.md) | published | Obsidian Vault 안정화·성능 실측, 설정 정리·플러그인 업데이트, 시작 화면 저장본 깨짐 원인과 CSS 보정 (2026-11-27) | shared |
 | [SHK-0003](knowledge/SHK-0003.md) | published | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (12월 7일 OMH 및 멀티 에이전트 하네스 확장 벤치마킹 포함) | shared |
