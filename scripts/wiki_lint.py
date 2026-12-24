@@ -13,9 +13,16 @@ from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import re
+import sqlite3
 import unicodedata
 
 from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids
+try:
+    import wiki_embed
+    import wiki_index
+except ImportError:
+    wiki_embed = None
+    wiki_index = None
 
 TOKEN_RE = re.compile(r"[^\W_]{2,}")
 DATE_IN_NAME_RE = re.compile(r"(20\d{2}-\d{2}-\d{2})")
@@ -79,6 +86,55 @@ def _inbox_item_date(path):
     return datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).date()
 
 
+def _semantic_contradictions(by_project, connected_pairs, db_path, threshold=0.92):
+    if wiki_embed is None or db_path is None or not Path(db_path).is_file():
+        return []
+    conn = sqlite3.connect(str(db_path))
+    try:
+        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        if "chunk_embeddings" not in tables:
+            return []
+        rows = conn.execute(
+            "SELECT doc_id, vector FROM chunk_embeddings WHERE scope = 'records' AND chunk_id LIKE '%#0'"
+        ).fetchall()
+    except sqlite3.DatabaseError:
+        return []
+    finally:
+        conn.close()
+
+    vecs = {doc_id: wiki_embed.unpack_vector(blob) for doc_id, blob in rows}
+    findings = []
+    for proj, proj_recs in sorted(by_project.items()):
+        acc = sorted(
+            [r for r in proj_recs if r["type"] == "decision" and r["status"] == "accepted" and r["id"] in vecs],
+            key=lambda x: x["id"],
+        )
+        for i in range(len(acc)):
+            r1 = acc[i]
+            v1 = vecs[r1["id"]]
+            for j in range(i + 1, len(acc)):
+                r2 = acc[j]
+                if tuple(sorted((r1["id"], r2["id"]))) in connected_pairs:
+                    continue
+                v2 = vecs[r2["id"]]
+                if len(v1) != len(v2):
+                    continue
+                sim = wiki_embed.dot_product(v1, v2)
+                if sim >= threshold:
+                    findings.append(
+                        {
+                            "project": proj,
+                            "a_id": r1["id"],
+                            "a_title": r1["title"],
+                            "b_id": r2["id"],
+                            "b_title": r2["title"],
+                            "cosine": round(sim, 4),
+                        }
+                    )
+    findings.sort(key=lambda item: (-item["cosine"], item["a_id"], item["b_id"]))
+    return findings
+
+
 def lint_wiki(
     wiki_dir=WIKI,
     root=ROOT,
@@ -87,6 +143,9 @@ def lint_wiki(
     stale_days=30,
     inbox_stale_days=14,
     contradiction_threshold=0.45,
+    semantic=False,
+    semantic_threshold=0.92,
+    db_path=None,
 ):
     as_of = as_of or date.today()
     all_records = _load_records(wiki_dir=wiki_dir, root=root)
@@ -233,6 +292,13 @@ def lint_wiki(
                     )
     potential_contradictions.sort(key=lambda item: (-item["jaccard"], item["a_id"], item["b_id"]))
 
+    semantic_contradictions = []
+    if semantic:
+        target_db = Path(db_path) if db_path else (wiki_index.DEFAULT_DB if wiki_index else None)
+        semantic_contradictions = _semantic_contradictions(
+            by_project, connected_pairs, target_db, threshold=semantic_threshold
+        )
+
     return {
         "as_of": as_of.isoformat(),
         "project_filter": project,
@@ -243,12 +309,14 @@ def lint_wiki(
             "stale_inbox": len(stale_inbox),
             "stale_proposals": len(stale_proposals),
             "potential_contradictions": len(potential_contradictions),
+            "semantic_contradictions": len(semantic_contradictions),
         },
         "orphan_records": orphan_records,
         "snapshot_drift": snapshot_drift,
         "stale_inbox": stale_inbox,
         "stale_proposals": stale_proposals,
         "potential_contradictions": potential_contradictions,
+        "semantic_contradictions": semantic_contradictions,
     }
 
 
@@ -263,6 +331,8 @@ def format_markdown(report):
         f"- Stale proposals/drafts (>30d): {s['stale_proposals']}",
         f"- Potential contradiction/duplicate candidates: {s['potential_contradictions']}",
     ]
+    if report.get("semantic_contradictions"):
+        lines.append(f"- Semantic contradiction/duplicate candidates: {s.get('semantic_contradictions', 0)}")
     if report["snapshot_drift"]:
         lines += ["", "## Snapshot Drift"]
         for item in report["snapshot_drift"]:
@@ -277,6 +347,13 @@ def format_markdown(report):
             lines.append(
                 f"- `{item['project']}` {item['a_id']} <-> {item['b_id']} "
                 f"(jaccard={item['jaccard']}, terms={','.join(item['shared_terms'])})"
+            )
+    if report.get("semantic_contradictions"):
+        lines += ["", "## Semantic Contradictions / Duplicates (top 10)"]
+        for item in report["semantic_contradictions"][:10]:
+            lines.append(
+                f"- `{item['project']}` {item['a_id']} <-> {item['b_id']} "
+                f"(cosine={item['cosine']}): {item['a_title']} | {item['b_title']}"
             )
     if report["orphan_records"]:
         lines += ["", "## Orphan Records (top 15)"]
@@ -300,6 +377,9 @@ def main():
     parser.add_argument("--stale-days", type=int, default=30)
     parser.add_argument("--inbox-stale-days", type=int, default=14)
     parser.add_argument("--contradiction-threshold", type=float, default=0.45)
+    parser.add_argument("--semantic", action="store_true", help="Include vector-based contradiction detection")
+    parser.add_argument("--semantic-threshold", type=float, default=0.92)
+    parser.add_argument("--db", type=Path)
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
     args = parser.parse_args()
     report = lint_wiki(
@@ -308,6 +388,9 @@ def main():
         stale_days=args.stale_days,
         inbox_stale_days=args.inbox_stale_days,
         contradiction_threshold=args.contradiction_threshold,
+        semantic=args.semantic,
+        semantic_threshold=args.semantic_threshold,
+        db_path=args.db,
     )
     if args.format == "json":
         print(json.dumps(report, ensure_ascii=False, indent=2))

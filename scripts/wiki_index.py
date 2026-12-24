@@ -24,8 +24,12 @@ import tempfile
 import unicodedata
 
 from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids
+try:
+    import wiki_embed
+except ImportError:
+    wiki_embed = None
 
-SCHEMA_VERSION = "4"
+SCHEMA_VERSION = "5"
 DEFAULT_DB = ROOT / ".wiki-index" / "wiki.sqlite"
 NARRATIVE_FOLDERS = ("journal", "history")
 IGNORED_TERMS = {"어떤", "어떻게", "무엇", "있는가", "과거에", "당시", "현재", "무엇인가"}
@@ -304,6 +308,22 @@ def _create_schema(conn):
             headings,
             tokenize='trigram'
         );
+        CREATE TABLE embedding_meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        );
+        CREATE TABLE chunk_embeddings (
+            chunk_id TEXT PRIMARY KEY,
+            doc_id TEXT NOT NULL,
+            scope TEXT NOT NULL,
+            project TEXT NOT NULL,
+            heading TEXT NOT NULL,
+            chunk_sha256 TEXT NOT NULL,
+            snippet TEXT NOT NULL,
+            vector BLOB NOT NULL
+        );
+        CREATE INDEX idx_chunk_doc ON chunk_embeddings(doc_id);
+        CREATE INDEX idx_chunk_scope_proj ON chunk_embeddings(scope, project);
         """
     )
 
@@ -359,6 +379,7 @@ def _delete_record_by_path(conn, rel_path, item_id):
     conn.execute("DELETE FROM records_trigram WHERE id = ?", (item_id,))
     conn.execute("DELETE FROM edges WHERE source = ?", (item_id,))
     conn.execute("DELETE FROM records WHERE id = ? OR path = ?", (item_id, rel_path))
+    conn.execute("DELETE FROM chunk_embeddings WHERE doc_id = ?", (item_id,))
     conn.execute("DELETE FROM file_state WHERE path = ?", (rel_path,))
 
 
@@ -385,6 +406,7 @@ def _delete_narrative_by_path(conn, rel_path, item_id):
     conn.execute("DELETE FROM narratives_fts WHERE id = ?", (item_id,))
     conn.execute("DELETE FROM narratives_trigram WHERE id = ?", (item_id,))
     conn.execute("DELETE FROM narratives WHERE id = ? OR path = ?", (item_id, rel_path))
+    conn.execute("DELETE FROM chunk_embeddings WHERE doc_id = ?", (item_id,))
     conn.execute("DELETE FROM file_state WHERE path = ?", (rel_path,))
 
 
@@ -412,6 +434,37 @@ def _refresh_meta(conn):
         "narrative_count": nar_count,
         "built_at": built_at,
     }
+
+
+def _preserve_existing_embeddings(old_db_path, new_conn):
+    """Carry over valid chunk_embeddings from previous DB during atomic rebuild."""
+    if not old_db_path.is_file():
+        return
+    try:
+        old = sqlite3.connect(str(old_db_path))
+        try:
+            tables = {r[0] for r in old.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+            if "embedding_meta" not in tables or "chunk_embeddings" not in tables:
+                return
+            meta_rows = old.execute("SELECT key, value FROM embedding_meta").fetchall()
+            chunk_rows = old.execute(
+                "SELECT chunk_id, doc_id, scope, project, heading, chunk_sha256, snippet, vector FROM chunk_embeddings"
+            ).fetchall()
+            if meta_rows:
+                new_conn.executemany("INSERT OR REPLACE INTO embedding_meta VALUES (?,?)", meta_rows)
+            if chunk_rows:
+                valid_docs = {r[0] for r in new_conn.execute("SELECT id FROM records").fetchall()} | {
+                    r[0] for r in new_conn.execute("SELECT id FROM narratives").fetchall()
+                }
+                kept = [row for row in chunk_rows if row[1] in valid_docs]
+                new_conn.executemany(
+                    "INSERT OR REPLACE INTO chunk_embeddings VALUES (?,?,?,?,?,?,?,?)",
+                    kept,
+                )
+        finally:
+            old.close()
+    except sqlite3.DatabaseError:
+        pass
 
 
 def build_index(db_path=DEFAULT_DB, root=ROOT, wiki_dir=WIKI):
@@ -452,6 +505,7 @@ def build_index(db_path=DEFAULT_DB, root=ROOT, wiki_dir=WIKI):
                     continue
                 for path in sorted(folder.rglob("*.md")):
                     _upsert_narrative(conn, _parse_narrative(path, root, directory))
+            _preserve_existing_embeddings(db_path, conn)
             info = _refresh_meta(conn)
             conn.commit()
             check = conn.execute("PRAGMA quick_check").fetchone()
@@ -495,6 +549,9 @@ def index_status(db_path=DEFAULT_DB, root=ROOT, wiki_dir=WIKI, verify_hashes=Fal
                 row[0]: (row[1], row[2], row[3], row[4], row[5])
                 for row in conn.execute("SELECT path, scope, size, mtime_ns, sha256, item_id FROM file_state").fetchall()
             }
+            emb_meta = dict(conn.execute("SELECT key, value FROM embedding_meta").fetchall())
+            emb_chunks = conn.execute("SELECT COUNT(*) FROM chunk_embeddings").fetchone()[0]
+            emb_docs = conn.execute("SELECT COUNT(DISTINCT doc_id) FROM chunk_embeddings").fetchone()[0]
         finally:
             conn.close()
     except sqlite3.DatabaseError as exc:
@@ -536,6 +593,15 @@ def index_status(db_path=DEFAULT_DB, root=ROOT, wiki_dir=WIKI, verify_hashes=Fal
         "edge_count": int(meta.get("edge_count", 0)),
         "narrative_count": int(meta.get("narrative_count", 0)),
         "built_at": meta.get("built_at"),
+        "embeddings": {
+            "provider": emb_meta.get("provider"),
+            "model_id": emb_meta.get("model_id"),
+            "dimensions": int(emb_meta["dimensions"]) if "dimensions" in emb_meta else None,
+            "chunk_count": emb_chunks,
+            "doc_count": emb_docs,
+            "scope": emb_meta.get("scope"),
+            "updated_at": emb_meta.get("updated_at"),
+        },
         "reasons": reasons,
         "changed_paths": {"added": added, "removed": removed, "modified": changed},
     }
@@ -945,6 +1011,335 @@ def _attach_graph_context(conn, results, max_hits=3, max_neighbors=3):
     return results
 
 
+def sync_embeddings(
+    db_path=DEFAULT_DB,
+    root=ROOT,
+    wiki_dir=WIKI,
+    provider=None,
+    provider_name=None,
+    model=None,
+    dimensions=None,
+    scope="records",
+    force=False,
+):
+    """Incrementally embed new/changed Markdown chunks into SQLite chunk_embeddings."""
+    if wiki_embed is None:
+        raise RuntimeError("wiki_embed module is unavailable")
+    if scope not in ("records", "all"):
+        raise ValueError(f"invalid embed scope: {scope}")
+    db_path = Path(db_path)
+    root = Path(root)
+    wiki_dir = Path(wiki_dir)
+    ensure_index(db_path=db_path, root=root, wiki_dir=wiki_dir)
+
+    emb = provider or wiki_embed.create_provider(provider_name=provider_name, model=model, dimensions=dimensions)
+    if emb is None:
+        return {
+            "status": "skipped",
+            "reason": "embedding provider disabled or unavailable",
+            "db_path": str(db_path),
+        }
+
+    entries = load_index_entries(wiki_dir)
+    desired_chunks = []
+    for directory in RECORD_FOLDERS:
+        folder = wiki_dir / directory
+        if not folder.exists():
+            continue
+        for path in sorted(folder.rglob("*.md")):
+            rec = _parse_record(path, root, entries)
+            desired_chunks.extend(
+                wiki_embed.chunk_document(
+                    rec.id,
+                    "records",
+                    rec.fields["project"],
+                    rec.fields["type"],
+                    rec.fields["status"],
+                    rec.title,
+                    rec.text,
+                )
+            )
+    if scope == "all":
+        for directory in NARRATIVE_FOLDERS:
+            folder = wiki_dir / directory
+            if not folder.exists():
+                continue
+            for path in sorted(folder.rglob("*.md")):
+                doc = _parse_narrative(path, root, directory)
+                desired_chunks.extend(
+                    wiki_embed.chunk_document(
+                        doc.doc_id,
+                        doc.scope,
+                        doc.project,
+                        doc.scope,
+                        "published",
+                        doc.title,
+                        doc.text,
+                    )
+                )
+
+    conn = sqlite3.connect(str(db_path))
+    try:
+        meta = dict(conn.execute("SELECT key, value FROM embedding_meta").fetchall())
+        space_changed = (
+            meta.get("provider") != emb.provider_name
+            or meta.get("model_id") != emb.model_id
+            or meta.get("dimensions") != str(emb.dimensions)
+        )
+        reset_performed = False
+        if force or space_changed:
+            conn.execute("DELETE FROM chunk_embeddings")
+            reset_performed = True
+
+        existing = dict(conn.execute("SELECT chunk_id, chunk_sha256 FROM chunk_embeddings").fetchall())
+        desired_map = {c.chunk_id: c for c in desired_chunks}
+
+        stale_ids = sorted(set(existing) - set(desired_map))
+        if stale_ids:
+            conn.executemany("DELETE FROM chunk_embeddings WHERE chunk_id = ?", [(cid,) for cid in stale_ids])
+
+        to_embed = [
+            c for c in desired_chunks
+            if existing.get(c.chunk_id) != c.chunk_sha256
+        ]
+
+        updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        meta_rows = [
+            ("provider", emb.provider_name),
+            ("model_id", emb.model_id),
+            ("dimensions", str(emb.dimensions)),
+            ("normalized", "1"),
+            ("scope", scope),
+            ("updated_at", updated_at),
+        ]
+        conn.executemany("INSERT OR REPLACE INTO embedding_meta VALUES (?,?)", meta_rows)
+        conn.commit()
+
+        checkpoint_items = max(1, int(getattr(emb, "batch_size", 20)))
+        checkpoint_chars = max(2000, int(getattr(emb, "max_batch_chars", 10000)))
+        embedded_done = 0
+        idx = 0
+        while idx < len(to_embed):
+            batch = []
+            batch_chars = 0
+            while idx < len(to_embed) and len(batch) < checkpoint_items:
+                item = to_embed[idx]
+                if batch and batch_chars + len(item.text) > checkpoint_chars:
+                    break
+                batch.append(item)
+                batch_chars += len(item.text)
+                idx += 1
+            vectors = emb.embed_documents([c.text for c in batch], titles=[c.heading for c in batch])
+            if len(vectors) != len(batch):
+                raise RuntimeError(f"embedding count mismatch: expected {len(batch)}, got {len(vectors)}")
+            rows = [
+                (
+                    c.chunk_id,
+                    c.doc_id,
+                    c.scope,
+                    c.project,
+                    c.heading,
+                    c.chunk_sha256,
+                    c.snippet,
+                    wiki_embed.pack_vector(vec),
+                )
+                for c, vec in zip(batch, vectors)
+            ]
+            conn.executemany(
+                "INSERT OR REPLACE INTO chunk_embeddings VALUES (?,?,?,?,?,?,?,?)",
+                rows,
+            )
+            conn.commit()
+            embedded_done += len(batch)
+            if len(to_embed) > checkpoint_items:
+                print(f"[wiki_index] embedded {embedded_done}/{len(to_embed)} chunks...", file=sys.stderr, flush=True)
+
+        updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        conn.execute("INSERT OR REPLACE INTO embedding_meta VALUES (?,?)", ("updated_at", updated_at))
+        conn.commit()
+        total_chunks = conn.execute("SELECT COUNT(*) FROM chunk_embeddings").fetchone()[0]
+        total_docs = conn.execute("SELECT COUNT(DISTINCT doc_id) FROM chunk_embeddings").fetchone()[0]
+    finally:
+        conn.close()
+
+    return {
+        "status": "ok",
+        "db_path": str(db_path),
+        "provider": emb.provider_name,
+        "model_id": emb.model_id,
+        "dimensions": emb.dimensions,
+        "scope": scope,
+        "reset_performed": reset_performed,
+        "embedded_chunks": len(to_embed),
+        "reused_chunks": len(desired_chunks) - len(to_embed),
+        "removed_chunks": len(stale_ids),
+        "total_chunks": total_chunks,
+        "total_docs": total_docs,
+        "updated_at": updated_at,
+    }
+
+
+def _vector_search_docs(conn, query_vec, allowed_doc_ids, scope="records"):
+    """Exact cosine similarity over L2-normalized float32 BLOBs for allowed docs."""
+    if not allowed_doc_ids or wiki_embed is None:
+        return {}
+    id_list = sorted(allowed_doc_ids)
+    best = {}  # doc_id -> (sim, snippet)
+    batch_size = 400
+    for start in range(0, len(id_list), batch_size):
+        chunk_ids = id_list[start : start + batch_size]
+        ph = ",".join("?" for _ in chunk_ids)
+        params = list(chunk_ids)
+        scope_sql = ""
+        if scope in ("records", "journal", "history"):
+            scope_sql = " AND scope = ?"
+            params.append(scope)
+        rows = conn.execute(
+            f"SELECT doc_id, snippet, vector FROM chunk_embeddings WHERE doc_id IN ({ph}){scope_sql}",
+            params,
+        ).fetchall()
+        for row in rows:
+            vec = wiki_embed.unpack_vector(row["vector"])
+            if len(vec) != len(query_vec):
+                continue
+            sim = wiki_embed.dot_product(query_vec, vec)
+            doc_id = row["doc_id"]
+            prev = best.get(doc_id)
+            if prev is None or sim > prev[0]:
+                best[doc_id] = (sim, row["snippet"])
+    return best
+
+
+def _load_record_rows(conn, project=None, record_type=None, status=None, evidence_level=None, since=None, exclude_superseded=False):
+    filters = []
+    params = []
+    if project is not None:
+        filters.append("r.project = ?")
+        params.append(project)
+    if record_type is not None:
+        filters.append("r.type = ?")
+        params.append(record_type)
+    if status is not None:
+        filters.append("r.status = ?")
+        params.append(status)
+    if evidence_level is not None:
+        filters.append("r.evidence_level = ?")
+        params.append(evidence_level)
+    if since is not None:
+        filters.append("r.updated_at >= ?")
+        params.append(since)
+    if exclude_superseded:
+        filters.append("r.status != 'superseded'")
+    where_sql = (" WHERE " + " AND ".join(filters)) if filters else ""
+    rows = conn.execute(
+        f"SELECT id, type, project, status, evidence_level, created_at, updated_at, "
+        f"path, title, index_entry, sources_json, depends_on_json, supersedes_json, related_to_json "
+        f"FROM records r{where_sql}",
+        params,
+    ).fetchall()
+    return {row["id"]: row for row in rows}
+
+
+def _fuse_hybrid_records(
+    conn,
+    fts_rows,
+    query_vec,
+    ids,
+    looking_for_replacement,
+    project=None,
+    record_type=None,
+    status=None,
+    evidence_level=None,
+    since=None,
+    exclude_superseded=False,
+    limit=5,
+    rrf_k=60,
+    fts_weight=0.50,
+    vec_weight=0.50,
+):
+    row_map = _load_record_rows(
+        conn,
+        project=project,
+        record_type=record_type,
+        status=status,
+        evidence_level=evidence_level,
+        since=since,
+        exclude_superseded=exclude_superseded,
+    )
+    if not row_map:
+        return []
+    vec_scores = _vector_search_docs(conn, query_vec, set(row_map), scope="records")
+    if not vec_scores:
+        return None  # No vectors available for this filter -> let caller fall back to fts5
+
+    superseded_by_map = {}
+    for src, tgt in conn.execute("SELECT source, target FROM edges WHERE relation = 'supersedes'"):
+        superseded_by_map.setdefault(tgt, []).append(src)
+
+    fts_rank_map = {row["id"]: idx + 1 for idx, row in enumerate(fts_rows)}
+    fts_by_id = {row["id"]: row for row in fts_rows}
+
+    vec_ranked = sorted(
+        vec_scores.items(),
+        key=lambda kv: (-kv[1][0], STATUS_RANK.get(row_map[kv[0]]["status"], 2), kv[0]),
+    )[: max(limit * 6, 30)]
+    vec_rank_map = {doc_id: idx + 1 for idx, (doc_id, _) in enumerate(vec_ranked)}
+
+    candidate_ids = set(fts_rank_map) | set(vec_rank_map)
+    fused = []
+    for rid in candidate_ids:
+        rec = row_map.get(rid)
+        if rec is None:
+            continue
+        supersedes = json.loads(rec["supersedes_json"])
+        score = 0.0
+        if rid in fts_rank_map:
+            score += fts_weight / (rrf_k + fts_rank_map[rid])
+        if rid in vec_rank_map:
+            sim = vec_scores[rid][0]
+            score += vec_weight / (rrf_k + vec_rank_map[rid])
+            if sim > 0.55:
+                score += (sim - 0.55) * 0.008
+        if rid in ids:
+            score += 10.0
+        if looking_for_replacement and ids.intersection(supersedes):
+            score += 15.0
+        fused.append((score, rid, rec, supersedes))
+
+    fused.sort(key=lambda item: (-item[0], STATUS_RANK.get(item[2]["status"], 2), item[1]))
+    results = []
+    for score, rid, rec, supersedes in fused[:limit]:
+        fts_hit = fts_by_id.get(rid)
+        vec_hit = vec_scores.get(rid)
+        snippet = (fts_hit["snippet"] if fts_hit else (vec_hit[1] if vec_hit else rec["title"]))[:180]
+        results.append(
+            {
+                "id": rid,
+                "scope": "records",
+                "type": rec["type"],
+                "project": rec["project"],
+                "status": rec["status"],
+                "evidence_level": rec["evidence_level"],
+                "created_at": rec["created_at"],
+                "updated_at": rec["updated_at"],
+                "path": rec["path"],
+                "title": rec["title"],
+                "score": round(score, 6),
+                "fts_rank": fts_rank_map.get(rid),
+                "vec_rank": vec_rank_map.get(rid),
+                "vec_sim": round(vec_hit[0], 4) if vec_hit else None,
+                "sources": json.loads(rec["sources_json"]),
+                "depends_on": json.loads(rec["depends_on_json"]),
+                "supersedes": supersedes,
+                "superseded_by": sorted(superseded_by_map.get(rid, [])),
+                "related_to": json.loads(rec["related_to_json"]),
+                "snippet": snippet,
+                "engine": "hybrid",
+            }
+        )
+    return results
+
+
 def search_index(
     question,
     db_path=DEFAULT_DB,
@@ -960,6 +1355,9 @@ def search_index(
     limit=5,
     auto_rebuild=True,
     expand_graph=False,
+    hybrid=False,
+    provider=None,
+    provider_name=None,
 ):
     if limit < 1:
         raise ValueError("limit must be positive")
@@ -979,23 +1377,68 @@ def search_index(
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     try:
-        results = []
+        want_hybrid = hybrid in (True, "auto", "hybrid") and scope in ("records", "all") and bool(question.strip())
+        candidate_limit = max(limit * 6, 30) if want_hybrid else limit
+
+        rec_results = []
+        fallback_reason = None
         if scope in ("records", "all"):
-            results.extend(
-                _search_records_sql(
-                    conn,
-                    terms,
-                    ids,
-                    looking_for_replacement,
-                    project=project,
-                    record_type=record_type,
-                    status=status,
-                    evidence_level=evidence_level,
-                    since=since,
-                    exclude_superseded=exclude_superseded,
-                    limit=limit,
-                )
+            fts_rows = _search_records_sql(
+                conn,
+                terms,
+                ids,
+                looking_for_replacement,
+                project=project,
+                record_type=record_type,
+                status=status,
+                evidence_level=evidence_level,
+                since=since,
+                exclude_superseded=exclude_superseded,
+                limit=candidate_limit,
             )
+            used_hybrid = False
+            if want_hybrid and wiki_embed is not None:
+                emb_meta = dict(conn.execute("SELECT key, value FROM embedding_meta").fetchall())
+                emb_count = conn.execute("SELECT COUNT(*) FROM chunk_embeddings WHERE scope = 'records'").fetchone()[0]
+                if emb_count > 0 and emb_meta.get("provider"):
+                    try:
+                        emb = provider or wiki_embed.create_provider(
+                            provider_name=provider_name or emb_meta.get("provider"),
+                            model=emb_meta.get("model_id"),
+                            dimensions=int(emb_meta.get("dimensions", wiki_embed.DEFAULT_DIMENSIONS)),
+                        )
+                        if emb is None:
+                            fallback_reason = "embedding provider disabled or unavailable"
+                        else:
+                            q_vec = emb.embed_query(question)
+                            fused = _fuse_hybrid_records(
+                                conn,
+                                fts_rows,
+                                q_vec,
+                                ids,
+                                looking_for_replacement,
+                                project=project,
+                                record_type=record_type,
+                                status=status,
+                                evidence_level=evidence_level,
+                                since=since,
+                                exclude_superseded=exclude_superseded,
+                                limit=limit,
+                            )
+                            if fused is not None:
+                                rec_results = fused
+                                used_hybrid = True
+                    except Exception as exc:
+                        fallback_reason = f"{type(exc).__name__}: {exc}"
+                else:
+                    fallback_reason = "no embeddings built yet"
+            if not used_hybrid:
+                rec_results = fts_rows[:limit]
+                if fallback_reason and hybrid in (True, "hybrid"):
+                    for row in rec_results:
+                        row["fallback_reason"] = fallback_reason
+
+        results = list(rec_results)
         if scope in ("journal", "history", "all") and record_type is None and status is None and evidence_level is None:
             results.extend(
                 _search_narratives_sql(
@@ -1024,6 +1467,19 @@ def main():
     b = sub.add_parser("build", help="Build or incrementally update the derived SQLite FTS5 index")
     b.add_argument("--db", type=Path, default=DEFAULT_DB)
     b.add_argument("--force", action="store_true")
+    b.add_argument("--embed", action="store_true", help="Also sync vector embeddings after FTS5 build")
+    b.add_argument("--provider", choices=("auto", "gemini", "local", "off"), default=None)
+    b.add_argument("--model", default=None)
+    b.add_argument("--dimensions", type=int, default=None)
+    b.add_argument("--embed-scope", choices=("records", "all"), default="records")
+
+    em = sub.add_parser("embed", help="Incrementally build/sync vector embeddings in SQLite")
+    em.add_argument("--db", type=Path, default=DEFAULT_DB)
+    em.add_argument("--provider", choices=("auto", "gemini", "local", "off"), default=None)
+    em.add_argument("--model", default=None)
+    em.add_argument("--dimensions", type=int, default=None)
+    em.add_argument("--scope", choices=("records", "all"), default="records")
+    em.add_argument("--force", action="store_true")
 
     st = sub.add_parser("status", help="Inspect index freshness and integrity")
     st.add_argument("--db", type=Path, default=DEFAULT_DB)
@@ -1043,14 +1499,35 @@ def main():
     sr.add_argument("--scope", choices=("records", "journal", "history", "all"), default="records")
     sr.add_argument("--exclude-superseded", action="store_true")
     sr.add_argument("--expand-graph", action="store_true")
+    sr.add_argument("--hybrid", action="store_true", help="Use FTS5 + Vector RRF hybrid ranking when embeddings exist")
     sr.add_argument("--limit", type=int, default=5)
     sr.add_argument("--json", action="store_true")
 
     args = parser.parse_args()
     if args.command == "build":
         info = ensure_index(db_path=args.db, force=args.force)
+        if args.embed:
+            info["embeddings"] = sync_embeddings(
+                db_path=args.db,
+                provider_name=args.provider,
+                model=args.model,
+                dimensions=args.dimensions,
+                scope=args.embed_scope,
+                force=args.force,
+            )
         print(json.dumps(info, ensure_ascii=False, indent=2))
         return 0
+    if args.command == "embed":
+        info = sync_embeddings(
+            db_path=args.db,
+            provider_name=args.provider,
+            model=args.model,
+            dimensions=args.dimensions,
+            scope=args.scope,
+            force=args.force,
+        )
+        print(json.dumps(info, ensure_ascii=False, indent=2))
+        return 0 if info.get("status") == "ok" else 1
     if args.command == "status":
         print(json.dumps(index_status(db_path=args.db, verify_hashes=args.verify_hashes), ensure_ascii=False, indent=2))
         return 0
@@ -1070,6 +1547,7 @@ def main():
         scope=args.scope,
         limit=args.limit,
         expand_graph=args.expand_graph,
+        hybrid=args.hybrid,
     )
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))

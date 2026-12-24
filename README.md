@@ -21,18 +21,21 @@ python scripts/wiki_validate.py
 # 경량 라우팅 인덱스(Wiki/indexes/) 생성 및 최신성 검증
 python scripts/wiki_build_index.py --check
 
-# 파생 SQLite FTS5 + trigram 증분 색인 생성 및 상태 점검
+# 파생 SQLite FTS5 + trigram 증분 색인 생성 및 상태 점검 (선택적 Gemini 하이브리드 임베딩)
 python scripts/wiki_index.py build
+python scripts/wiki_index.py embed --provider gemini --scope records
 python scripts/wiki_index.py check
 
-# 검색·컨텍스트 브리핑·관계 탐색·건강검진 (records + journal/history + 1-hop 그래프 확장)
+# 검색·컨텍스트 브리핑·관계 탐색·건강검진 (records + journal/history + 1-hop 그래프 + 하이브리드 RAG)
 python scripts/wiki_query.py context llm-wiki --question "검색 구조" --budget 1200
 python scripts/wiki_query.py search "저장소 분리" --project llm-wiki --status accepted --expand-graph --json
+python scripts/wiki_query.py search "TLS 만료 갱신 뒤 웹서버 재적용 실패" --engine hybrid --json
 python scripts/wiki_query.py search "배치" --scope history --json
 python scripts/wiki_query.py relations PWC-0011 --relation supersedes --depth 3
 python scripts/wiki_query.py audit
 python scripts/wiki_query.py evaluate --engine fts5 --suite all
-python scripts/wiki_lint.py
+python scripts/wiki_query.py evaluate --engine hybrid --suite all
+python scripts/wiki_lint.py --semantic
 
 # 새 기록 작성 보조 (ID 충돌 방지 · 유사 기록 탐지 · 템플릿 생성)
 python scripts/wiki_capture.py next-id WIKI --remote-prs

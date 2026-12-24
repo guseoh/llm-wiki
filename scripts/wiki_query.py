@@ -160,13 +160,15 @@ def _search_with_engine(
     scope="records",
     limit=5,
     expand_graph=False,
+    provider=None,
 ):
-    use_fts = engine == "fts5" or (engine == "auto" and wiki_index is not None)
+    use_fts = engine in ("fts5", "hybrid") or (engine == "auto" and wiki_index is not None)
     if use_fts:
         if wiki_index is None:
-            raise RuntimeError("wiki_index module unavailable for fts5 engine")
+            raise RuntimeError("wiki_index module unavailable for fts5/hybrid engine")
         try:
             target_db = Path(db_path) if db_path else wiki_index.DEFAULT_DB
+            hybrid_mode = "hybrid" if engine == "hybrid" else ("auto" if engine == "auto" else False)
             rows = wiki_index.search_index(
                 question,
                 db_path=target_db,
@@ -180,10 +182,12 @@ def _search_with_engine(
                 limit=limit,
                 auto_rebuild=True,
                 expand_graph=expand_graph,
+                hybrid=hybrid_mode,
+                provider=provider,
             )
             return rows
         except (sqlite3.Error, OSError):
-            if engine == "fts5":
+            if engine in ("fts5", "hybrid"):
                 raise
     matched = lookup(
         records,
@@ -547,7 +551,7 @@ def main():
     search.add_argument("--scope", choices=("records", "journal", "history", "all"), default="records")
     search.add_argument("--exclude-superseded", action="store_true")
     search.add_argument("--expand-graph", action="store_true")
-    search.add_argument("--engine", choices=("auto", "fts5", "scan"), default="auto")
+    search.add_argument("--engine", choices=("auto", "fts5", "hybrid", "scan"), default="auto")
     search.add_argument("--db", type=Path)
     search.add_argument("--limit", type=int, default=5)
     search.add_argument("--json", action="store_true")
@@ -561,7 +565,7 @@ def main():
     report.add_argument("--db", type=Path)
     benchmark = commands.add_parser("evaluate")
     benchmark.add_argument("--limit", type=int, default=5)
-    benchmark.add_argument("--engine", choices=("auto", "fts5", "scan"), default="auto")
+    benchmark.add_argument("--engine", choices=("auto", "fts5", "hybrid", "scan"), default="auto")
     benchmark.add_argument("--suite", choices=("core", "semantic", "all"), default="core")
     benchmark.add_argument("--json", action="store_true")
     benchmark.add_argument("--db", type=Path)
