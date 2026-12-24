@@ -30,8 +30,8 @@
 
 | ID | 상태 | 갱신일 | 제목 |
 | --- | --- | --- | --- |
-| [PWK-0002](../knowledge/PWK-0002.md) | published | 2026-11-05 | JVM 워밍업 비용과 CRaC — 330초에서 2~3초로 단축한 운영 사례 |
-| [SHK-0001](../knowledge/SHK-0001.md) | published | 2026-11-13 | AWS Emulator — 로컬 AWS API 검증과 AI 에이전트 개발 루프 (2026-11-13) |
+| [PWK-0002](../knowledge/PWK-0002.md) | published | 2026-12-24 | JVM 워밍업 비용과 CRaC — 330초에서 2~3초로 단축한 운영 사례 |
+| [SHK-0001](../knowledge/SHK-0001.md) | published | 2026-12-24 | AWS Emulator — 로컬 AWS API 검증과 AI 에이전트 개발 루프 (2026-11-13) |
 | [SHK-0002](../knowledge/SHK-0002.md) | published | 2026-12-09 | Obsidian Vault 안정화·성능 진단, 설정 정리와 시작 화면 깨짐 보정 (2026-11-25 ~ 2026-11-27) |
 | [SHK-0003](../knowledge/SHK-0003.md) | published | 2026-12-07 | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (2026-11-27) |
 | [SHK-0004](../knowledge/SHK-0004.md) | draft | 2026-12-07 | 독립 기술 블로그 글 주제 후보 51개 |
