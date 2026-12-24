@@ -37,6 +37,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | ID | State | Decision | Project |
 | --- | --- | --- | --- |
 | [SHD-0001](decisions/SHD-0001.md) | accepted | 개발 작업 도구를 Orca로 통일 | shared |
+| [SHD-0014](decisions/SHD-0014.md) | accepted | VS Code · Obsidian 기술 블로그 작성 환경 충돌 방지 및 고도화 | shared |
 | [SHD-0002](decisions/SHD-0002.md) | accepted | Hermit 푸터 사용량 바 현행 디자인·설정 보존 | shared |
 | [SHD-0003](decisions/SHD-0003.md) | accepted | 기술 자체 구현·비교 실험 단일 연구 저장소 | shared |
 | [SHD-0004](decisions/SHD-0004.md) | accepted | 초기 연구 Java 고정 및 교재 학습 독립 운영 | shared |
