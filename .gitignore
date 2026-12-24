@@ -1,0 +1,24 @@
+# Derived local search index (rebuilt reproducibly from Wiki/)
+.wiki-index/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.tmp
+
+# Python caches
+__pycache__/
+*.py[cod]
+/scripts/**/__pycache__/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local secrets / private scratch (never commit)
+.env
+.env.*
+*.local.json
+backups/

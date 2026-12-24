@@ -31,7 +31,7 @@ python scripts/wiki_query.py evaluate
 
 | 클라이언트 | 접근 경로 |
 | --- | --- |
-| ChatGPT | GitHub 연결 또는 접근 가능한 공개 [Wiki 인덱스](https://github.com/guseoh/cs/blob/main/Wiki/index.md) |
+| ChatGPT | GitHub 연결 또는 접근 가능한 공개 [Wiki 인덱스](https://github.com/guseoh/llm-wiki/blob/main/Wiki/index.md) |
 | Codex | 로컬 Vault 및 공식 Obsidian CLI(허용 시), 최신 Git 작업 복사본 또는 GitHub 원문 |
 | Claude | Claude Code/Cowork에서 허용된 로컬 Vault 또는 GitHub 원문; 일반 채팅은 허용된 연결 |
 | Antigravity | 프로젝트 규칙과 설치된 공식 Obsidian 스킬, 허용된 로컬 CLI 또는 GitHub 원문 |

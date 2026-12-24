@@ -44,7 +44,7 @@ def retrieve(repo, token=None, opener=urlopen):
     The journal's stable identifiers recover gaps after skipped runs.
     """
     base = "https://api.github.com/repos/" + repo + "/pulls?state=closed&sort=created&direction=asc&per_page=100"
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "cs-llm-wiki-intake"}
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "llm-wiki-intake"}
     if token:
         headers["Authorization"] = "Bearer " + token
     by_number = {}

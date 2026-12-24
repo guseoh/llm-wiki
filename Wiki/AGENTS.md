@@ -37,7 +37,7 @@ Wiki는 AI가 프로젝트의 결정·근거·진행 상태·실패를 재사용
 5. 원격 브랜치 목록을 재조회하고 삭제 여부를 검증한다. 평상시 main만 유지하되 진행 중·미반영·보호·미확인 브랜치는 자동 삭제하지 않는다. 사용자의 별도 명시적 일괄 삭제 지시는 그 범위에서만 적용한다. 타 작업의 로컬 브랜치/worktree는 임의 삭제하지 않는다.
 6. Wiki 검증, 병합, 브랜치 삭제, 로컬 동기화를 별개로 보고한다. 삭제 기능이 없으면 제한을 우회하지 않고 미완료와 수동 방법을 명시한다.
 
-[WIKI-0004](decisions/WIKI-0004.md)의 안전 기준은 유지한다. GitHub 자동 head 삭제 설정은 실제 조회로 확인한다. `daily-tech`는 [전용 계약](../References/Tech%20Articles/README.md)에 따른 임시 브랜치이며 Wiki PR 절차의 예외다.
+[WIKI-0004](decisions/WIKI-0004.md)의 안전 기준은 유지한다. GitHub 자동 head 삭제 설정은 실제 조회로 확인한다. `daily-tech`는 [notes 전용 계약](https://github.com/guseoh/notes/blob/main/References/Tech%20Articles/README.md)에 따른 임시 브랜치이며 Wiki PR 절차의 예외다.
 
 ## 자동화 경계
-[수집](../.github/workflows/wiki-intake.yml)은 공개 PR 메타데이터만, [Issue 인수인계](../.github/workflows/wiki-handoff.yml)는 공개 소유자 제출 후보만 다룬다. [검증](../.github/workflows/wiki-validation.yml)은 문서 구조·검색·테스트를 검사한다. 어떠한 파일도 다른 세션의 비공개 대화나 로컬 환경을 자동 조회하지 않는다. [Obsidian 동기화](../.github/OBSIDIAN_SYNC.md)를 따른다.
+[수집](../.github/workflows/wiki-intake.yml)은 공개 PR 메타데이터만, [Issue 인수인계](../.github/workflows/wiki-handoff.yml)는 공개 소유자 제출 후보만 다룬다. [검증](../.github/workflows/wiki-validation.yml)은 문서 구조·검색·테스트를 검사한다. 어떠한 파일도 다른 세션의 비공개 대화나 로컬 환경을 자동 조회하지 않는다. 학습 Vault 동기화는 [Obsidian 동기화(notes)](https://github.com/guseoh/notes/blob/main/.github/OBSIDIAN_SYNC.md)를 따른다.

@@ -3,6 +3,16 @@ on:
   pull_request:
     paths:
       - "AGENTS.md"
+      - "CLAUDE.md"
+      - "Wiki/**"
+      - "scripts/wiki_*.py"
+      - "scripts/test_wiki_*.py"
+      - ".github/workflows/wiki-*.yml"
+  push:
+    branches: [main]
+    paths:
+      - "AGENTS.md"
+      - "CLAUDE.md"
       - "Wiki/**"
       - "scripts/wiki_*.py"
       - "scripts/test_wiki_*.py"
@@ -22,7 +32,13 @@ jobs:
           python-version: "3.12"
       - name: Check Wiki references and metadata
         run: python scripts/wiki_validate.py
-      - name: Evaluate Wiki retrieval and evidence
-        run: python scripts/wiki_query.py evaluate
-      - name: Test source-intake safety and determinism
+      - name: Build and verify derived SQLite FTS5 index
+        run: |
+          python scripts/wiki_index.py build
+          python scripts/wiki_index.py check
+      - name: Evaluate Wiki retrieval (FTS5 and scan parity)
+        run: |
+          python scripts/wiki_query.py evaluate --engine fts5
+          python scripts/wiki_query.py evaluate --engine scan
+      - name: Test source-intake safety, indexing, and determinism
         run: python -m unittest discover -s scripts -p 'test_wiki_*.py' -v
