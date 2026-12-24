@@ -255,6 +255,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHK-0012](knowledge/SHK-0012.md) | draft | Software Intelligence Workbench R11 — USM v0.2 및 분석 엔진 교정 설계 | shared |
 | [SHK-0013](knowledge/SHK-0013.md) | draft | Software Intelligence Workbench R12 — 아키텍처·저장소·UI/UX 교정 및 보존 설계 | shared |
 | [SHK-0014](knowledge/SHK-0014.md) | draft | Software Intelligence Workbench R13 — 기술 스택·구현 계획 종결 및 재개 계약 | shared |
+| [SHK-0024](knowledge/SHK-0024.md) | draft | Vivarium·oh-my-hermes 독자성과 선행 제품 비교 | shared |
 | [SHK-0002](knowledge/SHK-0002.md) | published | Obsidian Vault 안정화·성능 실측, 설정 정리·플러그인 업데이트, 시작 화면 저장본 깨짐 원인과 CSS 보정 (2026-11-27) | shared |
 | [SHK-0003](knowledge/SHK-0003.md) | published | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (12월 7일 OMH 및 멀티 에이전트 하네스 확장 벤치마킹 포함) | shared |
 | [SHK-0004](knowledge/SHK-0004.md) | draft | 독립 기술 블로그 글 주제 51개 및 우선 작성 후보 | shared |
