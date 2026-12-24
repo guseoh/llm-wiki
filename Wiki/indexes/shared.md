@@ -1,0 +1,57 @@
+# `shared` Wiki 색인 (자동 생성)
+
+> 총 41건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+
+## 프로젝트 스냅샷
+
+- [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) (active, updated `2026-12-19`): 공통 개발 환경 운영
+- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2026-12-07`): Hermit (Windows 에이전트 IDE)
+
+## 유효/제안 결정
+
+| ID | 상태 | 갱신일 | 제목 |
+| --- | --- | --- | --- |
+| [SHD-0001](../decisions/SHD-0001.md) | accepted | 2026-11-21 | 개발 작업 도구를 Orca로 통일 |
+| [SHD-0002](../decisions/SHD-0002.md) | accepted | 2026-12-07 | Hermit 푸터 사용량 바의 현행 디자인과 사용자 설정 보존 |
+| [SHD-0003](../decisions/SHD-0003.md) | accepted | 2026-12-08 | 기술 자체 구현·비교 실험을 단일 연구 저장소에서 진행 |
+| [SHD-0004](../decisions/SHD-0004.md) | accepted | 2026-12-08 | 기술 연구 초기 구현 언어 Java 고정 및 교재 학습 독립 운영 |
+| [SHD-0005](../decisions/SHD-0005.md) | accepted | 2026-12-08 | 기술 연구 저장소 내부 학습 문서와 README 주제 색인 |
+| [SHD-0006](../decisions/SHD-0006.md) | accepted | 2026-12-10 | 기술적 가설 및 실제 문제 중심의 연구·개발 범위 |
+| [SHD-0007](../decisions/SHD-0007.md) | accepted | 2026-12-10 | FCA 연구·개발 협업 방식 |
+| [SHD-0008](../decisions/SHD-0008.md) | accepted | 2026-12-10 | 시스템 조사 소프트웨어의 패널형 초안과 지원 환경 |
+| [SHD-0009](../decisions/SHD-0009.md) | accepted | 2026-12-10 | 시스템 조사 소프트웨어의 핵심 엔진 언어 선정 |
+| [SHD-0010](../decisions/SHD-0010.md) | accepted | 2026-12-10 | 시스템 조사 소프트웨어의 Spring Boot 및 JPA 채택 |
+| [SHD-0011](../decisions/SHD-0011.md) | accepted | 2026-12-11 | Software Intelligence Workbench 프로젝트 보류 및 설계 이력 보존 |
+| [SHD-0012](../decisions/SHD-0012.md) | accepted | 2026-12-11 | 개인용 기술 도구의 직접 구현과 학습 가치 우선 |
+| [SHD-0013](../decisions/SHD-0013.md) | accepted | 2026-12-18 | VS Code 기술 블로그 작성 환경에서 Obsidian 문법과 스타일 호환 |
+| [SHD-0014](../decisions/SHD-0014.md) | accepted | 2026-12-19 | VS Code · Obsidian 기술 블로그 작성 환경 충돌 방지 및 고도화 |
+
+## 지식 (`knowledge`)
+
+| ID | 상태 | 갱신일 | 제목 |
+| --- | --- | --- | --- |
+| [PWK-0002](../knowledge/PWK-0002.md) | published | 2026-11-05 | JVM 워밍업 비용과 CRaC — 330초에서 2~3초로 단축한 운영 사례 |
+| [SHK-0001](../knowledge/SHK-0001.md) | published | 2026-11-13 | AWS Emulator — 로컬 AWS API 검증과 AI 에이전트 개발 루프 (2026-11-13) |
+| [SHK-0002](../knowledge/SHK-0002.md) | published | 2026-12-09 | Obsidian Vault 안정화·성능 진단, 설정 정리와 시작 화면 깨짐 보정 (2026-11-25 ~ 2026-11-27) |
+| [SHK-0003](../knowledge/SHK-0003.md) | published | 2026-12-07 | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (2026-11-27) |
+| [SHK-0004](../knowledge/SHK-0004.md) | draft | 2026-12-07 | 독립 기술 블로그 글 주제 후보 51개 |
+| [SHK-0005](../knowledge/SHK-0005.md) | draft | 2026-12-11 | Failure Causality Analyzer — 장애 원인 분석 소프트웨어 연구 후보 |
+| [SHK-0006](../knowledge/SHK-0006.md) | draft | 2026-12-11 | R04 — 영역별 분석 알고리즘 및 연구 설계 |
+| [SHK-0007](../knowledge/SHK-0007.md) | draft | 2026-12-11 | R05 — 전체 소프트웨어 아키텍처 |
+| [SHK-0008](../knowledge/SHK-0008.md) | draft | 2026-12-11 | R06 — 통합 워크벤치 UI/UX 상세 설계 |
+| [SHK-0009](../knowledge/SHK-0009.md) | draft | 2026-12-11 | R07 — 데이터 모델 및 저장소 상세 설계 |
+| [SHK-0010](../knowledge/SHK-0010.md) | draft | 2026-12-11 | R08 — 개발 로드맵 및 실험·검증 계획 |
+| [SHK-0011](../knowledge/SHK-0011.md) | draft | 2026-12-11 | R09 — 통합 설계 교정 및 외부 검토 계약 |
+| [SHK-0012](../knowledge/SHK-0012.md) | draft | 2026-12-11 | R11 — USM v0.2 및 분석 엔진 교정 설계 |
+| [SHK-0013](../knowledge/SHK-0013.md) | draft | 2026-12-11 | R12 — 아키텍처·저장소·UI/UX 교정 및 보존 설계 |
+| [SHK-0014](../knowledge/SHK-0014.md) | draft | 2026-12-11 | R13 — 기술 스택·구현 계획 종결 및 재개 계약 |
+| [SHK-0015](../knowledge/SHK-0015.md) | draft | 2026-12-22 | 데이터 스토어 연구 D01–D04 · 쓰기 성공과 복구 결과를 대조하는 방법 |
+| [SHK-0016](../knowledge/SHK-0016.md) | draft | 2026-12-22 | A · 문서 변환 API의 사용량 원장과 정정 시스템 |
+| [SHK-0017](../knowledge/SHK-0017.md) | draft | 2026-12-22 | B · 상품 검색 인덱스를 검증하고 복구하는 변경 로그 저장소 |
+| [SHK-0018](../knowledge/SHK-0018.md) | draft | 2026-12-22 | C · 파트너 웹훅의 전달 이력과 선택적 복구 플랫폼 |
+| [SHK-0019](../knowledge/SHK-0019.md) | draft | 2026-12-22 | Java 데이터 스토어 3종 · 제품 수요와 성능 검증 |
+| [SHK-0020](../knowledge/SHK-0020.md) | draft | 2026-12-22 | 데이터 스토어 프로젝트의 공동 설계·AI 구현·기술 학습 운영안 |
+| [SHK-0021](../knowledge/SHK-0021.md) | published | 2026-12-22 | 검색 인덱스 정합성 검증·복구의 유사 도구와 운영 사례 |
+| [SHK-0022](../knowledge/SHK-0022.md) | draft | 2026-12-23 | 새 백엔드 포트폴리오 프로젝트 후보: 대규모 설계와 측정·개선 중심 비교 |
+| [SHK-0023](../knowledge/SHK-0023.md) | draft | 2026-12-23 | Oh My Hermes 기반 AI Agent & Harness Engineering 연구 로드맵 |
+| [SHK-0024](../knowledge/SHK-0024.md) | draft | 2026-12-10 | 시스템 연구 프로젝트의 독자성 비교: Vivarium과 oh-my-hermes |

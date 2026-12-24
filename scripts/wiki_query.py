@@ -257,6 +257,100 @@ def audit(records, as_of, max_age, db_path=None):
     return result
 
 
+def build_context(records, project, question=None, budget=6000, max_age=14, as_of=None):
+    """Build a token/char-budgeted AI briefing for a project (snapshot + active decisions + lessons)."""
+    as_of = as_of or date.today()
+    proj_records = [r for r in records.values() if r.fields["project"] == project]
+    if not proj_records:
+        raise ValueError(f"unknown project: {project}")
+
+    snaps = [r for r in proj_records if r.fields["type"] == "project"]
+    active_decisions = sorted(
+        [r for r in proj_records if r.fields["type"] == "decision" and r.fields["status"] in {"accepted", "proposed"}],
+        key=lambda r: (0 if r.fields["status"] == "accepted" else 1, r.fields["updated_at"], r.id),
+        reverse=True,
+    )
+    superseded_count = sum(1 for r in proj_records if r.fields["type"] == "decision" and r.fields["status"] == "superseded")
+    knowledge = sorted(
+        [r for r in proj_records if r.fields["type"] == "knowledge"],
+        key=lambda r: (r.fields["updated_at"], r.id),
+        reverse=True,
+    )
+    lessons = sorted(
+        [r for r in proj_records if r.fields["type"] == "lesson"],
+        key=lambda r: (r.fields["updated_at"], r.id),
+        reverse=True,
+    )
+
+    # If a question is supplied, prioritize top FTS5/scan matches first.
+    focused = []
+    if question:
+        hits = _search_with_engine(records, question, project=project, exclude_superseded=True, limit=6)
+        focused = [records[h["id"]] for h in hits if h["id"] in records]
+
+    warnings = []
+    for s in snaps:
+        age = (as_of - date.fromisoformat(s.fields["updated_at"])).days
+        if age > max_age:
+            warnings.append(f"Snapshot {s.id} is {age}d old (updated {s.fields['updated_at']}); verify source repo.")
+
+    lines = [
+        f"# Context Pack: `{project}`",
+        f"- Records: {len(proj_records)} (active decisions: {len(active_decisions)}, superseded: {superseded_count}, knowledge: {len(knowledge)}, lessons: {len(lessons)})",
+    ]
+    for w in warnings:
+        lines.append(f"- WARNING: {w}")
+
+    if snaps:
+        s = snaps[0]
+        body_excerpt = " ".join(
+            l.strip() for l in s.text.split("---", 2)[2].splitlines()
+            if l.strip() and not l.strip().startswith("#")
+        )[:450]
+        lines += ["", f"## Snapshot: {s.id} ({s.fields['status']}, {s.fields['updated_at']})", body_excerpt]
+
+    if focused:
+        lines += ["", f"## Focused matches for: {question}"]
+        for r in focused:
+            lines.append(f"- [{r.id}] ({r.fields['status']}, {r.fields['updated_at']}) {r.title} -> `{r.path}`")
+
+    lines += ["", "## Active decisions"]
+    for r in active_decisions:
+        sup = list_ids(r.fields["supersedes"])
+        sup_tag = f" [supersedes {','.join(sup)}]" if sup else ""
+        lines.append(f"- [{r.id}] ({r.fields['status']}, {r.fields['updated_at']}){sup_tag} {r.title}")
+
+    if knowledge:
+        lines += ["", "## Knowledge"]
+        for r in knowledge[:10]:
+            lines.append(f"- [{r.id}] ({r.fields['status']}, {r.fields['updated_at']}) {r.title}")
+
+    if lessons:
+        lines += ["", "## Recent lessons"]
+        for r in lessons[:10]:
+            lines.append(f"- [{r.id}] ({r.fields['updated_at']}) {r.title}")
+
+    out_lines = []
+    used = 0
+    truncated = False
+    for line in lines:
+        if used + len(line) + 1 > budget:
+            truncated = True
+            break
+        out_lines.append(line)
+        used += len(line) + 1
+    if truncated:
+        out_lines.append(f"... (truncated at budget={budget} chars)")
+    return {
+        "project": project,
+        "budget": budget,
+        "chars": sum(len(l) + 1 for l in out_lines),
+        "truncated": truncated,
+        "warnings": warnings,
+        "markdown": "\n".join(out_lines),
+    }
+
+
 def evaluate(records, limit, engine="auto", db_path=None):
     cases = json.loads((WIKI / "search-cases.json").read_text(encoding="utf-8"))
     passed = 0
@@ -321,6 +415,12 @@ def main():
     benchmark.add_argument("--limit", type=int, default=5)
     benchmark.add_argument("--engine", choices=("auto", "fts5", "scan"), default="auto")
     benchmark.add_argument("--db", type=Path)
+    ctx = commands.add_parser("context")
+    ctx.add_argument("project")
+    ctx.add_argument("--question")
+    ctx.add_argument("--budget", type=int, default=6000)
+    ctx.add_argument("--max-age", type=int, default=14)
+    ctx.add_argument("--json", action="store_true")
     args = parser.parse_args()
     if getattr(args, "limit", 1) < 1 or getattr(args, "max_age", 0) < 0:
         parser.error("limit must be positive and max age cannot be negative")
@@ -348,6 +448,16 @@ def main():
         return 0
     if args.command == "evaluate":
         return evaluate(records, args.limit, engine=args.engine, db_path=args.db)
+    if args.command == "context":
+        try:
+            pack = build_context(records, args.project, question=args.question, budget=args.budget, max_age=args.max_age)
+        except ValueError as exc:
+            parser.error(str(exc))
+        if args.json:
+            print(json.dumps(pack, ensure_ascii=False, indent=2))
+        else:
+            print(pack["markdown"])
+        return 0
     try:
         output = (relation_data(records, args.record_id, args.relation, args.depth)
                   if args.command == "relations"

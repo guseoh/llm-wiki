@@ -32,6 +32,8 @@ jobs:
           python-version: "3.12"
       - name: Check Wiki references and metadata
         run: python scripts/wiki_validate.py
+      - name: Check generated routing indexes
+        run: python scripts/wiki_build_index.py --check
       - name: Build and verify derived SQLite FTS5 index
         run: |
           python scripts/wiki_index.py build

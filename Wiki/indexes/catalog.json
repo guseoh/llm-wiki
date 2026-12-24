@@ -1,0 +1,82 @@
+{
+  "record_count": 351,
+  "projects": {
+    "agentlab": {
+      "count": 4,
+      "latest_updated_at": "2026-12-23",
+      "snapshot": "PRJ-AGENTLAB"
+    },
+    "backend-learning": {
+      "count": 39,
+      "latest_updated_at": "2026-12-24",
+      "snapshot": "PRJ-BACKEND-LEARNING"
+    },
+    "backend-systems-lab": {
+      "count": 6,
+      "latest_updated_at": "2026-12-23",
+      "snapshot": "PRJ-BACKEND-SYSTEMS-LAB"
+    },
+    "csforge": {
+      "count": 12,
+      "latest_updated_at": "2026-12-07",
+      "snapshot": "PRJ-CSFORGE"
+    },
+    "dark-todo": {
+      "count": 11,
+      "latest_updated_at": "2026-11-24",
+      "snapshot": "PRJ-DARK-TODO"
+    },
+    "devpedia": {
+      "count": 2,
+      "latest_updated_at": "2026-12-15",
+      "snapshot": "PRJ-DEVPEDIA"
+    },
+    "general-reading": {
+      "count": 3,
+      "latest_updated_at": "2026-11-21",
+      "snapshot": "PRJ-GENERAL-READING"
+    },
+    "llm-wiki": {
+      "count": 9,
+      "latest_updated_at": "2026-12-24",
+      "snapshot": "PRJ-LLM-WIKI"
+    },
+    "logistics-learning": {
+      "count": 3,
+      "latest_updated_at": "2026-11-19",
+      "snapshot": "PRJ-LOGISTICS-LEARNING"
+    },
+    "pawcycle": {
+      "count": 221,
+      "latest_updated_at": "2026-12-21",
+      "snapshot": "PRJ-PAWCYCLE"
+    },
+    "shared": {
+      "count": 41,
+      "latest_updated_at": "2026-12-23",
+      "snapshot": "PRJ-DEVELOPMENT-TOOLING"
+    }
+  },
+  "next_ids": {
+    "AGK": "AGK-0002",
+    "AGT": "AGT-0003",
+    "BLK": "BLK-0006",
+    "BLR": "BLR-0034",
+    "BSK": "BSK-0002",
+    "BSL": "BSL-0005",
+    "CSF": "CSF-0011",
+    "CSK": "CSK-0002",
+    "DTD": "DTD-0011",
+    "DVP": "DVP-0002",
+    "GRD": "GRD-0002",
+    "GRK": "GRK-0002",
+    "LGK": "LGK-0002",
+    "LGR": "LGR-0002",
+    "PWC": "PWC-0154",
+    "PWK": "PWK-0009",
+    "PWL": "PWL-0059",
+    "SHD": "SHD-0015",
+    "SHK": "SHK-0025",
+    "WIKI": "WIKI-0009"
+  }
+}
