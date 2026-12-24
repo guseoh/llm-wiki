@@ -122,6 +122,24 @@ class WikiIndexTests(unittest.TestCase):
         all_hits = wiki_index.search_index("결제 복구", self.db, self.root, self.wiki, scope="all")
         self.assertTrue(any(h["scope"] == "journal" for h in all_hits))
 
+    def test_monthly_narrative_uses_newest_entry_date_and_is_unverified(self):
+        journal = self.wiki / "journal" / "pawcycle" / "2026-12.md"
+        journal.write_text(
+            "# PawCycle\n\n- 2026-12-03T01:00:00Z — 배치 하나\n\n## 2026-12-07 — 배치 둘\n\n예정일 2026-12-30\n",
+            encoding="utf-8",
+        )
+        (self.wiki / "journal" / "README.md").write_text("# 배치 안내\n", encoding="utf-8")
+        hits = wiki_index.search_index("배치", self.db, self.root, self.wiki, scope="journal", since="2026-12-05")
+        self.assertEqual([h["path"] for h in hits], ["Wiki/journal/pawcycle/2026-12.md"])
+        self.assertEqual(hits[0]["updated_at"], "2026-12-07")
+        self.assertEqual(hits[0]["evidence_level"], "unverified")
+        self.assertIn("배치", hits[0]["snippet"])
+
+    def test_record_snippet_excludes_frontmatter(self):
+        hit = wiki_index.search_index("색인을 도입한다", self.db, self.root, self.wiki)[0]
+        self.assertIn("색인을 도입한다", hit["snippet"])
+        self.assertNotIn("supersedes:", hit["snippet"])
+
     def test_corrupt_db_detected_and_rebuilt(self):
         self.db.parent.mkdir(parents=True, exist_ok=True)
         self.db.write_bytes(b"not a valid sqlite database")

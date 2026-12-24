@@ -12,7 +12,7 @@ import sqlite3
 import time
 import unicodedata
 
-from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids
+from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids, configure_utf8_output
 
 try:
     import wiki_index
@@ -313,6 +313,40 @@ def audit(records, as_of, max_age, db_path=None):
     return result
 
 
+def _fit_sections(sections, available):
+    """Fit (title, lines, share) sections into a char budget so one long section cannot starve the others."""
+    sections = [s for s in sections if s[1]]
+    if not sections:
+        return [], False
+    # Blank line + title + item lines, each with its newline.
+    needs = [len(title) + 2 + sum(len(line) + 1 for line in lines) for title, lines, _ in sections]
+    total_share = sum(share for _, _, share in sections)
+    alloc = [min(need, int(available * share / total_share)) for need, (_, _, share) in zip(needs, sections)]
+    spare = available - sum(alloc)
+    for i, need in enumerate(needs):
+        extra = min(spare, need - alloc[i])
+        alloc[i] += max(0, extra)
+        spare -= max(0, extra)
+    out = []
+    truncated = False
+    for (title, lines, _), need, limit in zip(sections, needs, alloc):
+        if need <= limit:
+            out += ["", title, *lines]
+            continue
+        truncated = True
+        used = len(title) + 2
+        reserve = len(f"- … (+{len(lines)} more)") + 1
+        kept = []
+        for line in lines:
+            if used + len(line) + 1 + reserve > limit:
+                break
+            kept.append(line)
+            used += len(line) + 1
+        if kept:
+            out += ["", title, *kept, f"- … (+{len(lines) - len(kept)} more)"]
+    return out, truncated
+
+
 def build_context(records, project, question=None, budget=6000, max_age=14, as_of=None):
     """Build a token/char-budgeted AI briefing for a project (snapshot + active decisions + lessons)."""
     as_of = as_of or date.today()
@@ -323,7 +357,7 @@ def build_context(records, project, question=None, budget=6000, max_age=14, as_o
     snaps = [r for r in proj_records if r.fields["type"] == "project"]
     active_decisions = sorted(
         [r for r in proj_records if r.fields["type"] == "decision" and r.fields["status"] in {"accepted", "proposed"}],
-        key=lambda r: (0 if r.fields["status"] == "accepted" else 1, r.fields["updated_at"], r.id),
+        key=lambda r: (r.fields["status"] == "accepted", r.fields["updated_at"], r.id),
         reverse=True,
     )
     superseded_count = sum(1 for r in proj_records if r.fields["type"] == "decision" and r.fields["status"] == "superseded")
@@ -380,21 +414,15 @@ def build_context(records, project, question=None, budget=6000, max_age=14, as_o
                 refs = ", ".join(f"{n['relation']}:{n['id']}({n['status']})" for n in linked[:2])
                 lines.append(f"  - linked: {refs}")
 
-    lines += ["", "## Active decisions"]
+    decision_lines = []
     for r in active_decisions:
         sup = list_ids(r.fields["supersedes"])
         sup_tag = f" [supersedes {','.join(sup)}]" if sup else ""
-        lines.append(f"- [{r.id}] ({r.fields['status']}, {r.fields['updated_at']}){sup_tag} {r.title}")
-
-    if knowledge:
-        lines += ["", "## Knowledge"]
-        for r in knowledge[:10]:
-            lines.append(f"- [{r.id}] ({r.fields['status']}, {r.fields['updated_at']}) {r.title}")
-
-    if lessons:
-        lines += ["", "## Recent lessons"]
-        for r in lessons[:10]:
-            lines.append(f"- [{r.id}] ({r.fields['updated_at']}) {r.title}")
+        decision_lines.append(f"- [{r.id}] ({r.fields['status']}, {r.fields['updated_at']}){sup_tag} {r.title}")
+    knowledge_lines = [
+        f"- [{r.id}] ({r.fields['status']}, {r.fields['updated_at']}) {r.title}" for r in knowledge[:10]
+    ]
+    lesson_lines = [f"- [{r.id}] ({r.fields['updated_at']}) {r.title}" for r in lessons[:10]]
 
     out_lines = []
     used = 0
@@ -405,6 +433,16 @@ def build_context(records, project, question=None, budget=6000, max_age=14, as_o
             break
         out_lines.append(line)
         used += len(line) + 1
+    if not truncated:
+        section_lines, truncated = _fit_sections(
+            [
+                ("## Active decisions", decision_lines, 60),
+                ("## Recent lessons", lesson_lines, 25),
+                ("## Knowledge", knowledge_lines, 15),
+            ],
+            budget - used,
+        )
+        out_lines += section_lines
     if truncated:
         out_lines.append(f"... (truncated at budget={budget} chars)")
     return {
@@ -631,4 +669,5 @@ def main():
 
 
 if __name__ == "__main__":
+    configure_utf8_output()
     raise SystemExit(main())

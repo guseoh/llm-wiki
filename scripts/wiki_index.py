@@ -23,13 +23,13 @@ import sys
 import tempfile
 import unicodedata
 
-from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids
+from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids, configure_utf8_output
 try:
     import wiki_embed
 except ImportError:
     wiki_embed = None
 
-SCHEMA_VERSION = "5"
+SCHEMA_VERSION = "6"
 DEFAULT_DB = ROOT / ".wiki-index" / "wiki.sqlite"
 NARRATIVE_FOLDERS = ("journal", "history")
 IGNORED_TERMS = {"어떤", "어떻게", "무엇", "있는가", "과거에", "당시", "현재", "무엇인가"}
@@ -181,6 +181,19 @@ def _parse_record(path, root, entries):
     )
 
 
+def _narrative_date(rel_path, text):
+    """Date of the newest dated entry, or "" when unknown (never file mtime, which depends on the checkout)."""
+    full = re.search(r"20\d{2}-\d{2}-\d{2}", Path(rel_path).name)
+    if full:
+        return full.group(0)
+    month = re.search(r"20\d{2}-\d{2}", Path(rel_path).name)
+    prefix = month.group(0) if month else r"20\d{2}-\d{2}"
+    dates = re.findall(rf"^(?:#{{1,6}}|[-*])\s+({prefix}-\d{{2}})", text, flags=re.M)
+    if dates:
+        return max(dates)
+    return f"{month.group(0)}-01" if month else ""
+
+
 def _parse_narrative(path, root, scope):
     raw = path.read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
@@ -192,10 +205,7 @@ def _parse_narrative(path, root, scope):
     parts = Path(rel_path).parts
     # e.g. Wiki/journal/pawcycle/2026-11.md -> project="pawcycle"
     project = parts[2] if scope == "journal" and len(parts) >= 4 else "shared"
-    date_match = re.search(r"(20\d{2}-\d{2}-\d{2})", rel_path) or re.search(r"(20\d{2}-\d{2})", rel_path)
-    updated_at = date_match.group(1) if date_match else datetime.fromtimestamp(st.st_mtime, timezone.utc).strftime("%Y-%m-%d")
-    if len(updated_at) == 7:
-        updated_at += "-01"
+    updated_at = _narrative_date(rel_path, text)
     return IndexedNarrative(
         doc_id=f"{scope.upper()}:{rel_path}",
         scope=scope,
@@ -359,7 +369,8 @@ def _upsert_record(conn, r):
     nt = normalize(r.title)
     ni = normalize(r.index_entry)
     nh = normalize(r.headings)
-    nb = normalize(r.text)
+    parts = r.text.split("---", 2)
+    nb = normalize(parts[2] if len(parts) == 3 else r.text)
     conn.execute("INSERT INTO records_fts VALUES (?,?,?,?,?)", (r.id, nt, ni, normalize(r.fields["project"]), nb))
     conn.execute("INSERT INTO records_trigram VALUES (?,?,?,?)", (r.id, nt, ni, nh))
     edges = [
@@ -688,6 +699,22 @@ def _escape_like(term):
     return term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
+def _fetch_snippets(conn, table, column, match_query, doc_ids):
+    """Build snippets only for the returned documents; snippet() over every match dominates latency."""
+    placeholders = ",".join("?" for _ in doc_ids)
+    try:
+        return {
+            row["id"]: row["snip"]
+            for row in conn.execute(
+                f"SELECT id, snippet({table}, {column}, '', '', '…', 18) AS snip "
+                f"FROM {table} WHERE {table} MATCH ? AND id IN ({placeholders})",
+                [match_query, *doc_ids],
+            )
+        }
+    except sqlite3.OperationalError:
+        return {}
+
+
 def _search_records_sql(
     conn,
     terms,
@@ -816,17 +843,7 @@ def _search_records_sql(
     snippets = {}
     if terms and top_scored:
         first_q = " OR ".join(f"{_fts_phrase(v)}*" for t in terms[:4] for v in _term_variants(t))
-        top_ids = {rid for _, rid, _, _ in top_scored}
-        try:
-            for row in conn.execute(
-                "SELECT id, snippet(records_fts, 4, '', '', '…', 18) AS snip "
-                "FROM records_fts WHERE records_fts MATCH ?",
-                (first_q,),
-            ).fetchall():
-                if row["id"] in top_ids:
-                    snippets[row["id"]] = row["snip"]
-        except sqlite3.OperationalError:
-            pass
+        snippets = _fetch_snippets(conn, "records_fts", 4, first_q, [rid for _, rid, _, _ in top_scored])
     results = []
     for score, rid, rec, supersedes in top_scored:
         results.append(
@@ -887,15 +904,13 @@ def _search_narratives_sql(conn, terms, scope, project=None, since=None, limit=5
                 q_uni = f"{_fts_phrase(variant)}*"
                 try:
                     hits = conn.execute(
-                        "SELECT id, snippet(narratives_fts, 3, '', '', '…', 18) AS snip "
-                        "FROM narratives_fts WHERE narratives_fts MATCH ?",
+                        "SELECT id FROM narratives_fts WHERE narratives_fts MATCH ?",
                         (q_uni,),
                     ).fetchall()
                     for hit in hits:
                         rid = hit["id"]
                         if rid in allowed:
                             matched.add(rid)
-                            snippets.setdefault(rid, hit["snip"])
                 except sqlite3.OperationalError:
                     pass
                 if len(variant) >= 3:
@@ -922,6 +937,9 @@ def _search_narratives_sql(conn, terms, scope, project=None, since=None, limit=5
             scores[rid] = 1.0
 
     ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
+    if terms and ranked:
+        match_query = " OR ".join(f"{_fts_phrase(v)}*" for t in terms for v in _term_variants(t))
+        snippets = _fetch_snippets(conn, "narratives_fts", 3, match_query, [rid for rid, _ in ranked])
     return [
         {
             "id": rid,
@@ -929,7 +947,7 @@ def _search_narratives_sql(conn, terms, scope, project=None, since=None, limit=5
             "type": row_map[rid]["scope"],
             "project": row_map[rid]["project"],
             "status": "published",
-            "evidence_level": "source-verified",
+            "evidence_level": "unverified",
             "created_at": row_map[rid]["updated_at"],
             "updated_at": row_map[rid]["updated_at"],
             "path": row_map[rid]["path"],
@@ -1558,4 +1576,5 @@ def main():
 
 
 if __name__ == "__main__":
+    configure_utf8_output()
     raise SystemExit(main())

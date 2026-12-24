@@ -14,6 +14,7 @@ Speaks JSON-RPC 2.0 over stdio (supports newline-delimited JSON and Content-Leng
 from datetime import date
 import json
 from pathlib import Path
+import re
 import sys
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -29,6 +30,11 @@ from wiki_validate import list_ids
 SERVER_NAME = "llm-wiki"
 SERVER_VERSION = "3.0.0"
 PROTOCOL_VERSION = "2024-11-05"
+DEFAULT_GET_CHARS = 20000
+COMPACT_HIT_FIELDS = (
+    "id", "project", "status", "evidence_level", "updated_at", "title",
+    "supersedes", "superseded_by", "snippet", "linked_context", "engine", "fallback_reason",
+)
 
 TOOLS = [
     {
@@ -48,17 +54,21 @@ TOOLS = [
                 "expand_graph": {"type": "boolean", "default": False, "description": "Attach 1-hop supersedes/depends_on neighbors to top 3 hits"},
                 "engine": {"type": "string", "enum": ["auto", "fts5", "hybrid"], "default": "auto", "description": "auto uses FTS5+Vector RRF when embeddings exist and falls back to FTS5"},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 25, "default": 5},
+                "verbose": {"type": "boolean", "default": False, "description": "Return every field (sources, scores, all relations)"},
             },
             "required": ["query"],
         },
     },
     {
         "name": "wiki_get",
-        "description": "Retrieve a canonical Wiki record by ID, including full Markdown, sources, and superseded_by chain.",
+        "description": "Retrieve a canonical Wiki record by ID: metadata, sources, superseded_by, and Markdown body. Long bodies are paged; the outline lists headings to pass as section.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "record_id": {"type": "string", "description": "Exact record ID, e.g. WIKI-0008 or PWC-0013"},
+                "section": {"type": "string", "description": "Return only the section whose heading contains this text"},
+                "max_chars": {"type": "integer", "minimum": 500, "default": DEFAULT_GET_CHARS},
+                "offset": {"type": "integer", "minimum": 0, "default": 0, "description": "Continue from next_offset of a truncated result"},
             },
             "required": ["record_id"],
         },
@@ -71,7 +81,7 @@ TOOLS = [
             "properties": {
                 "record_id": {"type": "string"},
                 "relation": {"type": "string", "enum": ["depends_on", "supersedes", "related_to"]},
-                "depth": {"type": "integer", "minimum": 1, "maximum": 5, "default": 2},
+                "depth": {"type": "integer", "minimum": 1, "maximum": 5, "default": 1},
             },
         },
     },
@@ -128,12 +138,66 @@ TOOLS = [
 ]
 
 
+def _compact_hit(hit, extra=()):
+    """Keep what is needed to pick a record; wiki_get returns the rest."""
+    out = {k: hit[k] for k in (*COMPACT_HIT_FIELDS, *extra) if hit.get(k) not in (None, "", [])}
+    if hit.get("scope", "records") != "records":  # narratives have no wiki_get ID, so the path is required
+        out["scope"] = hit["scope"]
+        out["path"] = hit["path"]
+    return out
+
+
+def _headings(body):
+    """Return (offset, level, title) for Markdown headings outside fenced code blocks."""
+    found = []
+    fence = None
+    pos = 0
+    for line in body.splitlines(keepends=True):
+        mark = re.match(r" {0,3}(`{3,}|~{3,})", line)
+        if mark:
+            token = mark.group(1)
+            if fence is None:
+                fence = token
+            elif token[0] == fence[0] and len(token) >= len(fence):
+                fence = None
+        elif fence is None:
+            m = re.match(r"(#{1,6})\s+(.+)", line)
+            if m:
+                found.append((pos, len(m.group(1)), m.group(2).strip()))
+        pos += len(line)
+    return found
+
+
+def _page_body(body, section=None, max_chars=DEFAULT_GET_CHARS, offset=0):
+    if max_chars < 1 or offset < 0:
+        raise ValueError("max_chars must be positive and offset cannot be negative")
+    headings = _headings(body)
+    outline = [f"{'#' * level} {title}" for _, level, title in headings]
+    if section:
+        wanted = section.lstrip("# ").casefold()
+        matches = [i for i, h in enumerate(headings) if h[2].casefold() == wanted] or [
+            i for i, h in enumerate(headings) if wanted in h[2].casefold()
+        ]
+        if not matches:
+            raise ValueError(f"section not found: {section}; available: {' | '.join(outline)}")
+        start, level, _ = headings[matches[0]]
+        end = next((p for p, lv, _ in headings[matches[0] + 1:] if lv <= level), len(body))
+        body = body[start:end].rstrip()
+    out = {"markdown": body[offset:offset + max_chars]}
+    if offset or offset + max_chars < len(body):
+        out["total_chars"] = len(body)
+        out["outline"] = outline
+        if offset + max_chars < len(body):
+            out["next_offset"] = offset + max_chars
+    return out
+
+
 def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.ROOT, wiki_dir=wiki_index.WIKI):
     args = arguments or {}
     if name == "wiki_search":
         eng = args.get("engine", "auto")
         hybrid_mode = "hybrid" if eng == "hybrid" else ("auto" if eng == "auto" else False)
-        return wiki_index.search_index(
+        hits = wiki_index.search_index(
             args["query"],
             db_path=db_path,
             root=root,
@@ -149,6 +213,7 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
             expand_graph=bool(args.get("expand_graph", False)),
             hybrid=hybrid_mode,
         )
+        return hits if args.get("verbose") else [_compact_hit(h) for h in hits]
     if name == "wiki_get":
         rid = str(args["record_id"]).strip().upper()
         records = wiki_query.load_records()
@@ -163,14 +228,22 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
             "id": rec.id,
             "path": rec.path,
             "title": rec.title,
-            "fields": rec.fields,
+            "fields": {
+                k: v for k, v in rec.fields.items()
+                if k not in ("id", "sources", "depends_on", "supersedes", "related_to")
+            },
             "sources": wiki_query.source_urls(rec),
             "depends_on": list_ids(rec.fields["depends_on"]),
             "supersedes": list_ids(rec.fields["supersedes"]),
             "superseded_by": superseded_by,
             "related_to": list_ids(rec.fields["related_to"]),
             "age_days": age_days,
-            "markdown": rec.text,
+            **_page_body(
+                rec.text.split("---", 2)[2].strip(),
+                section=args.get("section"),
+                max_chars=int(args.get("max_chars", DEFAULT_GET_CHARS)),
+                offset=int(args.get("offset", 0)),
+            ),
         }
     if name == "wiki_relations":
         records = wiki_query.load_records()
@@ -178,7 +251,7 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
             records,
             selected=args.get("record_id"),
             relation=args.get("relation"),
-            depth=int(args.get("depth", 2)),
+            depth=int(args.get("depth", 1)),
         )
     if name == "wiki_context":
         records = wiki_query.load_records()
@@ -191,7 +264,7 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
     if name == "wiki_next_id":
         return {"prefix": args["prefix"].upper(), "next_id": wiki_capture.next_id(args["prefix"], wiki_dir=wiki_dir)}
     if name == "wiki_similar":
-        return wiki_capture.find_similar(
+        hits = wiki_capture.find_similar(
             args["query"],
             project=args.get("project"),
             limit=int(args.get("limit", 5)),
@@ -199,6 +272,7 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
             root=root,
             wiki_dir=wiki_dir,
         )
+        return [_compact_hit(h, extra=("score",)) for h in hits]
     if name == "wiki_lint":
         return wiki_lint.lint_wiki(
             wiki_dir=wiki_dir,
@@ -237,7 +311,7 @@ def handle_message(msg, db_path=wiki_index.DEFAULT_DB, root=wiki_index.ROOT, wik
         arguments = params.get("arguments") or {}
         try:
             payload = call_tool(tool_name, arguments, db_path=db_path, root=root, wiki_dir=wiki_dir)
-            text = json.dumps(payload, ensure_ascii=False, indent=2)
+            text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
             return {
                 "jsonrpc": "2.0",
                 "id": msg_id,

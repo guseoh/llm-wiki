@@ -30,6 +30,13 @@ PERSONAL_PATH_RE = re.compile(
 )
 
 
+def configure_utf8_output():
+    """Emit UTF-8 when piped; Windows otherwise uses a legacy code page and crashes on characters such as em dashes."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def check_public_safety(paths, root=ROOT):
     """Scan public Markdown documents for leaked secrets or personal local home paths."""
     findings = []
@@ -198,4 +205,5 @@ def main():
 
 
 if __name__ == "__main__":
+    configure_utf8_output()
     sys.exit(main())

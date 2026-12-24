@@ -14,7 +14,7 @@ Prefer structured tools over loading the full 78 KB `Wiki/index.md`:
 1. **If `llm-wiki` MCP is connected**:
    - Start with `wiki_context(project="...", question="...", budget=4000)` for a compact briefing.
    - Use `wiki_search(query="...", project="...", scope="records|journal|history|all", exclude_superseded=true)` for targeted lookup.
-   - Use `wiki_get(record_id="...")` to inspect full Markdown, `sources`, and `superseded_by`.
+   - Use `wiki_get(record_id="...")` to inspect the Markdown body, `sources`, and `superseded_by`. Long bodies are paged: pass `section="..."` (from `outline`) or `offset=next_offset`.
    - Use `wiki_relations(record_id="...", relation="supersedes", depth=3)` to trace replacement chains.
 2. **If using CLI directly** (in `{{LLM_WIKI_PATH}}`):
    - Entry router (< 5 KB): read `Wiki/indexes/README.md` → `Wiki/indexes/<project>.md`
