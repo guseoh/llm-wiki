@@ -332,6 +332,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [PWC-0128](decisions/PWC-0128.md) | Desktop UI는 승인된 시안 변화와 fixture·실인증 검증 범위를 함께 남긴다 |
 | [PWC-0129](decisions/PWC-0129.md) | A1 단기 스케줄러는 조회 호출만 옮기고 실제 실행 연속성을 별도로 검증한다 |
 | [PWL-0048](lessons/PWL-0048.md) | 같은 HEAD의 후속 성공은 최초 물리 잠금 실패의 원인 규명이 아니다 |
+| [PWL-0049](lessons/PWL-0049.md) | 파일을 되돌려도 exact SHA 실행 승인은 자동 복원되지 않는다 |
 
 ## 2026-11-14 문서 정리 신규 기록
 
