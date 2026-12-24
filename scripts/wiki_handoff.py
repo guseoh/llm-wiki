@@ -133,7 +133,7 @@ def main():
     parser.add_argument("--issue-json", type=Path, required=True)
     parser.add_argument("--output-root", type=Path, default=Path("Wiki/inbox/handoffs"))
     parser.add_argument("--owner", default=os.environ.get("GITHUB_REPOSITORY_OWNER", "guseoh"))
-    parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "guseoh/cs"))
+    parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "guseoh/llm-wiki"))
     args = parser.parse_args()
     try:
         issue = json.loads(args.issue_json.read_text(encoding="utf-8"))

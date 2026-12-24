@@ -37,7 +37,7 @@ related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007]
 
 - 공개 자료에서 확인 가능한 근거와 공개 가능한 요약만 기록한다. 비공개 대화와 인증 정보는 제외한다.
 - 후보와 기존 결정은 [검토·승인 절차](../capture-policy.md)를 따른다. 클라이언트 간 공유는 GitHub 접근과 현재 문서 조회가 필요하다.
-- Vault의 로컬 적용은 [멀티기기 Git 동기화 규칙](../../.github/OBSIDIAN_SYNC.md)에 따라 개별 확인한다.
+- Vault의 로컬 적용은 [멀티기기 Git 동기화 규칙 (notes)](https://github.com/guseoh/notes/blob/main/.github/OBSIDIAN_SYNC.md)에 따라 개별 확인한다.
 
 ## 미해결 질문과 다음 작업
 
