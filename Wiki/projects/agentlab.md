@@ -4,7 +4,7 @@ type: project
 project: agentlab
 status: active
 created_at: 2026-11-05
-updated_at: 2026-11-05
+updated_at: 2026-12-23
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -13,7 +13,7 @@ sources:
   - https://github.com/guseoh/spring-ai-agent/blob/master/build.gradle
 depends_on: []
 supersedes: []
-related_to: [AGT-0001, AGT-0002, AGK-0001, BLR-0002, BLR-0005]
+related_to: [AGT-0001, AGT-0002, AGK-0001, BLR-0002, BLR-0005, SHK-0023]
 ---
 
 # AgentLab — Spring AI and Agent fundamentals
@@ -50,3 +50,7 @@ AI Agent의 일반 동작 원리를 Java/Spring 관점에서 이해하고, Sprin
 - 공개 원본 `master`에서 `build.gradle`의 Spring AI 2.0.0/2.0.1 BOM 중복 선언을 확인했다. 수정이나 실제 Gradle 검증은 하지 않았다.
 - 실사용 AI API 호출·모델 응답 품질·런타임 운영 상태는 이번에 확인하지 않았다.
 - 개념형 Q&A는 [AGK-0001](../knowledge/AGK-0001.md)에 별도 정리했다.
+
+## 2026-12-23 — 별도 OMH 연구 로드맵
+
+[SHK-0023](../knowledge/SHK-0023.md)에 9개 Course·36회차와 6개 선택적 실험 계획을 기록한다. Hermes의 기반 런타임과 OMH 하네스를 읽기 분석하고 Context, 오케스트레이션, 실행 안전성, 기억, 검증·관측을 연구하는 독립 트랙이다. Spring AI 13단계의 대체 결정이나 원본 구현 상태 갱신은 아니다. 세부 연구 일정, 실험 결과 및 Hermit 적용은 미확정·미검증이다. 첫 후보는 01.1 LLM Application과 AI Agent다.
