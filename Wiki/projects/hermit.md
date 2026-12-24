@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2026-12-07
+updated_at: 2026-12-25
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -30,9 +30,10 @@ sources:
   - https://github.com/guseoh/hermit/blob/59712bf060192dbd8aac59339d2d8dec827c8500/main/handoff-context.cjs
   - https://github.com/guseoh/hermit/pull/31
   - https://github.com/guseoh/hermit/pull/27
+  - https://github.com/guseoh/hermit/pull/106
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -102,3 +103,11 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004]
 - Hermit·OMH 비교에서 출발한 [독립 기술 블로그 글 주제 51개](../knowledge/SHK-0004.md)를 별도 기록했다. 사용자는 연재가 아닌 독립 글 작성 방식을 확정했다. 우선 추천 15개와 DAG 첫 글 목차는 제안이며 실제 글 작성 및 발행은 미확인이다. 프로젝트 구현 계획과 분리한다.
 
 - 2026-12-07 확장 벤치마킹: [SHK-0003의 멀티 에이전트 하네스 비교](../knowledge/SHK-0003.md#2026-12-07--멀티-에이전트-하네스-확장-벤치마킹)에서 Crewplane의 DAG/노드 fanout 분리, Bernstein의 코드 기반 스케줄러, OMC의 안전한 worktree 수명주기, AO의 PR 피드백, Gas Town의 지속 작업 원장을 검토했다. 기존 V2의 구현 승인이나 변경은 없으며 푸터 보존 결정을 유지한다.
+
+## 2026-12-25 — 이어받기와 채팅 정리
+
+- 기준: [PR #106](https://github.com/guseoh/hermit/pull/106). 위의 12월 7일까지의 기록 뒤에 있었던 화면 재설계는 이 문서에 옮기지 않았으므로, 현재 화면 구조는 저장소에서 확인한다.
+- 구현: 이어받을 때 에이전트·모델·추론 수준을 함께 고른다. 채팅에서도 같은 창을 쓴다. 채팅의 파일 고치기 권한, 답의 표와 번호 목록, 탭 이름을 고쳤다.
+- 확정: [SHD-0015](../decisions/SHD-0015.md) — 한 대화는 한 곳에서만 실행한다. 교훈은 [SHL-0001](../lessons/SHL-0001.md)에 남겼다.
+- 검증: 단위 시험 1,177개와 핵심 화면 시험 31개(이전·새 화면) 통과. 실제 에이전트 턴, 전체 화면 시험, 설치한 앱은 확인하지 않았다.
+- 다음: 에이전트 CLI가 보내는 터미널 상태 신호를 받아 화면 상태에 쓰는 작업을 시작한다.

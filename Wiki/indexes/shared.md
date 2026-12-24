@@ -1,11 +1,11 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 41건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 43건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
 - [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) (active, updated `2026-12-19`): 공통 개발 환경 운영
-- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2026-12-07`): Hermit (Windows 에이전트 IDE)
+- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2026-12-25`): Hermit (Windows 에이전트 IDE)
 
 ## 유효/제안 결정
 
@@ -25,6 +25,7 @@
 | [SHD-0012](../decisions/SHD-0012.md) | accepted | 2026-12-11 | 개인용 기술 도구의 직접 구현과 학습 가치 우선 |
 | [SHD-0013](../decisions/SHD-0013.md) | accepted | 2026-12-18 | VS Code 기술 블로그 작성 환경에서 Obsidian 문법과 스타일 호환 |
 | [SHD-0014](../decisions/SHD-0014.md) | accepted | 2026-12-19 | VS Code · Obsidian 기술 블로그 작성 환경 충돌 방지 및 고도화 |
+| [SHD-0015](../decisions/SHD-0015.md) | accepted | 2026-12-25 | Hermit에서 한 에이전트 대화는 한 곳에서만 실행한다 |
 
 ## 지식 (`knowledge`)
 
@@ -55,3 +56,9 @@
 | [SHK-0022](../knowledge/SHK-0022.md) | draft | 2026-12-23 | 새 백엔드 포트폴리오 프로젝트 후보: 대규모 설계와 측정·개선 중심 비교 |
 | [SHK-0023](../knowledge/SHK-0023.md) | draft | 2026-12-23 | Oh My Hermes 기반 AI Agent & Harness Engineering 연구 로드맵 |
 | [SHK-0024](../knowledge/SHK-0024.md) | draft | 2026-12-10 | 시스템 연구 프로젝트의 독자성 비교: Vivarium과 oh-my-hermes |
+
+## 교훈 (`lesson`)
+
+| ID | 상태 | 갱신일 | 제목 |
+| --- | --- | --- | --- |
+| [SHL-0001](../lessons/SHL-0001.md) | draft | 2026-12-25 | 외부 CLI에 보내는 첫 요청은 시간이 아니라 준비 신호로 결정한다 |
