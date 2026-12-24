@@ -16,12 +16,15 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-21 | 155 | 7 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-24 | 14 | 25 | 0 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-25 | 15 | 25 | 1 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | [SHL-0001](../lessons/SHL-0001.md) | lesson | draft | `shared` | 외부 CLI에 보내는 첫 요청은 시간이 아니라 준비 신호로 결정한다 |
+| 2026-12-25 | [SHD-0015](../decisions/SHD-0015.md) | decision | accepted | `shared` | Hermit에서 한 에이전트 대화는 한 곳에서만 실행한다 |
+| 2026-12-25 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-24 | [WKL-0001](../lessons/WKL-0001.md) | lesson | draft | `llm-wiki` | 테스트가 통과해도 에이전트가 받는 출력에서 정보가 유실될 수 있다 |
 | 2026-12-24 | [WIKI-0008](../decisions/WIKI-0008.md) | decision | accepted | `llm-wiki` | 학습 저장소 분리 및 LLM Wiki V3 추진 |
 | 2026-12-24 | [WIKI-0002](../decisions/WIKI-0002.md) | decision | superseded | `llm-wiki` | Use existing GitHub Markdown repository as Wiki source |
@@ -34,6 +37,3 @@
 | 2026-12-24 | [BLK-0005](../knowledge/BLK-0005.md) | knowledge | published | `backend-learning` | Spring Security 학습 로드맵 — 6부 24강 |
 | 2026-12-24 | [BLK-0003](../knowledge/BLK-0003.md) | knowledge | published | `backend-learning` | Java·Spring·JPA·Spring Security 학습 재시작 운영 가이드 |
 | 2026-12-23 | [SHK-0023](../knowledge/SHK-0023.md) | knowledge | draft | `shared` | Oh My Hermes 기반 AI Agent & Harness Engineering 연구 로드맵 |
-| 2026-12-23 | [SHK-0022](../knowledge/SHK-0022.md) | knowledge | draft | `shared` | 새 백엔드 포트폴리오 프로젝트 후보: 대규모 설계와 측정·개선 중심 비교 |
-| 2026-12-23 | [PRJ-BACKEND-SYSTEMS-LAB](../projects/backend-systems-lab.md) | project | active | `backend-systems-lab` | 백엔드 시스템 설계·구현 연구실 — 통합 학습 프로젝트 |
-| 2026-12-23 | [PRJ-AGENTLAB](../projects/agentlab.md) | project | active | `agentlab` | AgentLab — Spring AI and Agent fundamentals |
