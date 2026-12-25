@@ -16,13 +16,14 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-21 | 155 | 7 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-25 | 15 | 25 | 1 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-25 | 16 | 25 | 1 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-25 | [SHL-0001](../lessons/SHL-0001.md) | lesson | draft | `shared` | 외부 CLI에 보내는 첫 요청은 시간이 아니라 준비 신호로 결정한다 |
+| 2026-12-25 | [SHD-0016](../decisions/SHD-0016.md) | decision | accepted | `shared` | Hermit에서 터미널 상태 신호는 표시에만 쓰고 자동 진행은 훅 확인을 기다린다 |
 | 2026-12-25 | [SHD-0015](../decisions/SHD-0015.md) | decision | accepted | `shared` | Hermit에서 한 에이전트 대화는 한 곳에서만 실행한다 |
 | 2026-12-25 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-24 | [WKL-0001](../lessons/WKL-0001.md) | lesson | draft | `llm-wiki` | 테스트가 통과해도 에이전트가 받는 출력에서 정보가 유실될 수 있다 |
@@ -36,4 +37,3 @@
 | 2026-12-24 | [BLR-0033](../decisions/BLR-0033.md) | decision | accepted | `backend-learning` | Spring Security 학습 트랙 — 로드맵 재구성과 강의 자료 작성 기준 |
 | 2026-12-24 | [BLK-0005](../knowledge/BLK-0005.md) | knowledge | published | `backend-learning` | Spring Security 학습 로드맵 — 6부 24강 |
 | 2026-12-24 | [BLK-0003](../knowledge/BLK-0003.md) | knowledge | published | `backend-learning` | Java·Spring·JPA·Spring Security 학습 재시작 운영 가이드 |
-| 2026-12-23 | [SHK-0023](../knowledge/SHK-0023.md) | knowledge | draft | `shared` | Oh My Hermes 기반 AI Agent & Harness Engineering 연구 로드맵 |
