@@ -34,7 +34,7 @@ sources:
   - https://github.com/guseoh/hermit/pull/107
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -119,4 +119,4 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 구현: 에이전트 CLI가 알리는 상태를 목록, 패널 머리, 관제에 쓴다. Claude의 고르기 질문이 승인 요청으로 보이던 것과 Codex의 제목 짓기를 완료로 세던 것을 고쳤다.
 - 확정: [SHD-0016](../decisions/SHD-0016.md) — 신호는 표시에만 쓰고 자동 진행은 훅 확인을 기다린다.
 - 검증: 단위 시험 1,216개와 핵심 화면 시험 통과, 실제 CLI에 요청 하나씩. Claude가 턴 중에 보내는 신호, 전체 화면 시험, 설치한 앱은 확인하지 않았다.
-- 다음: 대화 화면의 연결 방식(공통 규격 어댑터와 직접 연결)을 비교한 결과로 하나를 고른다.
+- 다음: 대화 화면의 연결은 [SHD-0017](../decisions/SHD-0017.md)에 따라 ACP로 만든다. 아직 배포한 화면은 없다.
