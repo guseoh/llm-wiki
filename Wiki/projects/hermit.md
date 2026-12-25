@@ -34,7 +34,7 @@ sources:
   - https://github.com/guseoh/hermit/pull/107
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -120,3 +120,10 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 확정: [SHD-0016](../decisions/SHD-0016.md) — 신호는 표시에만 쓰고 자동 진행은 훅 확인을 기다린다.
 - 검증: 단위 시험 1,216개와 핵심 화면 시험 통과, 실제 CLI에 요청 하나씩. Claude가 턴 중에 보내는 신호, 전체 화면 시험, 설치한 앱은 확인하지 않았다.
 - 다음: 대화 화면의 연결은 [SHD-0017](../decisions/SHD-0017.md)에 따라 ACP로 만든다. 아직 배포한 화면은 없다.
+
+## 2026-12-25 — 터미널을 열 때 메인 프로세스가 멈추던 문제
+
+- 구현: `node-pty`를 `1.2.0-beta.19`로 고정하고, 시작을 확인한 터미널만 넘긴다. 로컬 커밋 `b9ca21e`이며 푸시·병합·배포 전이다.
+- 확정: [SHD-0018](../decisions/SHD-0018.md) — 베타를 고정해 쓰고 터미널은 한 함수로만 연다.
+- 검증: 단위 시험 1,299개, 핵심·터미널 화면 시험 39개 통과(둘은 다시 돌려 통과). 전체 화면 시험, 설치 파일, CI에서의 효과는 확인하지 않았다.
+- 다음: 병합한 뒤 CI의 화면 시험이 다시 멈추는지 본다. 정식 1.2.0이 나오면 옮긴다.
