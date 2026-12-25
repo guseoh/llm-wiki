@@ -32,6 +32,7 @@ sources:
   - https://github.com/guseoh/hermit/pull/27
   - https://github.com/guseoh/hermit/pull/106
   - https://github.com/guseoh/hermit/pull/107
+  - https://github.com/guseoh/hermit/pull/113
 depends_on: []
 supersedes: []
 related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018]
@@ -123,7 +124,7 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 
 ## 2026-12-25 — 터미널을 열 때 메인 프로세스가 멈추던 문제
 
-- 구현: `node-pty`를 `1.2.0-beta.19`로 고정하고, 시작을 확인한 터미널만 넘긴다. 로컬 커밋 `b9ca21e`이며 푸시·병합·배포 전이다.
+- 구현: `node-pty`를 `1.2.0-beta.19`로 고정하고, 시작을 확인한 터미널만 넘긴다. [PR #113](https://github.com/guseoh/hermit/pull/113)으로 병합해 [v0.1.139](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.139)로 배포했다.
 - 확정: [SHD-0018](../decisions/SHD-0018.md) — 베타를 고정해 쓰고 터미널은 한 함수로만 연다.
-- 검증: 단위 시험 1,299개, 핵심·터미널 화면 시험 39개 통과(둘은 다시 돌려 통과). 전체 화면 시험, 설치 파일, CI에서의 효과는 확인하지 않았다.
-- 다음: 병합한 뒤 CI의 화면 시험이 다시 멈추는지 본다. 정식 1.2.0이 나오면 옮긴다.
+- 검증: 단위 시험 1,299개, 핵심·터미널 화면 시험 39개 통과(둘은 다시 돌려 통과). PR·`main`의 CI와 배포 작업 통과. 전체 화면 시험과 설치한 앱은 확인하지 않았다.
+- 다음: CI의 화면 시험이 다시 멈추는지 지켜본다. 정식 1.2.0이 나오면 옮긴다.
