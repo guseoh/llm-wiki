@@ -1,6 +1,6 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 43건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 44건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
@@ -26,6 +26,7 @@
 | [SHD-0013](../decisions/SHD-0013.md) | accepted | 2026-12-18 | VS Code 기술 블로그 작성 환경에서 Obsidian 문법과 스타일 호환 |
 | [SHD-0014](../decisions/SHD-0014.md) | accepted | 2026-12-19 | VS Code · Obsidian 기술 블로그 작성 환경 충돌 방지 및 고도화 |
 | [SHD-0015](../decisions/SHD-0015.md) | accepted | 2026-12-25 | Hermit에서 한 에이전트 대화는 한 곳에서만 실행한다 |
+| [SHD-0018](../decisions/SHD-0018.md) | accepted | 2026-12-25 | Hermit은 node-pty를 1.2 베타로 고정하고 터미널은 시작을 확인한 뒤에만 넘긴다 |
 
 ## 지식 (`knowledge`)
 
