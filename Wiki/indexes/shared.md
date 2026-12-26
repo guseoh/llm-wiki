@@ -1,6 +1,6 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 48건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 49건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
@@ -29,6 +29,7 @@
 | [SHD-0016](../decisions/SHD-0016.md) | accepted | 2026-12-25 | Hermit에서 터미널 상태 신호는 표시에만 쓰고 자동 진행은 훅 확인을 기다린다 |
 | [SHD-0017](../decisions/SHD-0017.md) | accepted | 2026-12-25 | Hermit의 대화 화면은 세 CLI를 ACP 하나로 연결한다 |
 | [SHD-0018](../decisions/SHD-0018.md) | accepted | 2026-12-25 | Hermit은 node-pty를 1.2 베타로 고정하고 터미널은 시작을 확인한 뒤에만 넘긴다 |
+| [SHD-0019](../decisions/SHD-0019.md) | accepted | 2026-12-27 | Dark 확장은 사이트 밝기 기억을 로딩 중 예측에만 쓰고 최종 판정은 문서마다 다시 한다 |
 
 ## 지식 (`knowledge`)
 
