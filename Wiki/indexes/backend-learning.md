@@ -1,10 +1,10 @@
 # `backend-learning` Wiki 색인 (자동 생성)
 
-> 총 39건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 41건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
-- [PRJ-BACKEND-LEARNING](../projects/backend-learning.md) (active, updated `2026-12-24`): 백엔드 학습 — 프로젝트 공통 현황
+- [PRJ-BACKEND-LEARNING](../projects/backend-learning.md) (active, updated `2026-12-26`): 백엔드 학습 — 프로젝트 공통 현황
 
 ## 유효/제안 결정
 
@@ -36,6 +36,7 @@
 | [BLR-0031](../decisions/BLR-0031.md) | accepted | 2026-12-17 | Large-scale Board의 구현 우선 및 별도 테스트 검증 단계 |
 | [BLR-0032](../decisions/BLR-0032.md) | accepted | 2026-12-22 | 데이터 스토어 세 주제 중 상품 검색 검증·복구를 먼저 진행한다 |
 | [BLR-0033](../decisions/BLR-0033.md) | accepted | 2026-12-24 | Spring Security 학습 트랙 — 로드맵 재구성과 강의 자료 작성 기준 |
+| [BLR-0034](../decisions/BLR-0034.md) | accepted | 2026-12-26 | 데이터베이스 학습 기준과 교재형 설명 방식 |
 
 ## 대체된 이전 결정 (`superseded`)
 
@@ -58,3 +59,4 @@
 | [BLK-0003](../knowledge/BLK-0003.md) | published | 2026-12-24 | Java·Spring·JPA·Spring Security 학습 재시작 운영 가이드 |
 | [BLK-0004](../knowledge/BLK-0004.md) | published | 2026-12-14 | Spring Framework / Spring Boot — 8과정·37개 챕터 커리큘럼 V2 |
 | [BLK-0005](../knowledge/BLK-0005.md) | published | 2026-12-24 | Spring Security 학습 로드맵 — 6부 24강 |
+| [BLK-0006](../knowledge/BLK-0006.md) | published | 2026-12-26 | Java/Spring 백엔드 데이터베이스 학습 로드맵 9부 36회 |
