@@ -323,6 +323,8 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [PWL-0058](lessons/PWL-0058.md) | 리팩토링 CI에서 드러난 인코딩 손상·동결 응답 계약·ArchUnit 위임 조합 | pawcycle |
 | [WKL-0001](lessons/WKL-0001.md) | 테스트가 통과해도 에이전트가 받는 출력에서 정보가 유실될 수 있다 | llm-wiki |
 | [SHL-0001](lessons/SHL-0001.md) | 외부 CLI에 보내는 첫 요청은 시간이 아니라 준비 신호로 결정한다 | shared |
+| [SHL-0002](lessons/SHL-0002.md) | Windows에서 다른 프로세스가 읽는 파일을 바꿀 때는 다시 시도하고, 끝내 안 되면 소유권을 놓는다 | shared |
+| [SHL-0003](lessons/SHL-0003.md) | 유휴 시간은 준비된 때부터 세고, 제한 시간을 넘기면 자식 프로세스까지 끝낸다 | shared |
 
 
 ## 2026-11-04 재개분의 신규 기록
