@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2026-12-25
+updated_at: 2026-12-26
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -35,7 +35,7 @@ sources:
   - https://github.com/guseoh/hermit/pull/113
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -128,3 +128,9 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 확정: [SHD-0018](../decisions/SHD-0018.md) — 베타를 고정해 쓰고 터미널은 한 함수로만 연다.
 - 검증: 단위 시험 1,299개, 핵심·터미널 화면 시험 39개 통과(둘은 다시 돌려 통과). PR·`main`의 CI와 배포 작업 통과. 전체 화면 시험과 설치한 앱은 확인하지 않았다.
 - 다음: CI의 화면 시험이 다시 멈추는지 지켜본다. 정식 1.2.0이 나오면 옮긴다.
+
+## 2026-12-26 — 가끔 실패하던 단위 시험과 그 뒤의 결함
+
+- 구현: 작업 조정자가 다시 시작하다 연결 파일을 못 바꿔 죽던 문제를 [PR #121](https://github.com/guseoh/hermit/pull/121)([v0.1.147](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.147))로, 실행 서비스의 유휴 시간과 에이전트 조사를 [PR #122](https://github.com/guseoh/hermit/pull/122)([v0.1.148](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.148))로 고쳤다.
+- 교훈: [SHL-0002](../lessons/SHL-0002.md), [SHL-0003](../lessons/SHL-0003.md).
+- 검증: 단위 시험 1,343개 통과. PR·`main`의 CI와 배포 작업 통과. 전체 화면 시험과 설치한 앱은 확인하지 않았다.

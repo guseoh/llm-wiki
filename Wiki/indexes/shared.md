@@ -1,11 +1,11 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 46건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 48건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
 - [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) (active, updated `2026-12-19`): 공통 개발 환경 운영
-- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2026-12-25`): Hermit (Windows 에이전트 IDE)
+- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2026-12-26`): Hermit (Windows 에이전트 IDE)
 
 ## 유효/제안 결정
 
@@ -65,3 +65,5 @@
 | ID | 상태 | 갱신일 | 제목 |
 | --- | --- | --- | --- |
 | [SHL-0001](../lessons/SHL-0001.md) | draft | 2026-12-25 | 외부 CLI에 보내는 첫 요청은 시간이 아니라 준비 신호로 결정한다 |
+| [SHL-0002](../lessons/SHL-0002.md) | draft | 2026-12-26 | Windows에서 다른 프로세스가 읽는 파일을 바꿀 때는 다시 시도하고, 끝내 안 되면 소유권을 놓는다 |
+| [SHL-0003](../lessons/SHL-0003.md) | draft | 2026-12-26 | 유휴 시간은 준비된 때부터 세고, 제한 시간을 넘기면 자식 프로세스까지 끝낸다 |
