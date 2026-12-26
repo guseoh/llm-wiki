@@ -44,6 +44,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHD-0016](decisions/SHD-0016.md) | accepted | Hermit에서 터미널 상태 신호는 표시에만 쓰고 자동 진행은 훅 확인을 기다린다 | shared |
 | [SHD-0017](decisions/SHD-0017.md) | accepted | Hermit의 대화 화면은 세 CLI를 ACP 하나로 연결한다 | shared |
 | [SHD-0018](decisions/SHD-0018.md) | accepted | Hermit은 node-pty를 1.2 베타로 고정하고 터미널은 시작을 확인한 뒤에만 넘긴다 | shared |
+| [SHD-0019](decisions/SHD-0019.md) | accepted | Dark 확장은 사이트 밝기 기억을 로딩 중 예측에만 쓰고 최종 판정은 문서마다 다시 한다 | shared |
 | [SHD-0006](decisions/SHD-0006.md) | accepted | 기술적 가설 및 실제 문제 중심의 연구·개발 범위 | shared |
 | [SHD-0007](decisions/SHD-0007.md) | accepted | FCA 에이전트 구현·사용자 설계 및 연구 운영 방식 | shared |
 | [SHD-0008](decisions/SHD-0008.md) | accepted | 시스템 조사 소프트웨어 패널형 초안 및 데스크톱 지원 범위 | shared |
