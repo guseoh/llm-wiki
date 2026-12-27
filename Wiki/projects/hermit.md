@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2026-12-26
+updated_at: 2026-12-28
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -134,3 +134,12 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 구현: 작업 조정자가 다시 시작하다 연결 파일을 못 바꿔 죽던 문제를 [PR #121](https://github.com/guseoh/hermit/pull/121)([v0.1.147](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.147))로, 실행 서비스의 유휴 시간과 에이전트 조사를 [PR #122](https://github.com/guseoh/hermit/pull/122)([v0.1.148](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.148))로 고쳤다.
 - 교훈: [SHL-0002](../lessons/SHL-0002.md), [SHL-0003](../lessons/SHL-0003.md).
 - 검증: 단위 시험 1,343개 통과. PR·`main`의 CI와 배포 작업 통과. 전체 화면 시험과 설치한 앱은 확인하지 않았다.
+
+## 2026-12-28 — UI·UX 컴포넌트 개선 후속 (로컬 구현, 미검증)
+
+- [기존 설계](../knowledge/SHK-0003.md)를 보완한다. [Hermit 기준 커밋](https://github.com/guseoh/hermit/commit/8ea9310) 이후 로컬 작업분이며, 아래 변경은 기준 커밋이나 설치판에 포함됐다는 뜻이 아니다. 원안 25개 묶음의 78개 항목을 정적으로 대조했을 때 36개는 핵심 동작이 있었고, 20개는 부분 반영, 3개는 다른 방식, 19개는 판단 보류였다. 이는 후속 구현 전의 분류다.
+- P0. 파일과 선택 줄의 폐기는 백업 확인과 실제 적용을 구분한다. 실패한 행에서 다시 확인할 때 대상 파일과 선택 내용을 다시 대조한다. 백업을 만들지 못해 변경을 유지한 경우와 파일의 최종 상태를 모르는 경우를 구분한다.
+- P1. 보고·검사·리뷰·병합 조건은 각기 독립된 사실이다. 빈 검토 탭은 다음 행동을 제공하고, 사이드바는 상태와 최근 그룹별로 접힘을 보존한다.
+- P2. 홈의 보조 도구를 분리하고, 대화 전송 실패 시 새 초안을 덮어쓰지 않는다. PR 조회 실패 시 마지막 성공 자료의 시점을 유지하고, Issue 본문은 사용자 요청과 구분한다. 단계별 재시도 제한은 전체 상한을 넘기지 않는다. 쓰기 범위 지침은 에이전트에게 전달되는 설명이며 파일 접근을 강제하는 권한 경계가 아니다. 설정 가져오기 전 변경 범위와 복구가 어려운 동작을 안내한다.
+- P3. 근거에서 요약으로 돌아오는 위치를 기억한다. 순차 검토 중 새 요청은 끝에 추가하고 교체된 질문에 이전 보류를 넘기지 않는다. 대기 해제는 자동으로 처리 성공으로 집계하지 않는다. 지원되지 않는 인계 모델은 다시 선택한다.
+- 근거 범위는 로컬 소스 편집과 시험 코드 작성까지다. 구현 뒤의 전체 반영률, 실제 화면과 IME, 대량 출력 첫 입력·시작 CPU·장시간 메모리, 설치판 동작은 확인하지 않았다. Hermit 변경의 커밋·병합·배포도 하지 않았다. 구현 경로는 Hermit의 `docs/design/hermit-redesign-progress.md`를 참고한다.
