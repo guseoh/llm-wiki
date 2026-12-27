@@ -16,12 +16,14 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-21 | 155 | 7 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-27 | 19 | 25 | 3 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-27 | 19 | 25 | 5 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | [SHL-0005](../lessons/SHL-0005.md) | lesson | draft | `shared` | 이벤트 하나가 여러 대상에 귀속되면 저장 키에 대상도 넣는다 |
+| 2026-12-27 | [SHL-0004](../lessons/SHL-0004.md) | lesson | draft | `shared` | 관측 도구의 실패는 앱에 전달하지 않고, 잃은 횟수로 드러낸다 |
 | 2026-12-27 | [SHD-0019](../decisions/SHD-0019.md) | decision | accepted | `shared` | Dark 확장은 사이트 밝기 기억을 로딩 중 예측에만 쓰고 최종 판정은 문서마다 다시 한다 |
 | 2026-12-26 | [SHL-0003](../lessons/SHL-0003.md) | lesson | draft | `shared` | 유휴 시간은 준비된 때부터 세고, 제한 시간을 넘기면 자식 프로세스까지 끝낸다 |
 | 2026-12-26 | [SHL-0002](../lessons/SHL-0002.md) | lesson | draft | `shared` | Windows에서 다른 프로세스가 읽는 파일을 바꿀 때는 다시 시도하고, 끝내 안 되면 소유권을 놓는다 |
@@ -35,5 +37,3 @@
 | 2026-12-25 | [SHD-0016](../decisions/SHD-0016.md) | decision | accepted | `shared` | Hermit에서 터미널 상태 신호는 표시에만 쓰고 자동 진행은 훅 확인을 기다린다 |
 | 2026-12-25 | [SHD-0015](../decisions/SHD-0015.md) | decision | accepted | `shared` | Hermit에서 한 에이전트 대화는 한 곳에서만 실행한다 |
 | 2026-12-24 | [WKL-0001](../lessons/WKL-0001.md) | lesson | draft | `llm-wiki` | 테스트가 통과해도 에이전트가 받는 출력에서 정보가 유실될 수 있다 |
-| 2026-12-24 | [WIKI-0008](../decisions/WIKI-0008.md) | decision | accepted | `llm-wiki` | 학습 저장소 분리 및 LLM Wiki V3 추진 |
-| 2026-12-24 | [WIKI-0002](../decisions/WIKI-0002.md) | decision | superseded | `llm-wiki` | Use existing GitHub Markdown repository as Wiki source |

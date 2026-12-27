@@ -329,6 +329,8 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHL-0001](lessons/SHL-0001.md) | 외부 CLI에 보내는 첫 요청은 시간이 아니라 준비 신호로 결정한다 | shared |
 | [SHL-0002](lessons/SHL-0002.md) | Windows에서 다른 프로세스가 읽는 파일을 바꿀 때는 다시 시도하고, 끝내 안 되면 소유권을 놓는다 | shared |
 | [SHL-0003](lessons/SHL-0003.md) | 유휴 시간은 준비된 때부터 세고, 제한 시간을 넘기면 자식 프로세스까지 끝낸다 | shared |
+| [SHL-0004](lessons/SHL-0004.md) | 관측 도구의 실패는 앱에 전달하지 않고, 잃은 횟수로 드러낸다 | shared |
+| [SHL-0005](lessons/SHL-0005.md) | 이벤트 하나가 여러 대상에 귀속되면 저장 키에 대상도 넣는다 | shared |
 
 
 ## 2026-11-04 재개분의 신규 기록
