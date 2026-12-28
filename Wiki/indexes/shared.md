@@ -5,7 +5,7 @@
 ## 프로젝트 스냅샷
 
 - [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) (active, updated `2026-12-19`): 공통 개발 환경 운영
-- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2026-12-26`): Hermit (Windows 에이전트 IDE)
+- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2026-12-28`): Hermit (Windows 에이전트 IDE)
 
 ## 유효/제안 결정
 
