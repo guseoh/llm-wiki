@@ -60,7 +60,7 @@
 | [SHK-0022](../knowledge/SHK-0022.md) | draft | 2026-12-23 | 새 백엔드 포트폴리오 프로젝트 후보: 대규모 설계와 측정·개선 중심 비교 |
 | [SHK-0023](../knowledge/SHK-0023.md) | draft | 2026-12-23 | Oh My Hermes 기반 AI Agent & Harness Engineering 연구 로드맵 |
 | [SHK-0024](../knowledge/SHK-0024.md) | draft | 2026-12-10 | 시스템 연구 프로젝트의 독자성 비교: Vivarium과 oh-my-hermes |
-| [SHK-0025](../knowledge/SHK-0025.md) | draft | 2026-12-29 | omher 비교로 본 Hermit 디자인·사용성 개선안 |
+| [SHK-0025](../knowledge/SHK-0025.md) | draft | 2026-12-29 | Hermit 디자인·사용성 통합 개선안 — omher 비교, 모델 표시, 상태 알림 |
 
 ## 교훈 (`lesson`)
 

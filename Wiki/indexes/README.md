@@ -24,7 +24,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-29 | [SHL-0007](../lessons/SHL-0007.md) | lesson | draft | `shared` | Hermit에서 모델 후보와 다음 요청, 실제 응답을 구분한다 |
 | 2026-12-29 | [SHL-0006](../lessons/SHL-0006.md) | lesson | draft | `shared` | 알림을 받을 주소와 토큰은 프로세스를 띄우는 쪽이 함께 정한다 |
-| 2026-12-29 | [SHK-0025](../knowledge/SHK-0025.md) | knowledge | draft | `shared` | omher 비교로 본 Hermit 디자인·사용성 개선안 |
+| 2026-12-29 | [SHK-0025](../knowledge/SHK-0025.md) | knowledge | draft | `shared` | Hermit 디자인·사용성 통합 개선안 — omher 비교, 모델 표시, 상태 알림 |
 | 2026-12-29 | [PWK-0009](../knowledge/PWK-0009.md) | knowledge | draft | `pawcycle` | PawCycle LLM 기능의 현재 상태와 도입 후보 |
 | 2026-12-29 | [PWC-0154](../decisions/PWC-0154.md) | decision | accepted | `pawcycle` | PawCycle LLM 기능은 해체 분석 후 사용자가 코드를 직접 다시 다룬다 |
 | 2026-12-29 | [PRJ-PAWCYCLE](../projects/pawcycle.md) | project | active | `pawcycle` | PawCycle Commerce — source-verified project snapshot |
