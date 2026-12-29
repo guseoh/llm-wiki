@@ -10,7 +10,7 @@
 
 | ID | 상태 | 갱신일 | 제목 |
 | --- | --- | --- | --- |
-| [DVP-0002](../decisions/DVP-0002.md) | accepted | 2026-12-29 | DevPedia 사용자 직접 구현과 AI의 설계·힌트·리뷰 역할 |
+| [DVP-0002](../decisions/DVP-0002.md) | accepted | 2026-12-29 | DevPedia 백엔드 직접 구현과 AI의 보조·테스트·프런트 역할 |
 
 ## 대체된 이전 결정 (`superseded`)
 

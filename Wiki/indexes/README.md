@@ -25,7 +25,7 @@
 | 2026-12-29 | [SHL-0006](../lessons/SHL-0006.md) | lesson | draft | `shared` | 알림을 받을 주소와 토큰은 프로세스를 띄우는 쪽이 함께 정한다 |
 | 2026-12-29 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-29 | [PRJ-DEVPEDIA](../projects/devpedia.md) | project | active | `devpedia` | DevPedia — 설계 중심 Wiki 프로젝트 상태 |
-| 2026-12-29 | [DVP-0002](../decisions/DVP-0002.md) | decision | accepted | `devpedia` | DevPedia 사용자 직접 구현과 AI의 설계·힌트·리뷰 역할 |
+| 2026-12-29 | [DVP-0002](../decisions/DVP-0002.md) | decision | accepted | `devpedia` | DevPedia 백엔드 직접 구현과 AI의 보조·테스트·프런트 역할 |
 | 2026-12-29 | [DVP-0001](../decisions/DVP-0001.md) | decision | superseded | `devpedia` | DevPedia 코드 우선 AI 협업과 병행 학습·기록 체계 |
 | 2026-12-27 | [SHL-0005](../lessons/SHL-0005.md) | lesson | draft | `shared` | 이벤트 하나가 여러 대상에 귀속되면 저장 키에 대상도 넣는다 |
 | 2026-12-27 | [SHL-0004](../lessons/SHL-0004.md) | lesson | draft | `shared` | 관측 도구의 실패는 앱에 전달하지 않고, 잃은 횟수로 드러낸다 |
