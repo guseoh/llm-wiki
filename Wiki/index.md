@@ -18,7 +18,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | --- | --- | --- |
 | LLM Wiki 자체 | [PRJ-LLM-WIKI](projects/llm-wiki.md) · [Notes 분리 및 V3 추진](decisions/WIKI-0008.md) · [분리 준비 원장](history/2026-12-24-llm-wiki-migration-phase-0.md) · [PR 병합 후 브랜치 정리](decisions/WIKI-0004.md) · [Obsidian 연동](decisions/WIKI-0007.md) | 2026-12-24 |
 | 공통 개발 환경 (Orca·Obsidian) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) · [Image Grid 캡션](projects/development-tooling.md#2026-12-01-obsidian-image-grid-캡션-호환성) · [시작 성능 기준선](knowledge/SHK-0002.md#2026-12-09-후속-성능-최적화와-기준선) | 2026-12-09 |
-| Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) · [푸터 사용량 보존](decisions/SHD-0002.md) · [독립 기술 글 주제 51개](knowledge/SHK-0004.md) · [한 대화는 한 곳에서만 실행](decisions/SHD-0015.md) · [첫 요청은 준비 신호로](lessons/SHL-0001.md) · [상태 신호는 표시에만](decisions/SHD-0016.md) · [대화 연결은 ACP 하나로](decisions/SHD-0017.md) · [터미널은 시작을 확인한 뒤에](decisions/SHD-0018.md) · [훅의 주소와 토큰은 함께](lessons/SHL-0006.md) | 2026-12-29 |
+| Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) · [푸터 사용량 보존](decisions/SHD-0002.md) · [독립 기술 글 주제 51개](knowledge/SHK-0004.md) · [한 대화는 한 곳에서만 실행](decisions/SHD-0015.md) · [첫 요청은 준비 신호로](lessons/SHL-0001.md) · [상태 신호는 표시에만](decisions/SHD-0016.md) · [대화 연결은 ACP 하나로](decisions/SHD-0017.md) · [터미널은 시작을 확인한 뒤에](decisions/SHD-0018.md) · [훅의 주소와 토큰은 함께](lessons/SHL-0006.md) · [omher 비교 개선안 11개](knowledge/SHK-0025.md) | 2026-12-29 |
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
 | 백엔드 학습 — Spring 전용 학습 트랙 | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [Spring 강의 방식·범위·이미지 활용](decisions/BLR-0025.md) · [이전 범위·깊이 결정](decisions/BLR-0024.md) · [34개 주제 정본](knowledge/BLK-0002.md) · [개념 학습 절충안](decisions/BLR-0022.md) | 2026-12-14 |
 | 백엔드 학습 — Spring Security 학습 트랙 | [PRJ-BACKEND-LEARNING](projects/backend-learning.md#2026-12-24--spring-security-학습-트랙-로드맵-재구성과-강의-자료-기준) · [6부 24강 로드맵](knowledge/BLK-0005.md) · [강의 자료 작성 기준](decisions/BLR-0033.md) | 2026-12-24 |
@@ -268,6 +268,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHK-0012](knowledge/SHK-0012.md) | draft | Software Intelligence Workbench R11 — USM v0.2 및 분석 엔진 교정 설계 | shared |
 | [SHK-0013](knowledge/SHK-0013.md) | draft | Software Intelligence Workbench R12 — 아키텍처·저장소·UI/UX 교정 및 보존 설계 | shared |
 | [SHK-0014](knowledge/SHK-0014.md) | draft | Software Intelligence Workbench R13 — 기술 스택·구현 계획 종결 및 재개 계약 | shared |
+| [SHK-0025](knowledge/SHK-0025.md) | draft | omher 비교로 본 Hermit 디자인·사용성 개선안 11개 (제안, 미구현) | shared |
 | [SHK-0024](knowledge/SHK-0024.md) | draft | Vivarium·oh-my-hermes 독자성과 선행 제품 비교 | shared |
 | [SHK-0023](knowledge/SHK-0023.md) | draft | Oh My Hermes 기반 AI Agent·Harness Engineering 연구 로드맵 (36회차·6개 실험 계획) | shared |
 | [SHK-0002](knowledge/SHK-0002.md) | published | Obsidian Vault 안정화·성능 실측, 설정 정리·플러그인 업데이트, 시작 화면 저장본 깨짐 원인과 CSS 보정 (2026-11-27) | shared |

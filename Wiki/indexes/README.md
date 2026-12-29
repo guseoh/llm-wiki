@@ -16,13 +16,14 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-29 | 156 | 8 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-29 | 19 | 25 | 6 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-29 | 19 | 26 | 6 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-29 | [SHL-0006](../lessons/SHL-0006.md) | lesson | draft | `shared` | 알림을 받을 주소와 토큰은 프로세스를 띄우는 쪽이 함께 정한다 |
+| 2026-12-29 | [SHK-0025](../knowledge/SHK-0025.md) | knowledge | draft | `shared` | omher 비교로 본 Hermit 디자인·사용성 개선안 |
 | 2026-12-29 | [PWK-0009](../knowledge/PWK-0009.md) | knowledge | draft | `pawcycle` | PawCycle LLM 기능의 현재 상태와 도입 후보 |
 | 2026-12-29 | [PWC-0154](../decisions/PWC-0154.md) | decision | accepted | `pawcycle` | PawCycle LLM 기능은 해체 분석 후 사용자가 코드를 직접 다시 다룬다 |
 | 2026-12-29 | [PRJ-PAWCYCLE](../projects/pawcycle.md) | project | active | `pawcycle` | PawCycle Commerce — source-verified project snapshot |
@@ -36,4 +37,3 @@
 | 2026-12-27 | [SHD-0019](../decisions/SHD-0019.md) | decision | accepted | `shared` | Dark 확장은 사이트 밝기 기억을 로딩 중 예측에만 쓰고 최종 판정은 문서마다 다시 한다 |
 | 2026-12-26 | [SHL-0003](../lessons/SHL-0003.md) | lesson | draft | `shared` | 유휴 시간은 준비된 때부터 세고, 제한 시간을 넘기면 자식 프로세스까지 끝낸다 |
 | 2026-12-26 | [SHL-0002](../lessons/SHL-0002.md) | lesson | draft | `shared` | Windows에서 다른 프로세스가 읽는 파일을 바꿀 때는 다시 시도하고, 끝내 안 되면 소유권을 놓는다 |
-| 2026-12-26 | [PRJ-BACKEND-LEARNING](../projects/backend-learning.md) | project | active | `backend-learning` | 백엔드 학습 — 프로젝트 공통 현황 |
