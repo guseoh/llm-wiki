@@ -338,6 +338,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHL-0005](lessons/SHL-0005.md) | 이벤트 하나가 여러 대상에 귀속되면 저장 키에 대상도 넣는다 | shared |
 | [SHL-0006](lessons/SHL-0006.md) | 알림을 받을 주소와 토큰은 프로세스를 띄우는 쪽이 함께 정한다 | shared |
 | [SHL-0007](lessons/SHL-0007.md) | Hermit에서 모델 후보와 다음 요청, 실제 응답을 구분한다 | shared |
+| [SHL-0008](lessons/SHL-0008.md) | headless Chrome 가상 시간에 의존한 프레임 테스트는 실제 시간으로 검증한다 | shared |
 
 
 ## 2026-11-04 재개분의 신규 기록

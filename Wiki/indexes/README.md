@@ -16,12 +16,13 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-29 | 156 | 8 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-29 | 19 | 26 | 7 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-29 | 19 | 26 | 8 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | [SHL-0008](../lessons/SHL-0008.md) | lesson | draft | `shared` | headless Chrome 가상 시간에 의존한 프레임 테스트는 실제 시간으로 검증한다 |
 | 2026-12-29 | [SHL-0007](../lessons/SHL-0007.md) | lesson | draft | `shared` | Hermit에서 모델 후보와 다음 요청, 실제 응답을 구분한다 |
 | 2026-12-29 | [SHL-0006](../lessons/SHL-0006.md) | lesson | draft | `shared` | 알림을 받을 주소와 토큰은 프로세스를 띄우는 쪽이 함께 정한다 |
 | 2026-12-29 | [SHK-0025](../knowledge/SHK-0025.md) | knowledge | draft | `shared` | Hermit 디자인·사용성 통합 개선안 — omher 비교, 모델 표시, 상태 알림 |
@@ -36,4 +37,3 @@
 | 2026-12-27 | [SHL-0005](../lessons/SHL-0005.md) | lesson | draft | `shared` | 이벤트 하나가 여러 대상에 귀속되면 저장 키에 대상도 넣는다 |
 | 2026-12-27 | [SHL-0004](../lessons/SHL-0004.md) | lesson | draft | `shared` | 관측 도구의 실패는 앱에 전달하지 않고, 잃은 횟수로 드러낸다 |
 | 2026-12-27 | [SHD-0019](../decisions/SHD-0019.md) | decision | accepted | `shared` | Dark 확장은 사이트 밝기 기억을 로딩 중 예측에만 쓰고 최종 판정은 문서마다 다시 한다 |
-| 2026-12-26 | [SHL-0003](../lessons/SHL-0003.md) | lesson | draft | `shared` | 유휴 시간은 준비된 때부터 세고, 제한 시간을 넘기면 자식 프로세스까지 끝낸다 |
