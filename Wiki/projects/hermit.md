@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2026-12-28
+updated_at: 2026-12-29
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -33,9 +33,10 @@ sources:
   - https://github.com/guseoh/hermit/pull/106
   - https://github.com/guseoh/hermit/pull/107
   - https://github.com/guseoh/hermit/pull/113
+  - https://github.com/guseoh/hermit/pull/132
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -152,3 +153,10 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 좁은 검토 패널에서는 탭을 옮겨 누르는 실수를 줄이기 위해 결과·변경 배지 자리를 확보한다. 360px에서는 여섯 이름을, 320px에서는 선택한 이름과 나머지 아이콘을 확인했다. 사이드바 실행 칩과 Git 변경 그룹도 26px 높이로 맞췄다.
 - 별도 프로필로 Electron 기본 UI 184개 중 첫 실행에서 176개 통과, 8개 실패. 시험 간 사용량·저장소 상태 분리, 클릭 영역과 탭 간격 수정 뒤 실패 항목을 소그룹으로 재실행해 통과했다. 두 세션의 프롬프트 대기는 분리 실행에서 재현되지 않아 장시간 연속 실행의 원인은 미확정이다. 최종 수정 뒤 전체를 한 번 더 연속 실행한 결과는 아니다.
 - 추가 4개에서 실제 CLI 휠, 배율 100·125·150%의 IME 조합, 분할·탭 선택, Git과 스크래치 배치를 확인했다. 28개 화면에서 보이는 버튼의 최소 24px와 아이콘 전용 버튼 이름을 검사했다. 유료 에이전트 요청과 수동 Windows 알림 클릭, 성능 전용 3개는 제외했다. 실제 사용자 프로필과 설치판은 시험하지 않았다.
+
+## 2026-12-29 — Claude 훅의 403
+
+- 구현: 실행 서비스가 띄운 터미널의 Claude가 훅을 창의 주소로 보내 거절되던 문제를 [PR #132](https://github.com/guseoh/hermit/pull/132)로 고쳐 `main`에 병합했다. 사용자 설치본을 바꾸지 않으려고 병합할 때 자동 배포는 건너뛰었다.
+- 교훈: [SHL-0006](../lessons/SHL-0006.md).
+- 검증: 단위 시험 1,408개와 관련 화면 시험 13개, PR의 CI 통과. 실제 Claude CLI, 전체 화면 시험, 설치한 앱은 확인하지 않았다.
+- 다음: 배포한 뒤 새 터미널의 Claude에서 403이 사라졌는지 확인한다.
