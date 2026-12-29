@@ -36,7 +36,7 @@ sources:
   - https://github.com/guseoh/hermit/pull/132
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -160,3 +160,10 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 교훈: [SHL-0006](../lessons/SHL-0006.md).
 - 검증: 단위 시험 1,408개와 관련 화면 시험 13개, PR의 CI 통과. 실제 Claude CLI, 전체 화면 시험, 설치한 앱은 확인하지 않았다.
 - 다음: 배포한 뒤 새 터미널의 Claude에서 403이 사라졌는지 확인한다.
+
+## 2026-12-29 — omher와 비교한 디자인·사용성 개선안
+
+- 기준: `main` [`957fd33`](https://github.com/guseoh/hermit/commit/957fd33b7a010f2f1b1acd5f34fad9628fb59a2b)과 oh-my-hermes의 omher 1.4.0.
+- 제안(미확정·미구현): [SHK-0025](../knowledge/SHK-0025.md)에 개선안 11개를 우선순위, 완료 기준, 진행 순서와 함께 기록했다. P0는 대화 작업의 목록 연결, 다음 요청 순서 통일, 터미널 닫기·붙여넣기 실수 방지, 기본 크기의 화면 깨짐이다.
+- 검증: 관련 화면 시험 9개와 스타일 시험 24개 통과. 전체 시험, 린트, 타입 검사는 돌리지 않았고 코드는 바꾸지 않았다.
+- 다음: 사용자가 구현 범위를 정한다. 정하면 4번(화면 깨짐)부터 시작하기를 권한다.
