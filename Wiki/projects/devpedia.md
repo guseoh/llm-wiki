@@ -10,7 +10,7 @@ capture_mode: design-only
 sources: []
 depends_on: []
 supersedes: []
-related_to: [DVP-0001, DVP-0002, PRJ-BACKEND-LEARNING]
+related_to: [DVP-0001, DVP-0002, DVP-0003, PRJ-BACKEND-LEARNING]
 ---
 
 # DevPedia — 설계 중심 Wiki 프로젝트 상태
@@ -49,6 +49,7 @@ DevPedia는 Java/Spring 기반의 백엔드 포트폴리오 프로젝트다. 202
 - DevPedia의 다음 구현 착수 위치는 **Slice 1-1**이다. 과거 1-1·1-2 완료 기록은 이력으로 보존하되, 현재 개발 환경에서 다시 확인하기 전까지 완료로 간주하지 않는다.
 - 원본 저장소의 협업 지침은 2026-12-29에 `dev` 브랜치에서 [DVP-0002](../decisions/DVP-0002.md)와 같은 내용으로 갱신했다.
 - 실제 Slice에 적용하면서 논의 깊이, 구현 속도, 코드 이해·수정 능력과 학습 부채를 관찰한다. 효과를 검증하지 않은 채 생산성 향상이나 학습 효과가 입증되었다고 주장하지 않는다.
+- LLM 도구 호출 기반 "모집 도우미" 기능은 제안 상태이며 착수를 확정하지 않았다([DVP-0003](../decisions/DVP-0003.md)). 모집·지원 기능이 먼저 필요하다.
 - 개별 도메인·아키텍처 선택은 원본 설계를 대조하여 확정될 때만 DVP-#### 결정으로 등록한다.
 ## 근거와 검증 범위
 
