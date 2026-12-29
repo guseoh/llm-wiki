@@ -16,16 +16,17 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-21 | 155 | 7 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-28 | 19 | 25 | 5 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-29 | 19 | 25 | 6 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | [SHL-0006](../lessons/SHL-0006.md) | lesson | draft | `shared` | 알림을 받을 주소와 토큰은 프로세스를 띄우는 쪽이 함께 정한다 |
+| 2026-12-29 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-29 | [PRJ-DEVPEDIA](../projects/devpedia.md) | project | active | `devpedia` | DevPedia — 설계 중심 Wiki 프로젝트 상태 |
 | 2026-12-29 | [DVP-0002](../decisions/DVP-0002.md) | decision | accepted | `devpedia` | DevPedia 사용자 직접 구현과 AI의 설계·힌트·리뷰 역할 |
 | 2026-12-29 | [DVP-0001](../decisions/DVP-0001.md) | decision | superseded | `devpedia` | DevPedia 코드 우선 AI 협업과 병행 학습·기록 체계 |
-| 2026-12-28 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-27 | [SHL-0005](../lessons/SHL-0005.md) | lesson | draft | `shared` | 이벤트 하나가 여러 대상에 귀속되면 저장 키에 대상도 넣는다 |
 | 2026-12-27 | [SHL-0004](../lessons/SHL-0004.md) | lesson | draft | `shared` | 관측 도구의 실패는 앱에 전달하지 않고, 잃은 횟수로 드러낸다 |
 | 2026-12-27 | [SHD-0019](../decisions/SHD-0019.md) | decision | accepted | `shared` | Dark 확장은 사이트 밝기 기억을 로딩 중 예측에만 쓰고 최종 판정은 문서마다 다시 한다 |
@@ -36,4 +37,3 @@
 | 2026-12-26 | [BLK-0006](../knowledge/BLK-0006.md) | knowledge | published | `backend-learning` | Java/Spring 백엔드 데이터베이스 학습 로드맵 9부 36회 |
 | 2026-12-25 | [SHL-0001](../lessons/SHL-0001.md) | lesson | draft | `shared` | 외부 CLI에 보내는 첫 요청은 시간이 아니라 준비 신호로 결정한다 |
 | 2026-12-25 | [SHD-0018](../decisions/SHD-0018.md) | decision | accepted | `shared` | Hermit은 node-pty를 1.2 베타로 고정하고 터미널은 시작을 확인한 뒤에만 넘긴다 |
-| 2026-12-25 | [SHD-0017](../decisions/SHD-0017.md) | decision | accepted | `shared` | Hermit의 대화 화면은 세 CLI를 ACP 하나로 연결한다 |
