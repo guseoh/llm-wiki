@@ -15,7 +15,7 @@
 | `general-reading` | [PRJ-GENERAL-READING](../projects/general-reading.md) | 2026-11-21 | 1 | 1 | 0 | [general-reading.md](general-reading.md) |
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
-| `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-21 | 155 | 7 | 58 | [pawcycle.md](pawcycle.md) |
+| `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-29 | 156 | 8 | 58 | [pawcycle.md](pawcycle.md) |
 | `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-29 | 19 | 25 | 6 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
@@ -23,6 +23,9 @@
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-29 | [SHL-0006](../lessons/SHL-0006.md) | lesson | draft | `shared` | 알림을 받을 주소와 토큰은 프로세스를 띄우는 쪽이 함께 정한다 |
+| 2026-12-29 | [PWK-0009](../knowledge/PWK-0009.md) | knowledge | draft | `pawcycle` | PawCycle LLM 기능의 현재 상태와 도입 후보 |
+| 2026-12-29 | [PWC-0154](../decisions/PWC-0154.md) | decision | accepted | `pawcycle` | PawCycle LLM 기능은 해체 분석 후 사용자가 코드를 직접 다시 다룬다 |
+| 2026-12-29 | [PRJ-PAWCYCLE](../projects/pawcycle.md) | project | active | `pawcycle` | PawCycle Commerce — source-verified project snapshot |
 | 2026-12-29 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-29 | [PRJ-DEVPEDIA](../projects/devpedia.md) | project | active | `devpedia` | DevPedia — 설계 중심 Wiki 프로젝트 상태 |
 | 2026-12-29 | [DVP-0003](../decisions/DVP-0003.md) | decision | proposed | `devpedia` | DevPedia 모집 도우미(LLM 도구 호출) 기능 제안 |
@@ -34,6 +37,3 @@
 | 2026-12-26 | [SHL-0003](../lessons/SHL-0003.md) | lesson | draft | `shared` | 유휴 시간은 준비된 때부터 세고, 제한 시간을 넘기면 자식 프로세스까지 끝낸다 |
 | 2026-12-26 | [SHL-0002](../lessons/SHL-0002.md) | lesson | draft | `shared` | Windows에서 다른 프로세스가 읽는 파일을 바꿀 때는 다시 시도하고, 끝내 안 되면 소유권을 놓는다 |
 | 2026-12-26 | [PRJ-BACKEND-LEARNING](../projects/backend-learning.md) | project | active | `backend-learning` | 백엔드 학습 — 프로젝트 공통 현황 |
-| 2026-12-26 | [BLR-0034](../decisions/BLR-0034.md) | decision | accepted | `backend-learning` | 데이터베이스 학습 기준과 교재형 설명 방식 |
-| 2026-12-26 | [BLK-0006](../knowledge/BLK-0006.md) | knowledge | published | `backend-learning` | Java/Spring 백엔드 데이터베이스 학습 로드맵 9부 36회 |
-| 2026-12-25 | [SHL-0001](../lessons/SHL-0001.md) | lesson | draft | `shared` | 외부 CLI에 보내는 첫 요청은 시간이 아니라 준비 신호로 결정한다 |

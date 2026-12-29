@@ -1,10 +1,10 @@
 # `pawcycle` Wiki 색인 (자동 생성)
 
-> 총 221건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 223건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
-- [PRJ-PAWCYCLE](../projects/pawcycle.md) (active, updated `2026-12-21`): PawCycle Commerce — source-verified project snapshot
+- [PRJ-PAWCYCLE](../projects/pawcycle.md) (active, updated `2026-12-29`): PawCycle Commerce — source-verified project snapshot
 
 ## 유효/제안 결정
 
@@ -156,6 +156,7 @@
 | [PWC-0151](../decisions/PWC-0151.md) | accepted | 2026-11-30 | 통합 이력서의 독립 기술 글 영역 제거 |
 | [PWC-0152](../decisions/PWC-0152.md) | accepted | 2026-11-30 | 통합 이력서 이름 중심 제목과 페이지 완결성 적용 |
 | [PWC-0153](../decisions/PWC-0153.md) | accepted | 2026-12-21 | Desktop UI/UX 정합성 및 백엔드 아키텍처·동시성·예외 처리 리팩토링 경계 확정 |
+| [PWC-0154](../decisions/PWC-0154.md) | accepted | 2026-12-29 | PawCycle LLM 기능은 해체 분석 후 사용자가 코드를 직접 다시 다룬다 |
 | [PWC-0900](../decisions/PWC-0900.md) | accepted | 2026-11-04 | OCI A1 확보는 조회·알림과 수동 생성으로 분리한다 |
 | [PWC-0901](../decisions/PWC-0901.md) | proposed | 2026-11-04 | 제안: A1 5분 감시를 호출·실제 조회·용량 알림·장애 감지로 분리한다 |
 
@@ -182,6 +183,7 @@
 | [PWK-0006](../knowledge/PWK-0006.md) | published | 2026-11-19 | PawCycle 3단계 학습 노트 — 배포·보안 기반 |
 | [PWK-0007](../knowledge/PWK-0007.md) | published | 2026-11-19 | PawCycle 4단계 G-2 학습 노트 — 혼합 부하 측정 도구와 1만 기준선 |
 | [PWK-0008](../knowledge/PWK-0008.md) | draft | 2026-11-30 | Java/Spring 백엔드 이력서·포트폴리오 통합 설계 검토 |
+| [PWK-0009](../knowledge/PWK-0009.md) | draft | 2026-12-29 | PawCycle LLM 기능의 현재 상태와 도입 후보 |
 
 ## 교훈 (`lesson`)
 
