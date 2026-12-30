@@ -340,6 +340,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHL-0007](lessons/SHL-0007.md) | Hermit에서 모델 후보와 다음 요청, 실제 응답을 구분한다 | shared |
 | [SHL-0008](lessons/SHL-0008.md) | headless Chrome 가상 시간에 의존한 프레임 테스트는 실제 시간으로 검증한다 | shared |
 | [SHL-0009](lessons/SHL-0009.md) | Scree에서 JFR과 JDBC 점유 시간을 두 지점으로 동기화하기 | shared |
+| [SHL-0010](lessons/SHL-0010.md) | Scree에서 최대 처리량과 지속 가능한 요청률을 구분하는 법 | shared |
 
 
 ## 2026-11-04 재개분의 신규 기록

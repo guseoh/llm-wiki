@@ -1,6 +1,6 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 56건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 57건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
@@ -75,3 +75,4 @@
 | [SHL-0007](../lessons/SHL-0007.md) | draft | 2026-12-29 | Hermit에서 모델 후보와 다음 요청, 실제 응답을 구분한다 |
 | [SHL-0008](../lessons/SHL-0008.md) | draft | 2026-12-29 | headless Chrome 가상 시간에 의존한 프레임 테스트는 실제 시간으로 검증한다 |
 | [SHL-0009](../lessons/SHL-0009.md) | draft | 2026-12-30 | Scree에서 JFR과 JDBC 점유 시간을 두 지점으로 동기화하기 |
+| [SHL-0010](../lessons/SHL-0010.md) | draft | 2026-12-30 | Scree에서 최대 처리량과 지속 가능한 요청률을 구분하는 법 |
