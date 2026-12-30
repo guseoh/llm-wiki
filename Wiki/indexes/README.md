@@ -16,12 +16,13 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-29 | 156 | 8 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-30 | 19 | 26 | 10 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-30 | 19 | 26 | 11 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-30 | [SHL-0011](../lessons/SHL-0011.md) | lesson | draft | `shared` | Scree에서 HTTP 오류 상태와 계측 비용을 검증하는 법 |
 | 2026-12-30 | [SHL-0010](../lessons/SHL-0010.md) | lesson | draft | `shared` | Scree에서 최대 처리량과 지속 가능한 요청률을 구분하는 법 |
 | 2026-12-30 | [SHL-0009](../lessons/SHL-0009.md) | lesson | draft | `shared` | Scree에서 JFR과 JDBC 점유 시간을 두 지점으로 동기화하기 |
 | 2026-12-29 | [SHL-0008](../lessons/SHL-0008.md) | lesson | draft | `shared` | headless Chrome 가상 시간에 의존한 프레임 테스트는 실제 시간으로 검증한다 |
@@ -36,4 +37,3 @@
 | 2026-12-29 | [DVP-0003](../decisions/DVP-0003.md) | decision | proposed | `devpedia` | DevPedia 모집 도우미(LLM 도구 호출) 기능 제안 |
 | 2026-12-29 | [DVP-0002](../decisions/DVP-0002.md) | decision | accepted | `devpedia` | DevPedia 백엔드 직접 구현과 AI의 보조·테스트·프런트 역할 |
 | 2026-12-29 | [DVP-0001](../decisions/DVP-0001.md) | decision | superseded | `devpedia` | DevPedia 코드 우선 AI 협업과 병행 학습·기록 체계 |
-| 2026-12-27 | [SHL-0005](../lessons/SHL-0005.md) | lesson | draft | `shared` | 이벤트 하나가 여러 대상에 귀속되면 저장 키에 대상도 넣는다 |
