@@ -1,5 +1,5 @@
 {
-  "record_count": 375,
+  "record_count": 376,
   "projects": {
     "agentlab": {
       "count": 4,
@@ -47,8 +47,8 @@
       "snapshot": "PRJ-LOGISTICS-LEARNING"
     },
     "pawcycle": {
-      "count": 223,
-      "latest_updated_at": "2026-12-29",
+      "count": 224,
+      "latest_updated_at": "2026-12-30",
       "snapshot": "PRJ-PAWCYCLE"
     },
     "shared": {
@@ -72,7 +72,7 @@
     "GRK": "GRK-0002",
     "LGK": "LGK-0002",
     "LGR": "LGR-0002",
-    "PWC": "PWC-0155",
+    "PWC": "PWC-0156",
     "PWK": "PWK-0010",
     "PWL": "PWL-0059",
     "SHD": "SHD-0020",

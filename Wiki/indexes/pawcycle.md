@@ -1,10 +1,10 @@
 # `pawcycle` Wiki 색인 (자동 생성)
 
-> 총 223건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 224건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
-- [PRJ-PAWCYCLE](../projects/pawcycle.md) (active, updated `2026-12-29`): PawCycle Commerce — source-verified project snapshot
+- [PRJ-PAWCYCLE](../projects/pawcycle.md) (active, updated `2026-12-30`): PawCycle Commerce — source-verified project snapshot
 
 ## 유효/제안 결정
 
@@ -148,7 +148,6 @@
 | [PWC-0143](../decisions/PWC-0143.md) | accepted | 2026-11-27 | PawCycle은 AWS·RDS 시간제 운영으로 전환하고 구축 과정에서 설계와 운영을 학습한다 |
 | [PWC-0144](../decisions/PWC-0144.md) | accepted | 2026-11-27 | PawCycle은 완료 작업의 중앙 Wiki review PR 생성·병합을 기본 위임하고 에이전트·하네스 규칙 중복을 정리한다 |
 | [PWC-0145](../decisions/PWC-0145.md) | accepted | 2026-11-27 | PawCycle을 실제 시스템 교재로 활용하고 설계 토론 중심의 세 병렬 트랙을 운영한다 |
-| [PWC-0146](../decisions/PWC-0146.md) | accepted | 2026-11-27 | V11 학습 집중 전략과 프로젝트 해체 분석 방향 |
 | [PWC-0147](../decisions/PWC-0147.md) | accepted | 2026-11-30 | PawCycle 기술 포트폴리오 통합 템플릿 V1 |
 | [PWC-0148](../decisions/PWC-0148.md) | accepted | 2026-11-30 | 두 핵심 프로젝트 집중 및 실험·운영·AI 차별화 방향 |
 | [PWC-0149](../decisions/PWC-0149.md) | accepted | 2026-11-30 | 통합 이력서·포트폴리오 PDF 출력 규격 및 분량 상한 |
@@ -157,6 +156,7 @@
 | [PWC-0152](../decisions/PWC-0152.md) | accepted | 2026-11-30 | 통합 이력서 이름 중심 제목과 페이지 완결성 적용 |
 | [PWC-0153](../decisions/PWC-0153.md) | accepted | 2026-12-21 | Desktop UI/UX 정합성 및 백엔드 아키텍처·동시성·예외 처리 리팩토링 경계 확정 |
 | [PWC-0154](../decisions/PWC-0154.md) | accepted | 2026-12-29 | PawCycle LLM 기능은 해체 분석 후 사용자가 코드를 직접 다시 다룬다 |
+| [PWC-0155](../decisions/PWC-0155.md) | accepted | 2026-12-30 | PawCycle 중심 프로젝트 해체 분석 및 문맥 기반 기본기 학습 |
 | [PWC-0900](../decisions/PWC-0900.md) | accepted | 2026-11-04 | OCI A1 확보는 조회·알림과 수동 생성으로 분리한다 |
 | [PWC-0901](../decisions/PWC-0901.md) | proposed | 2026-11-04 | 제안: A1 5분 감시를 호출·실제 조회·용량 알림·장애 감지로 분리한다 |
 
@@ -171,6 +171,7 @@
 | [PWC-0139](../decisions/PWC-0139.md) | 2026-11-27 | OCI는 현재 호스팅 후보, AWS는 운영·배포 학습의 주 플랫폼으로 구분한다 |
 | [PWC-0140](../decisions/PWC-0140.md) | 2026-11-19 | 백엔드·인프라 코드는 사용자가 직접 구현하고, 스크립트·문서는 AI가 작성한다 |
 | [PWC-0141](../decisions/PWC-0141.md) | 2026-11-27 | AI가 구현하고 사용자는 완성된 코드를 검토하며 설계와 코드를 학습한다 |
+| [PWC-0146](../decisions/PWC-0146.md) | 2026-12-30 | V11 학습 집중 전략과 프로젝트 해체 분석 방향 |
 
 ## 지식 (`knowledge`)
 
