@@ -1,10 +1,10 @@
 # `pawcycle` Wiki 색인 (자동 생성)
 
-> 총 224건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 225건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
-- [PRJ-PAWCYCLE](../projects/pawcycle.md) (active, updated `2026-12-30`): PawCycle Commerce — source-verified project snapshot
+- [PRJ-PAWCYCLE](../projects/pawcycle.md) (active, updated `2026-12-31`): PawCycle Commerce — source-verified project snapshot
 
 ## 유효/제안 결정
 
@@ -157,6 +157,7 @@
 | [PWC-0153](../decisions/PWC-0153.md) | accepted | 2026-12-21 | Desktop UI/UX 정합성 및 백엔드 아키텍처·동시성·예외 처리 리팩토링 경계 확정 |
 | [PWC-0154](../decisions/PWC-0154.md) | accepted | 2026-12-29 | PawCycle LLM 기능은 해체 분석 후 사용자가 코드를 직접 다시 다룬다 |
 | [PWC-0155](../decisions/PWC-0155.md) | accepted | 2026-12-30 | PawCycle 중심 프로젝트 해체 분석 및 문맥 기반 기본기 학습 |
+| [PWC-0156](../decisions/PWC-0156.md) | accepted | 2026-12-31 | PawCycle 해체 분석에서 발견한 개선을 이해 중심 AI 협업 개발로 연결한다 |
 | [PWC-0900](../decisions/PWC-0900.md) | accepted | 2026-11-04 | OCI A1 확보는 조회·알림과 수동 생성으로 분리한다 |
 | [PWC-0901](../decisions/PWC-0901.md) | proposed | 2026-11-04 | 제안: A1 5분 감시를 호출·실제 조회·용량 알림·장애 감지로 분리한다 |
 

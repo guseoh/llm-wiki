@@ -1,5 +1,5 @@
 {
-  "record_count": 376,
+  "record_count": 378,
   "projects": {
     "agentlab": {
       "count": 4,
@@ -27,8 +27,8 @@
       "snapshot": "PRJ-DARK-TODO"
     },
     "devpedia": {
-      "count": 4,
-      "latest_updated_at": "2026-12-29",
+      "count": 5,
+      "latest_updated_at": "2026-12-31",
       "snapshot": "PRJ-DEVPEDIA"
     },
     "general-reading": {
@@ -47,8 +47,8 @@
       "snapshot": "PRJ-LOGISTICS-LEARNING"
     },
     "pawcycle": {
-      "count": 224,
-      "latest_updated_at": "2026-12-30",
+      "count": 225,
+      "latest_updated_at": "2026-12-31",
       "snapshot": "PRJ-PAWCYCLE"
     },
     "shared": {
@@ -67,12 +67,12 @@
     "CSF": "CSF-0011",
     "CSK": "CSK-0002",
     "DTD": "DTD-0011",
-    "DVP": "DVP-0004",
+    "DVP": "DVP-0005",
     "GRD": "GRD-0002",
     "GRK": "GRK-0002",
     "LGK": "LGK-0002",
     "LGR": "LGR-0002",
-    "PWC": "PWC-0156",
+    "PWC": "PWC-0157",
     "PWK": "PWK-0010",
     "PWL": "PWL-0059",
     "SHD": "SHD-0020",
