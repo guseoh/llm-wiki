@@ -37,7 +37,7 @@ sources:
   - https://github.com/guseoh/hermit/pull/143
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007, SHD-0020, SHD-0021]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007, SHD-0020, SHD-0021, SHL-0012]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -188,3 +188,4 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 문서: 반영을 마친 설계 문서를 정리하고 남은 일을 Hermit 저장소의 `docs/design/hermit-redesign-progress.md` 끝에 모았다.
 - 검증: 단위 시험 1,454개와 관련 화면 시험, PR의 CI 통과. 전체 화면 시험과 설치한 앱은 확인하지 않았다.
 - 다음: 2027-01-02 무렵까지 써 본 뒤 새 작업의 기본을 '대화'로 바꿀지 사용자가 정한다.
+- 시험: 릴리스 첫 실행을 멈춘 git 종료와 순서에 따라 실패하던 화면 시험을 [PR #144](https://github.com/guseoh/hermit/pull/144)로 고쳤다. 아직 배포하지 않았다. git을 무엇이 끝냈는지는 모른다([SHL-0012](../lessons/SHL-0012.md)).
