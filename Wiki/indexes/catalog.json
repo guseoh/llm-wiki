@@ -1,5 +1,5 @@
 {
-  "record_count": 381,
+  "record_count": 382,
   "projects": {
     "agentlab": {
       "count": 4,
@@ -27,7 +27,7 @@
       "snapshot": "PRJ-DARK-TODO"
     },
     "devpedia": {
-      "count": 5,
+      "count": 6,
       "latest_updated_at": "2026-12-31",
       "snapshot": "PRJ-DEVPEDIA"
     },
@@ -67,7 +67,7 @@
     "CSF": "CSF-0011",
     "CSK": "CSK-0002",
     "DTD": "DTD-0011",
-    "DVP": "DVP-0005",
+    "DVP": "DVP-0006",
     "GRD": "GRD-0002",
     "GRK": "GRK-0002",
     "LGK": "LGK-0002",

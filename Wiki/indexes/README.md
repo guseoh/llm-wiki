@@ -11,7 +11,7 @@
 | `backend-systems-lab` | [PRJ-BACKEND-SYSTEMS-LAB](../projects/backend-systems-lab.md) | 2026-12-23 | 4 | 1 | 0 | [backend-systems-lab.md](backend-systems-lab.md) |
 | `csforge` | [PRJ-CSFORGE](../projects/csforge.md) | 2026-12-07 | 10 | 1 | 0 | [csforge.md](csforge.md) |
 | `dark-todo` | [PRJ-DARK-TODO](../projects/dark-todo.md) | 2026-11-24 | 10 | 0 | 0 | [dark-todo.md](dark-todo.md) |
-| `devpedia` | [PRJ-DEVPEDIA](../projects/devpedia.md) | 2026-12-31 | 4 | 0 | 0 | [devpedia.md](devpedia.md) |
+| `devpedia` | [PRJ-DEVPEDIA](../projects/devpedia.md) | 2026-12-31 | 5 | 0 | 0 | [devpedia.md](devpedia.md) |
 | `general-reading` | [PRJ-GENERAL-READING](../projects/general-reading.md) | 2026-11-21 | 1 | 1 | 0 | [general-reading.md](general-reading.md) |
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
@@ -29,6 +29,7 @@
 | 2026-12-31 | [PRJ-PAWCYCLE](../projects/pawcycle.md) | project | active | `pawcycle` | PawCycle Commerce — source-verified project snapshot |
 | 2026-12-31 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-31 | [PRJ-DEVPEDIA](../projects/devpedia.md) | project | active | `devpedia` | DevPedia — 설계 중심 Wiki 프로젝트 상태 |
+| 2026-12-31 | [DVP-0005](../decisions/DVP-0005.md) | decision | accepted | `devpedia` | DevPedia는 세부 Slice 대신 기능 중심 로드맵과 API 단위 리뷰로 구현한다 |
 | 2026-12-31 | [DVP-0004](../decisions/DVP-0004.md) | decision | accepted | `devpedia` | DevPedia 백엔드 직접 구현에서는 정답 코드 대신 개념과 다른 도메인 예시로 지원한다 |
 | 2026-12-31 | [DVP-0002](../decisions/DVP-0002.md) | decision | superseded | `devpedia` | DevPedia 백엔드 직접 구현과 AI의 보조·테스트·프런트 역할 |
 | 2026-12-30 | [SHL-0011](../lessons/SHL-0011.md) | lesson | draft | `shared` | Scree에서 HTTP 오류 상태와 계측 비용을 검증하는 법 |
@@ -36,4 +37,3 @@
 | 2026-12-30 | [SHL-0009](../lessons/SHL-0009.md) | lesson | draft | `shared` | Scree에서 JFR과 JDBC 점유 시간을 두 지점으로 동기화하기 |
 | 2026-12-30 | [PWC-0155](../decisions/PWC-0155.md) | decision | accepted | `pawcycle` | PawCycle 중심 프로젝트 해체 분석 및 문맥 기반 기본기 학습 |
 | 2026-12-30 | [PWC-0146](../decisions/PWC-0146.md) | decision | superseded | `pawcycle` | V11 학습 집중 전략과 프로젝트 해체 분석 방향 |
-| 2026-12-29 | [SHL-0008](../lessons/SHL-0008.md) | lesson | draft | `shared` | headless Chrome 가상 시간에 의존한 프레임 테스트는 실제 시간으로 검증한다 |
