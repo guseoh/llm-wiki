@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2026-12-29
+updated_at: 2026-12-31
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -34,9 +34,10 @@ sources:
   - https://github.com/guseoh/hermit/pull/107
   - https://github.com/guseoh/hermit/pull/113
   - https://github.com/guseoh/hermit/pull/132
+  - https://github.com/guseoh/hermit/pull/143
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007, SHD-0020, SHD-0021]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -178,3 +179,12 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - [SHK-0025](../knowledge/SHK-0025.md)에 [SHL-0007](../lessons/SHL-0007.md)(모델 표시)과 [SHL-0006](../lessons/SHL-0006.md)(훅 403)을 합쳐 개선안을 13개로 늘리고 순서를 다시 정했다. 모두 제안이며 구현한 것은 없다.
 - 훅 403 수정은 [v0.1.158](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.158)로 배포됐다. 설치한 앱의 새 터미널에서 403이 사라졌는지는 아직 확인하지 않았다.
 - 다음: 위의 '4번부터' 권고를 대신해, 별칭이 다른 대화로 번지는 문제(12번의 일부)부터 시작하기를 권한다. 구현 범위는 사용자가 정한다.
+
+## 2026-12-31 — 대화 읽기, 흐르는 시간, Markdown 고치기
+
+- 구현: [PR #143](https://github.com/guseoh/hermit/pull/143)으로 병합하고 [v0.1.161](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.161)로 배포했다.
+- 대화: 도구를 쓰고 나서 온 글이 앞 문장에 붙어 제목과 목록이 깨지던 결함을 고쳤다. 새 소식이 올 때만 바뀌던 작업 시간은 1초마다 흐른다.
+- 확정: [SHD-0020](../decisions/SHD-0020.md)(Markdown 파일은 원문 그대로 고치고 저장은 사용자가 할 때만), [SHD-0021](../decisions/SHD-0021.md)(노트는 한 가지).
+- 문서: 반영을 마친 설계 문서를 정리하고 남은 일을 Hermit 저장소의 `docs/design/hermit-redesign-progress.md` 끝에 모았다.
+- 검증: 단위 시험 1,454개와 관련 화면 시험, PR의 CI 통과. 전체 화면 시험과 설치한 앱은 확인하지 않았다.
+- 다음: 2027-01-02 무렵까지 써 본 뒤 새 작업의 기본을 '대화'로 바꿀지 사용자가 정한다.

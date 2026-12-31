@@ -18,7 +18,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | --- | --- | --- |
 | LLM Wiki 자체 | [PRJ-LLM-WIKI](projects/llm-wiki.md) · [Notes 분리 및 V3 추진](decisions/WIKI-0008.md) · [분리 준비 원장](history/2026-12-24-llm-wiki-migration-phase-0.md) · [PR 병합 후 브랜치 정리](decisions/WIKI-0004.md) · [Obsidian 연동](decisions/WIKI-0007.md) | 2026-12-24 |
 | 공통 개발 환경 (Orca·Obsidian) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) · [Image Grid 캡션](projects/development-tooling.md#2026-12-01-obsidian-image-grid-캡션-호환성) · [시작 성능 기준선](knowledge/SHK-0002.md#2026-12-09-후속-성능-최적화와-기준선) | 2026-12-09 |
-| Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) · [푸터 사용량 보존](decisions/SHD-0002.md) · [독립 기술 글 주제 51개](knowledge/SHK-0004.md) · [한 대화는 한 곳에서만 실행](decisions/SHD-0015.md) · [첫 요청은 준비 신호로](lessons/SHL-0001.md) · [상태 신호는 표시에만](decisions/SHD-0016.md) · [대화 연결은 ACP 하나로](decisions/SHD-0017.md) · [터미널은 시작을 확인한 뒤에](decisions/SHD-0018.md) · [훅의 주소와 토큰은 함께](lessons/SHL-0006.md) · [통합 개선안 13개](knowledge/SHK-0025.md) · [모델 선택과 응답 구분](lessons/SHL-0007.md) | 2026-12-29 |
+| Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) · [푸터 사용량 보존](decisions/SHD-0002.md) · [독립 기술 글 주제 51개](knowledge/SHK-0004.md) · [한 대화는 한 곳에서만 실행](decisions/SHD-0015.md) · [첫 요청은 준비 신호로](lessons/SHL-0001.md) · [상태 신호는 표시에만](decisions/SHD-0016.md) · [대화 연결은 ACP 하나로](decisions/SHD-0017.md) · [터미널은 시작을 확인한 뒤에](decisions/SHD-0018.md) · [훅의 주소와 토큰은 함께](lessons/SHL-0006.md) · [통합 개선안 13개](knowledge/SHK-0025.md) · [모델 선택과 응답 구분](lessons/SHL-0007.md) · [Markdown 파일은 원문 그대로 고치기](decisions/SHD-0020.md) · [노트는 한 가지](decisions/SHD-0021.md) | 2026-12-31 |
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
 | 백엔드 학습 — Spring 전용 학습 트랙 | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [Spring 강의 방식·범위·이미지 활용](decisions/BLR-0025.md) · [이전 범위·깊이 결정](decisions/BLR-0024.md) · [34개 주제 정본](knowledge/BLK-0002.md) · [개념 학습 절충안](decisions/BLR-0022.md) | 2026-12-14 |
 | 백엔드 학습 — Spring Security 학습 트랙 | [PRJ-BACKEND-LEARNING](projects/backend-learning.md#2026-12-24--spring-security-학습-트랙-로드맵-재구성과-강의-자료-기준) · [6부 24강 로드맵](knowledge/BLK-0005.md) · [강의 자료 작성 기준](decisions/BLR-0033.md) | 2026-12-24 |
@@ -45,6 +45,8 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHD-0017](decisions/SHD-0017.md) | accepted | Hermit의 대화 화면은 세 CLI를 ACP 하나로 연결한다 | shared |
 | [SHD-0018](decisions/SHD-0018.md) | accepted | Hermit은 node-pty를 1.2 베타로 고정하고 터미널은 시작을 확인한 뒤에만 넘긴다 | shared |
 | [SHD-0019](decisions/SHD-0019.md) | accepted | Dark 확장은 사이트 밝기 기억을 로딩 중 예측에만 쓰고 최종 판정은 문서마다 다시 한다 | shared |
+| [SHD-0020](decisions/SHD-0020.md) | accepted | Hermit에서 연 Markdown 파일은 원문 그대로 고치고, 저장은 사용자가 할 때만 한다 | shared |
+| [SHD-0021](decisions/SHD-0021.md) | accepted | Hermit의 노트는 한 가지로 두고 '스크래치 노트'라는 이름을 없앤다 | shared |
 | [SHD-0006](decisions/SHD-0006.md) | accepted | 기술적 가설 및 실제 문제 중심의 연구·개발 범위 | shared |
 | [SHD-0007](decisions/SHD-0007.md) | accepted | FCA 에이전트 구현·사용자 설계 및 연구 운영 방식 | shared |
 | [SHD-0008](decisions/SHD-0008.md) | accepted | 시스템 조사 소프트웨어 패널형 초안 및 데스크톱 지원 범위 | shared |
