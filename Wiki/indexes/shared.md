@@ -1,6 +1,6 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 60건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 61건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
@@ -79,3 +79,4 @@
 | [SHL-0009](../lessons/SHL-0009.md) | draft | 2026-12-30 | Scree에서 JFR과 JDBC 점유 시간을 두 지점으로 동기화하기 |
 | [SHL-0010](../lessons/SHL-0010.md) | draft | 2026-12-30 | Scree에서 최대 처리량과 지속 가능한 요청률을 구분하는 법 |
 | [SHL-0011](../lessons/SHL-0011.md) | draft | 2026-12-30 | Scree에서 HTTP 오류 상태와 계측 비용을 검증하는 법 |
+| [SHL-0012](../lessons/SHL-0012.md) | published | 2026-12-31 | Windows에서 git이 오류 글 없이 코드 1로 끝나면 밖에서 끝난 것일 수 있다 |
