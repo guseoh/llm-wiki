@@ -16,14 +16,17 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2026-12-24 | 8 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-31 | 158 | 8 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-30 | 19 | 26 | 11 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-31 | 21 | 26 | 11 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-31 | [SHD-0021](../decisions/SHD-0021.md) | decision | accepted | `shared` | Hermit의 노트는 한 가지로 두고 '스크래치 노트'라는 이름을 없앤다 |
+| 2026-12-31 | [SHD-0020](../decisions/SHD-0020.md) | decision | accepted | `shared` | Hermit에서 연 Markdown 파일은 원문 그대로 고치고, 저장은 사용자가 할 때만 한다 |
 | 2026-12-31 | [PWC-0156](../decisions/PWC-0156.md) | decision | accepted | `pawcycle` | PawCycle 해체 분석에서 발견한 개선을 이해 중심 AI 협업 개발로 연결한다 |
 | 2026-12-31 | [PRJ-PAWCYCLE](../projects/pawcycle.md) | project | active | `pawcycle` | PawCycle Commerce — source-verified project snapshot |
+| 2026-12-31 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-31 | [PRJ-DEVPEDIA](../projects/devpedia.md) | project | active | `devpedia` | DevPedia — 설계 중심 Wiki 프로젝트 상태 |
 | 2026-12-31 | [DVP-0004](../decisions/DVP-0004.md) | decision | accepted | `devpedia` | DevPedia 백엔드 직접 구현에서는 정답 코드 대신 개념과 다른 도메인 예시로 지원한다 |
 | 2026-12-31 | [DVP-0002](../decisions/DVP-0002.md) | decision | superseded | `devpedia` | DevPedia 백엔드 직접 구현과 AI의 보조·테스트·프런트 역할 |
@@ -34,6 +37,3 @@
 | 2026-12-30 | [PWC-0146](../decisions/PWC-0146.md) | decision | superseded | `pawcycle` | V11 학습 집중 전략과 프로젝트 해체 분석 방향 |
 | 2026-12-29 | [SHL-0008](../lessons/SHL-0008.md) | lesson | draft | `shared` | headless Chrome 가상 시간에 의존한 프레임 테스트는 실제 시간으로 검증한다 |
 | 2026-12-29 | [SHL-0007](../lessons/SHL-0007.md) | lesson | draft | `shared` | Hermit에서 모델 후보와 다음 요청, 실제 응답을 구분한다 |
-| 2026-12-29 | [SHL-0006](../lessons/SHL-0006.md) | lesson | draft | `shared` | 알림을 받을 주소와 토큰은 프로세스를 띄우는 쪽이 함께 정한다 |
-| 2026-12-29 | [SHK-0025](../knowledge/SHK-0025.md) | knowledge | draft | `shared` | Hermit 디자인·사용성 통합 개선안 — omher 비교, 모델 표시, 상태 알림 |
-| 2026-12-29 | [PWK-0009](../knowledge/PWK-0009.md) | knowledge | draft | `pawcycle` | PawCycle LLM 기능의 현재 상태와 도입 후보 |
