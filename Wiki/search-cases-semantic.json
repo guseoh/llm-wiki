@@ -158,5 +158,61 @@
     "project": "pawcycle",
     "expected_id": "PWC-0045",
     "status": "accepted"
+  },
+  {
+    "intent": "새 기록: 답변 중 입력 지연",
+    "category": "recent-record",
+    "question": "답변이 흘러나오는 동안 글자를 입력하면 버벅이는 이유",
+    "expected_id": "SHL-0013",
+    "status": "draft"
+  },
+  {
+    "intent": "새 기록: 외부 CLI 첫 요청 유실",
+    "category": "recent-record",
+    "question": "자식 프로세스가 켜지자마자 보낸 명령이 사라질 때",
+    "expected_id": "SHL-0001",
+    "status": "draft"
+  },
+  {
+    "intent": "새 기록: git 무메시지 종료",
+    "category": "recent-record",
+    "question": "버전 관리 명령이 아무 메시지 없이 실패 종료하는 현상",
+    "expected_id": "SHL-0012",
+    "status": "published"
+  },
+  {
+    "intent": "새 기록: 건너뛴 자동 실행",
+    "category": "recent-record",
+    "question": "배치가 아무 일도 안 했는데 초록불이라 알아채지 못함",
+    "expected_id": "WKL-0002",
+    "status": "draft"
+  },
+  {
+    "intent": "새 기록: 이해 중심 AI 협업",
+    "category": "recent-record",
+    "question": "AI와 함께 코드를 짤 때 사람이 먼저 이해하고 검토하는 방식",
+    "expected_id": "PWC-0156",
+    "status": "accepted"
+  },
+  {
+    "intent": "새 기록: Windows 파일 교체",
+    "category": "recent-record",
+    "question": "윈도우에서 열려 있는 파일을 교체하지 못할 때 재시도",
+    "expected_id": "SHL-0002",
+    "status": "draft"
+  },
+  {
+    "intent": "새 기록: 최대 처리량과 지속 가능한 요청률",
+    "category": "recent-record",
+    "question": "서버가 버틸 수 있는 초당 요청 수와 순간 최고치의 차이",
+    "expected_id": "SHL-0010",
+    "status": "draft"
+  },
+  {
+    "intent": "새 기록: Dark 확장 밝기 기억",
+    "category": "recent-record",
+    "question": "다크 모드 로딩 중 깜빡임을 줄이려고 이전 사이트 밝기를 기억",
+    "expected_id": "SHD-0019",
+    "status": "accepted"
   }
 ]

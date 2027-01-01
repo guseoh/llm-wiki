@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wiki_index
@@ -146,6 +147,29 @@ class WikiIndexTests(unittest.TestCase):
         self.assertEqual(wiki_index.index_status(self.db, self.root, self.wiki)["state"], "CORRUPT")
         hits = wiki_index.search_index("WIKI-0008", self.db, self.root, self.wiki)
         self.assertEqual(hits[0]["id"], "WIKI-0008")
+        self.assertEqual(wiki_index.index_status(self.db, self.root, self.wiki)["state"], "FRESH")
+
+    def test_rebuild_waits_while_another_process_reads_the_index(self):
+        wiki_index.build_index(self.db, self.root, self.wiki)
+        real_replace = wiki_index.os.replace
+        attempts = []
+
+        def busy_twice(src, dst):
+            attempts.append(src)
+            if len(attempts) < 3:
+                raise PermissionError("in use")
+            real_replace(src, dst)
+
+        with mock.patch.object(wiki_index.os, "replace", busy_twice):
+            self.assertEqual(wiki_index.build_index(self.db, self.root, self.wiki)["mode"], "full_rebuild")
+        self.assertEqual(len(attempts), 3)
+
+        # Still busy at the deadline: report it, keep the old index and leave no temporary file.
+        with mock.patch.object(wiki_index, "REPLACE_TIMEOUT_SECONDS", 0), \
+                mock.patch.object(wiki_index.os, "replace", side_effect=PermissionError("in use")):
+            with self.assertRaises(PermissionError):
+                wiki_index.build_index(self.db, self.root, self.wiki)
+        self.assertEqual([p.name for p in self.db.parent.iterdir()], [self.db.name])
         self.assertEqual(wiki_index.index_status(self.db, self.root, self.wiki)["state"], "FRESH")
 
     def test_korean_particle_trigram_and_two_char_terms(self):

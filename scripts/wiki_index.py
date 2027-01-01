@@ -21,6 +21,7 @@ import re
 import sqlite3
 import sys
 import tempfile
+import time
 import unicodedata
 
 from wiki_validate import RECORD_FOLDERS, RELATIONS, ROOT, WIKI, frontmatter, list_ids, configure_utf8_output
@@ -32,6 +33,7 @@ except ImportError:
 SCHEMA_VERSION = "6"
 DEFAULT_DB = ROOT / ".wiki-index" / "wiki.sqlite"
 NARRATIVE_FOLDERS = ("journal", "history")
+REPLACE_TIMEOUT_SECONDS = 10.0
 IGNORED_TERMS = {"어떤", "어떻게", "무엇", "있는가", "과거에", "당시", "현재", "무엇인가"}
 REPLACEMENT_RE = re.compile(r"대체|supersed|replacement")
 ID_RE = re.compile(r"\b[A-Z][A-Z0-9]+-[A-Z0-9-]+\b")
@@ -478,6 +480,21 @@ def _preserve_existing_embeddings(old_db_path, new_conn):
         pass
 
 
+def _replace_index(tmp_path, db_path):
+    """Swap in a rebuilt index. Windows refuses while another process reads the old file, so wait for it."""
+    deadline = time.monotonic() + REPLACE_TIMEOUT_SECONDS
+    delay = 0.02
+    while True:
+        try:
+            os.replace(str(tmp_path), str(db_path))
+            return
+        except PermissionError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(delay)
+            delay = min(delay * 2, 0.25)
+
+
 def build_index(db_path=DEFAULT_DB, root=ROOT, wiki_dir=WIKI):
     db_path = Path(db_path)
     root = Path(root)
@@ -524,7 +541,7 @@ def build_index(db_path=DEFAULT_DB, root=ROOT, wiki_dir=WIKI):
                 raise sqlite3.DatabaseError(f"quick_check failed: {check}")
         finally:
             conn.close()
-        os.replace(str(tmp_path), str(db_path))
+        _replace_index(tmp_path, db_path)
     except Exception:
         if tmp_path.exists():
             tmp_path.unlink(missing_ok=True)
@@ -1352,9 +1369,16 @@ def _fuse_hybrid_records(
         score = 0.0
         if rid in fts_rank_map:
             score += fts_weight / (rrf_k + fts_rank_map[rid])
-        if rid in vec_rank_map:
+        vec_rank, sim = vec_rank_map.get(rid), None
+        if vec_rank is not None:
             sim = vec_scores[rid][0]
-            score += vec_weight / (rrf_k + vec_rank_map[rid])
+        elif rid not in vec_scores:
+            # Not embedded yet: score it like the vector hit at its keyword rank. Without this, any
+            # record that has both ranks outranks it, however well its keywords match.
+            vec_rank = fts_rank_map[rid]
+            sim = vec_ranked[min(vec_rank, len(vec_ranked)) - 1][1][0]
+        if vec_rank is not None:
+            score += vec_weight / (rrf_k + vec_rank)
             if sim > 0.55:
                 score += (sim - 0.55) * 0.008
         if rid in ids:
