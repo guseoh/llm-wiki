@@ -349,6 +349,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHL-0010](lessons/SHL-0010.md) | Scree에서 최대 처리량과 지속 가능한 요청률을 구분하는 법 | shared |
 | [SHL-0011](lessons/SHL-0011.md) | Scree에서 HTTP 오류 상태와 계측 비용을 검증하는 법 | shared |
 | [SHL-0012](lessons/SHL-0012.md) | Windows에서 git이 오류 글 없이 코드 1로 끝나면 밖에서 끝난 것일 수 있다 | shared |
+| [SHL-0013](lessons/SHL-0013.md) | 치는 동안의 느린 키는 그리기가 아니라 화면 주기를 기다린 것일 수 있다 | shared |
 
 
 ## 2026-11-04 재개분의 신규 기록
@@ -457,6 +458,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 - [GitHub PR evidence inbox](inbox/README.md): untrusted automated capture and promotion steps
 - [Merged PR candidate queue](inbox/merged-pr-candidates.md): auto-generated candidate snapshot (may be empty before first run)
 - [2026-12 변경 이력](history/2026-12.md)
+- [2027-01 변경 이력](history/2027-01.md)
 - [2026-11 history](history/2026-11.md): change-log; not a chat transcript
 - [PawCycle historical decision inventory](history/pawcycle-historical-decision-inventory-2026-11-03.md): verified backfills and unresolved candidate decisions
 - [PawCycle complete PR/Issue source ledger](history/pawcycle-source-ledger/README.md): all #1–#501 sources indexed; **not yet comprehensively reviewed**
