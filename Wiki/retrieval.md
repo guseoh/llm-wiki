@@ -27,7 +27,7 @@ python scripts/wiki_query.py evaluate
 
 [검색 회귀 사례](search-cases.json)는 대상 ID, 상태, 근거 문구를 확인한다. 이 평가는 고정된 질의의 후보 탐색을 검증한다. 외부 출처의 현재 가용성과 각 서비스의 답변 정확도는 별도로 확인해야 한다.
 
-[의미 검색 사례](search-cases-semantic.json)는 바꿔 말한 질문으로 찾는지 본다. `recent-record`는 임베딩이 아직 없던 새 기록을 기준으로 골랐고, `sampled`는 무작위로 뽑은 기록에 결합 방식을 비교하기 전 질문을 붙였다. 찾지 못한 질문도 남겨 둔다. 통과율을 높이려고 질문을 기록 제목에 맞춰 바꾸지 않는다. `python scripts/wiki_query.py evaluate --suite all --engine hybrid`로 확인한다.
+[의미 검색 사례](search-cases-semantic.json)는 바꿔 말한 질문으로 찾는지 본다. `recent-record`는 임베딩이 아직 없던 새 기록을 기준으로 골랐고, `sampled`는 무작위로 뽑은 기록에 결합 방식을 비교하기 전 질문을 붙였다. 찾지 못한 질문도 남겨 둔다. 하이브리드 평가는 질문 벡터를 `.wiki-index/eval-query-vectors.json`에 저장해 다시 쓴다. `WARNING`이 나오면 일부 문항이 키워드 검색으로만 처리된 것이므로 하이브리드 결과로 보지 않는다. 통과율을 높이려고 질문을 기록 제목에 맞춰 바꾸지 않는다. `python scripts/wiki_query.py evaluate --suite all --engine hybrid`로 확인한다.
 
 하이브리드 검색은 키워드 점수와 의미 유사도를 질의마다 0~1로 맞춰 절반씩 더한다. 그래서 한쪽에서만 뚜렷하게 맞는 기록도 상위에 남는다. 임베딩이 없는 기록은 키워드 점수만으로 판단하므로, 의미로만 찾을 수 있는 질문에는 여전히 임베딩이 필요하다.
 

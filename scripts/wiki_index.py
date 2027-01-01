@@ -36,6 +36,7 @@ NARRATIVE_FOLDERS = ("journal", "history")
 REPLACE_TIMEOUT_SECONDS = 10.0
 EXACT_ID_BOOST = 100.0
 REPLACEMENT_BOOST = 150.0
+HYBRID_POOL = 30
 IGNORED_TERMS = {"어떤", "어떻게", "무엇", "있는가", "과거에", "당시", "현재", "무엇인가"}
 REPLACEMENT_RE = re.compile(r"대체|supersed|replacement")
 ID_RE = re.compile(r"\b[A-Z][A-Z0-9]+-[A-Z0-9-]+\b")
@@ -108,6 +109,19 @@ def _term_variants(term):
                         variants.append(stem)
                     break
     return variants
+
+
+def _has_term(variant, text):
+    """Whether normalized text contains the term; two-letter terms must be a word, not part of one.
+
+    Short substrings match by accident: "ci" is in "decision", "답을" is in "응답을". Latin terms need
+    both edges. Hangul terms need only the left one, since particles follow the noun ("배포를").
+    """
+    if len(variant) >= 3:
+        return variant in text
+    left = "가-힣" if HANGUL_RE.match(variant[0]) else "0-9a-z"
+    right = "" if HANGUL_RE.match(variant[-1]) else "(?![0-9a-z])"
+    return re.search(f"(?<![{left}]){re.escape(variant)}{right}", text) is not None
 
 
 def extract_source_urls(text):
@@ -714,10 +728,6 @@ def _fts_phrase(term):
     return '"' + term.replace('"', '""') + '"'
 
 
-def _escape_like(term):
-    return term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-
-
 def _fetch_snippets(conn, table, column, match_query, doc_ids):
     """Build snippets only for the returned documents; snippet() over every match dominates latency."""
     placeholders = ",".join("?" for _ in doc_ids)
@@ -746,7 +756,9 @@ def _search_records_sql(
     since=None,
     exclude_superseded=False,
     limit=5,
+    snippet_limit=None,
 ):
+    """Rank records by keyword. limit=None returns every match; snippet_limit caps the costly snippets."""
     filters = []
     params = []
     if project is not None:
@@ -779,6 +791,7 @@ def _search_records_sql(
     row_map = {row["id"]: row for row in meta_rows}
     allowed = set(row_map)
     total_docs = max(1, len(allowed))
+    norm_fields = {row["id"]: (normalize(row["title"]), normalize(row["index_entry"])) for row in meta_rows}
 
     superseded_by_map = {}
     for src, tgt in conn.execute("SELECT source, target FROM edges WHERE relation = 'supersedes'"):
@@ -822,14 +835,8 @@ def _search_records_sql(
                     except sqlite3.OperationalError:
                         pass
                 else:
-                    pat = f"%{_escape_like(variant)}%"
-                    hits = conn.execute(
-                        "SELECT id FROM records WHERE lower(title) LIKE ? ESCAPE '\\' OR lower(index_entry) LIKE ? ESCAPE '\\'",
-                        (pat, pat),
-                    ).fetchall()
-                    for hit in hits:
-                        rid = hit["id"]
-                        if rid in allowed:
+                    for rid, (nt, ni) in norm_fields.items():
+                        if _has_term(variant, nt) or _has_term(variant, ni):
                             matched_for_term.add(rid)
                             variant_hits.setdefault(rid, 0.5)
 
@@ -837,11 +844,9 @@ def _search_records_sql(
                 continue
             idf = 1.0 + math.log((1.0 + total_docs) / (1.0 + len(matched_for_term)))
             for rid in matched_for_term:
-                rec = row_map[rid]
-                nt = normalize(rec["title"])
-                ni = normalize(rec["index_entry"])
-                in_title = any(v in nt for v in variants)
-                in_index = any(v in ni for v in variants)
+                nt, ni = norm_fields[rid]
+                in_title = any(_has_term(v, nt) for v in variants)
+                in_index = any(_has_term(v, ni) for v in variants)
                 field_mult = 6.0 if in_title else (3.0 if in_index else 1.0)
                 term_scores[rid] = term_scores.get(rid, 0.0) + idf * field_mult
                 fts_scores[rid] = fts_scores.get(rid, 0.0) + min(variant_hits.get(rid, 0.0), 8.0) * 0.15
@@ -862,7 +867,7 @@ def _search_records_sql(
     snippets = {}
     if terms and top_scored:
         first_q = " OR ".join(f"{_fts_phrase(v)}*" for t in terms[:4] for v in _term_variants(t))
-        snippets = _fetch_snippets(conn, "records_fts", 4, first_q, [rid for _, rid, _, _ in top_scored])
+        snippets = _fetch_snippets(conn, "records_fts", 4, first_q, [rid for _, rid, _, _ in top_scored[:snippet_limit]])
     results = []
     for score, rid, rec, supersedes in top_scored:
         results.append(
@@ -1362,7 +1367,7 @@ def _fuse_hybrid_records(
     vec_ranked = sorted(
         vec_scores.items(),
         key=lambda kv: (-kv[1][0], STATUS_RANK.get(row_map[kv[0]]["status"], 2), kv[0]),
-    )[: max(limit * 6, 30)]
+    )[: max(limit * 6, HYBRID_POOL)]
     vec_rank_map = {doc_id: idx + 1 for idx, (doc_id, _) in enumerate(vec_ranked)}
 
     # Keyword scores carry large boosts for cited IDs and their replacements; those are added back below.
@@ -1375,7 +1380,8 @@ def _fuse_hybrid_records(
     top_keyword = max(plain.values(), default=0.0)
     keyword_part = {rid: value / top_keyword for rid, value in plain.items()} if top_keyword > 0 else {}
 
-    best_sim, floor_sim = vec_ranked[0][1][0], vec_ranked[-1][1][0]
+    # The floor is fixed by HYBRID_POOL, not by limit, so asking for more results never reorders the first ones.
+    best_sim, floor_sim = vec_ranked[0][1][0], vec_ranked[: HYBRID_POOL][-1][1][0]
 
     def scaled_sim(sim):
         if best_sim == floor_sim:
@@ -1408,7 +1414,11 @@ def _fuse_hybrid_records(
     for score, rid, rec, supersedes in fused[:limit]:
         fts_hit = fts_by_id.get(rid)
         vec_hit = vec_scores.get(rid)
-        snippet = (fts_hit["snippet"] if fts_hit else (vec_hit[1] if vec_hit else rec["title"]))[:180]
+        if vec_hit and fts_rank_map.get(rid, math.inf) > max(limit * 6, HYBRID_POOL):
+            snippet = vec_hit[1]  # No keyword snippet was built this far down.
+        else:
+            snippet = fts_hit["snippet"] if fts_hit else rec["title"]
+        snippet = snippet[:180]
         results.append(
             {
                 "id": rid,
@@ -1445,6 +1455,28 @@ def _short_error(exc, limit=160):
     text = " ".join(f"{type(exc).__name__}: {exc}".split())
     text = SECRET_RE.sub("[redacted]", text)
     return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def saved_query_provider(db_path=DEFAULT_DB):
+    """Query provider matching the stored embeddings that keeps its vectors beside the index, or None."""
+    db_path = Path(db_path)
+    if wiki_embed is None or not db_path.exists():
+        return None
+    conn = sqlite3.connect(str(db_path))
+    try:
+        meta = dict(conn.execute("SELECT key, value FROM embedding_meta").fetchall())
+    except sqlite3.Error:
+        return None
+    finally:
+        conn.close()
+    if not meta.get("provider"):
+        return None
+    name, model = meta["provider"], meta.get("model_id")
+    dimensions = int(meta.get("dimensions", wiki_embed.DEFAULT_DIMENSIONS))
+    return wiki_embed.SavedQueryProvider(
+        db_path.with_name("eval-query-vectors.json"), name, model, dimensions,
+        lambda: wiki_embed.create_provider(provider_name=name, model=model, dimensions=dimensions),
+    )
 
 
 def _merge_scopes(records, narratives, ids, looking_for_replacement):
@@ -1507,7 +1539,6 @@ def search_index(
     conn.row_factory = sqlite3.Row
     try:
         want_hybrid = hybrid in (True, "auto", "hybrid") and scope in ("records", "all") and bool(question.strip())
-        candidate_limit = max(limit * 6, 30) if want_hybrid else limit
 
         rec_results = []
         fallback_reason = None
@@ -1523,7 +1554,9 @@ def search_index(
                 evidence_level=evidence_level,
                 since=since,
                 exclude_superseded=exclude_superseded,
-                limit=candidate_limit,
+                # Blending needs every keyword score: a record cut off here would count as "no match".
+                limit=None if want_hybrid else limit,
+                snippet_limit=max(limit * 6, HYBRID_POOL),
             )
             used_hybrid = False
             if want_hybrid and wiki_embed is not None:

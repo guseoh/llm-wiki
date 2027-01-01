@@ -487,8 +487,14 @@ def evaluate_report(records, limit, engine="auto", db_path=None, suite="core", w
     rr_sum = 0.0
     total_ms = 0.0
     by_category = {}
+    keyword_only = 0
+    fallback_reason = None
+    provider = None
+    if wiki_index is not None and engine in ("auto", "hybrid"):
+        provider = wiki_index.saved_query_provider(db_path or wiki_index.DEFAULT_DB)
 
     for case in cases:
+        diagnostics = {}
         t0 = time.perf_counter()
         results = _search_with_engine(
             records,
@@ -497,6 +503,8 @@ def evaluate_report(records, limit, engine="auto", db_path=None, suite="core", w
             db_path=db_path,
             project=case.get("project"),
             limit=limit,
+            provider=provider,
+            diagnostics=diagnostics,
         )
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         total_ms += elapsed_ms
@@ -531,6 +539,9 @@ def evaluate_report(records, limit, engine="auto", db_path=None, suite="core", w
         if rank == 1 and ok:
             bucket["top1"] += 1
         used_engine = results[0]["engine"] if results else engine
+        if diagnostics.get("fallback_reason"):
+            keyword_only += 1
+            fallback_reason = diagnostics["fallback_reason"]
         details.append(
             {
                 "intent": case["intent"],
@@ -547,10 +558,14 @@ def evaluate_report(records, limit, engine="auto", db_path=None, suite="core", w
             }
         )
 
+    if provider is not None:
+        provider.save()
     total = max(1, len(cases))
     return {
         "suite": suite,
         "engine": engine,
+        "keyword_only": keyword_only,
+        "fallback_reason": fallback_reason,
         "limit": limit,
         "total": len(cases),
         "passed": passed,
@@ -580,6 +595,11 @@ def evaluate(records, limit, engine="auto", db_path=None, suite="core", as_json=
         f"(suite={suite}, engine={engine}, R@1={report['recall_at_1']:.2%}, "
         f"R@{limit}={report['recall_at_k']:.2%}, MRR={report['mrr']:.4f}, avg={report['avg_ms']}ms)"
     )
+    if engine == "hybrid" and report["keyword_only"]:
+        print(
+            f"WARNING: {report['keyword_only']} of {report['total']} cases used keyword search only, "
+            f"so this is not a full hybrid result: {report['fallback_reason']}"
+        )
     return 0 if report["passed"] == report["total"] else 1
 
 

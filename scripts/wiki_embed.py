@@ -8,14 +8,17 @@ Supported providers:
   - local  : optional fastembed ONNX local provider (when installed)
 """
 from array import array
+import base64
 from dataclasses import dataclass
 import hashlib
+import json
 import math
 import operator
 import os
 import re
 import sys
 import time
+from pathlib import Path
 
 DEFAULT_GEMINI_MODEL = "gemini-embedding-001"
 DEFAULT_LOCAL_MODEL = "intfloat/multilingual-e5-small"
@@ -372,6 +375,44 @@ class LocalFastEmbedProvider(EmbeddingProvider):
         q = f"query: {query}" if "e5" in self.model_id.lower() else query
         vec = list(self._embedder.embed([q]))[0]
         return l2_normalize(list(map(float, vec))[: self.dimensions])
+
+
+class SavedQueryProvider(EmbeddingProvider):
+    """Reuse saved query vectors, calling the real provider only for questions not seen before.
+
+    For repeated evaluation runs, whose fixed questions would otherwise use up the daily API quota.
+    """
+
+    def __init__(self, path, provider_name, model_id, dimensions, factory):
+        self.path = Path(path)
+        self.provider_name, self.model_id, self.dimensions = provider_name, model_id, dimensions
+        self._factory = factory
+        self._dirty = False
+        try:
+            saved = json.loads(self.path.read_text(encoding="utf-8"))
+            self._vectors = saved if isinstance(saved, dict) else {}
+        except (OSError, ValueError):
+            self._vectors = {}
+
+    def embed_query(self, query):
+        key = f"{self.provider_name}|{self.model_id}|{self.dimensions}|{query}"
+        if key in self._vectors:
+            return unpack_vector(base64.b64decode(self._vectors[key]))
+        provider = self._factory()
+        if provider is None:
+            raise RuntimeError("embedding provider disabled or unavailable")
+        vector = provider.embed_query(query)
+        self._vectors[key] = base64.b64encode(pack_vector(vector)).decode("ascii")
+        self._dirty = True
+        return vector
+
+    def save(self):
+        if not self._dirty:
+            return
+        tmp = self.path.with_name(f"{self.path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(self._vectors, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, self.path)
+        self._dirty = False
 
 
 _PROVIDER_CACHE = {}
