@@ -25,6 +25,7 @@
 
 | Merged (UTC) | PR | Title |
 | --- | --- | --- |
+| 2026-12-31T06:10:05Z | [#578](https://github.com/guseoh/pawcycle-commerce/pull/578) | fix(harness): 카탈로그 HTTP 계약 검증과 AI 공동 검토 기준 정비 |
 | 2026-12-27T06:34:51Z | [#577](https://github.com/guseoh/pawcycle-commerce/pull/577) | perf(backend): 정렬 목록·관리자 주문·추천 조회 최적화 |
 | 2026-12-27T06:24:10Z | [#576](https://github.com/guseoh/pawcycle-commerce/pull/576) | fix(backend): 앱 기본 시간대를 UTC로 고정 |
 | 2026-12-27T06:04:36Z | [#575](https://github.com/guseoh/pawcycle-commerce/pull/575) | test(payment): 대사 테스트가 남기는 구독 데이터 정리 |
@@ -36,7 +37,6 @@
 | 2026-12-23T07:58:58Z | [#554](https://github.com/guseoh/pawcycle-commerce/pull/554) | feat(payment): 고립 PROCESSING 결제 실패 확정 명령 추가 |
 | 2026-12-23T07:26:17Z | [#568](https://github.com/guseoh/pawcycle-commerce/pull/568) | chore(ops): OCI A1 용량 감시와 자동 생성기 제거 |
 | 2026-12-23T07:16:17Z | [#569](https://github.com/guseoh/pawcycle-commerce/pull/569) | fix(ci): PR 이벤트를 pull_request로 옮겨 Discord 알림 복구 |
-| 2026-12-21T07:18:49Z | [#567](https://github.com/guseoh/pawcycle-commerce/pull/567) | refactor: Desktop UI/UX 정합성 개선 및 백엔드 아키텍처·동시성·예외 처리 리팩토링 |
 
 ## Promotion rules
 
