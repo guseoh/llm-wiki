@@ -16,7 +16,7 @@ sources:
   - https://github.com/guseoh/cs/actions/runs/45943919468
 depends_on: []
 supersedes: []
-related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, WIKI-0008, WIKI-0009, WKL-0001, WKL-0002]
+related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, WIKI-0008, WIKI-0009, WKL-0001, WKL-0002, WKL-0003]
 ---
 
 # LLM Wiki 프로젝트 스냅샷
@@ -88,3 +88,9 @@ related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, W
 - [WKL-0002](../lessons/WKL-0002.md): 열린 수집 PR 때문에 건너뛴 실행도 성공으로 표시돼 11월과 12월 말에 멈춤을 놓치기 쉬웠다. [PR #57](https://github.com/guseoh/llm-wiki/pull/57)부터 건너뛰면 경고하고, 3일 이상 막히면 실패로 표시한다. 새 수집 항목은 저널의 병합 PR 목록 안에 추가한다.
 - 병합 후 수동 실행의 정상 수집은 확인했다. 예약 실행에서의 경고·실패 표시는 미확인이다.
 - 수집 PR은 봇이 만들어 검증 실행에 승인이 필요했다(#48, #58). CI 승인과 병합은 사용자가 결정한다.
+
+## 2027-01-01 임베딩 없는 새 기록의 검색 순위
+
+- [WKL-0003](../lessons/WKL-0003.md): 기본 검색이 임베딩 없는 새 기록을 키워드 검색보다 못 찾던 문제를 [PR #60](https://github.com/guseoh/llm-wiki/pull/60)에서 고쳤다. 새 기록 평가 문항 8개는 상위 5위 기준 0개에서 6개로 늘었다.
+- 같은 PR에서 여러 프로세스가 동시에 검색할 때의 색인 교체 실패도 고쳤다. 로컬 재현에서 24건 중 4건이던 실패가 0건이 됐다.
+- 임베딩은 2027-01-01 기준 34건이 없고 7건이 오래됐다. 채우는 작업은 하지 않았다.

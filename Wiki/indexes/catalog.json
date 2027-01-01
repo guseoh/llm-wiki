@@ -1,5 +1,5 @@
 {
-  "record_count": 385,
+  "record_count": 386,
   "projects": {
     "agentlab": {
       "count": 4,
@@ -37,7 +37,7 @@
       "snapshot": "PRJ-GENERAL-READING"
     },
     "llm-wiki": {
-      "count": 12,
+      "count": 13,
       "latest_updated_at": "2027-01-01",
       "snapshot": "PRJ-LLM-WIKI"
     },
@@ -79,6 +79,6 @@
     "SHK": "SHK-0026",
     "SHL": "SHL-0014",
     "WIKI": "WIKI-0010",
-    "WKL": "WKL-0003"
+    "WKL": "WKL-0004"
   }
 }
