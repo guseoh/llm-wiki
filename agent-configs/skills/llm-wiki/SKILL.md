@@ -22,6 +22,16 @@ Prefer structured tools over loading the full 78 KB `Wiki/index.md`:
    - Search: `python scripts/wiki_query.py search "<query>" --project <project> --scope records --json`
    - Relations: `python scripts/wiki_query.py relations <ID> --relation supersedes --depth 3`
 
+### When the first search is weak
+
+A search is weak when it returns nothing, or when no hit's title or snippet addresses the question.
+
+1. Search **once more** with different words: synonyms, the other language (Korean ↔ English technical terms), or only the 2–3 key nouns. Drop the `project` filter if the record may live in `shared` or another project.
+2. If records still do not answer, try `scope="all"` to include journal and history. Those hits are `unverified`; cite them as such.
+3. If nothing fits, say that no record was found and list the queries you tried. Do not fill the gap by guessing or by stretching an unrelated record.
+
+A `keyword search only (FTS5)` notice means semantic search did not run, and the reason follows it. Synonyms are not matched in that state, so do step 1 before concluding that a record does not exist. To find records missing from the embedding store, run `python scripts/wiki_index.py check` or `wiki_lint`.
+
 Always distinguish `status` (`accepted` vs `superseded` vs `proposed`), `evidence_level`, `updated_at`, and merged code vs live production verification.
 
 ## 2. Safe Authoring & Post-Work Capture Prompt

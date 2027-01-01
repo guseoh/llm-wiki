@@ -1029,35 +1029,8 @@ def _attach_graph_context(conn, results, max_hits=3, max_neighbors=3):
     return results
 
 
-def sync_embeddings(
-    db_path=DEFAULT_DB,
-    root=ROOT,
-    wiki_dir=WIKI,
-    provider=None,
-    provider_name=None,
-    model=None,
-    dimensions=None,
-    scope="records",
-    force=False,
-):
-    """Incrementally embed new/changed Markdown chunks into SQLite chunk_embeddings."""
-    if wiki_embed is None:
-        raise RuntimeError("wiki_embed module is unavailable")
-    if scope not in ("records", "all"):
-        raise ValueError(f"invalid embed scope: {scope}")
-    db_path = Path(db_path)
-    root = Path(root)
-    wiki_dir = Path(wiki_dir)
-    ensure_index(db_path=db_path, root=root, wiki_dir=wiki_dir)
-
-    emb = provider or wiki_embed.create_provider(provider_name=provider_name, model=model, dimensions=dimensions)
-    if emb is None:
-        return {
-            "status": "skipped",
-            "reason": "embedding provider disabled or unavailable",
-            "db_path": str(db_path),
-        }
-
+def _desired_chunks(root, wiki_dir, scope):
+    """Chunks the embedding store should hold for the current Markdown corpus."""
     entries = load_index_entries(wiki_dir)
     desired_chunks = []
     for directory in RECORD_FOLDERS:
@@ -1095,6 +1068,72 @@ def sync_embeddings(
                         doc.text,
                     )
                 )
+    return desired_chunks
+
+
+def embedding_coverage(db_path=DEFAULT_DB, root=ROOT, wiki_dir=WIKI):
+    """Report documents whose embeddings are missing or outdated. Offline: never calls a provider."""
+    db_path = Path(db_path)
+    if wiki_embed is None or not db_path.is_file():
+        return {"state": "NOT_BUILT"}
+    conn = sqlite3.connect(str(db_path))
+    try:
+        meta = dict(conn.execute("SELECT key, value FROM embedding_meta").fetchall())
+        stored = dict(conn.execute("SELECT chunk_id, chunk_sha256 FROM chunk_embeddings").fetchall())
+    except sqlite3.DatabaseError as exc:
+        return {"state": "UNKNOWN", "reason": str(exc)}
+    finally:
+        conn.close()
+    if not stored or not meta.get("provider"):
+        return {"state": "NOT_BUILT"}
+
+    expected = {}
+    for chunk in _desired_chunks(Path(root), Path(wiki_dir), meta.get("scope") or "records"):
+        expected.setdefault(chunk.doc_id, []).append(chunk)
+    missing, outdated = [], []
+    for doc_id, chunks in sorted(expected.items()):
+        if not any(c.chunk_id in stored for c in chunks):
+            missing.append(doc_id)
+        elif any(stored.get(c.chunk_id) != c.chunk_sha256 for c in chunks):
+            outdated.append(doc_id)
+    return {
+        "state": "INCOMPLETE" if missing or outdated else "COMPLETE",
+        "expected_docs": len(expected),
+        "missing_docs": missing,
+        "outdated_docs": outdated,
+    }
+
+
+def sync_embeddings(
+    db_path=DEFAULT_DB,
+    root=ROOT,
+    wiki_dir=WIKI,
+    provider=None,
+    provider_name=None,
+    model=None,
+    dimensions=None,
+    scope="records",
+    force=False,
+):
+    """Incrementally embed new/changed Markdown chunks into SQLite chunk_embeddings."""
+    if wiki_embed is None:
+        raise RuntimeError("wiki_embed module is unavailable")
+    if scope not in ("records", "all"):
+        raise ValueError(f"invalid embed scope: {scope}")
+    db_path = Path(db_path)
+    root = Path(root)
+    wiki_dir = Path(wiki_dir)
+    ensure_index(db_path=db_path, root=root, wiki_dir=wiki_dir)
+
+    emb = provider or wiki_embed.create_provider(provider_name=provider_name, model=model, dimensions=dimensions)
+    if emb is None:
+        return {
+            "status": "skipped",
+            "reason": "embedding provider disabled or unavailable",
+            "db_path": str(db_path),
+        }
+
+    desired_chunks = _desired_chunks(root, wiki_dir, scope)
 
     conn = sqlite3.connect(str(db_path))
     try:
@@ -1358,6 +1397,16 @@ def _fuse_hybrid_records(
     return results
 
 
+SECRET_RE = re.compile(r"AIza[\w-]{10,}|(?i:(?:api[_-]?key|token)[=:]\s*)[^\s&'\"]+")
+
+
+def _short_error(exc, limit=160):
+    """One-line, key-free error text: fallback reasons reach agents and logs by default."""
+    text = " ".join(f"{type(exc).__name__}: {exc}".split())
+    text = SECRET_RE.sub("[redacted]", text)
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
 def search_index(
     question,
     db_path=DEFAULT_DB,
@@ -1376,7 +1425,9 @@ def search_index(
     hybrid=False,
     provider=None,
     provider_name=None,
+    diagnostics=None,
 ):
+    """Search the index. Pass a dict as diagnostics to learn why hybrid fell back, even with zero hits."""
     if limit < 1:
         raise ValueError("limit must be positive")
     if scope not in ("records", "journal", "history", "all"):
@@ -1446,15 +1497,19 @@ def search_index(
                             if fused is not None:
                                 rec_results = fused
                                 used_hybrid = True
+                            else:
+                                fallback_reason = "no embeddings for the records matching these filters"
                     except Exception as exc:
-                        fallback_reason = f"{type(exc).__name__}: {exc}"
+                        fallback_reason = _short_error(exc)
                 else:
                     fallback_reason = "no embeddings built yet"
             if not used_hybrid:
                 rec_results = fts_rows[:limit]
-                if fallback_reason and hybrid in (True, "hybrid"):
+                if fallback_reason:
                     for row in rec_results:
                         row["fallback_reason"] = fallback_reason
+                    if diagnostics is not None:
+                        diagnostics["fallback_reason"] = fallback_reason
 
         results = list(rec_results)
         if scope in ("journal", "history", "all") and record_type is None and status is None and evidence_level is None:
@@ -1476,6 +1531,22 @@ def search_index(
     finally:
         conn.close()
     return results
+
+
+def _attach_coverage(info, db_path):
+    """Add embedding gaps to a status report. Embeddings are optional, so gaps warn but never fail check."""
+    if "embeddings" not in info:
+        return
+    coverage = embedding_coverage(db_path=db_path)
+    info["embeddings"]["coverage"] = coverage
+    if coverage["state"] == "INCOMPLETE":
+        print(
+            f"[wiki_index] WARNING: embeddings missing for {len(coverage['missing_docs'])} and outdated for "
+            f"{len(coverage['outdated_docs'])} of {coverage['expected_docs']} documents; "
+            f"run: python scripts/wiki_index.py embed --provider {info['embeddings']['provider']} "
+            f"--scope {info['embeddings']['scope']}",
+            file=sys.stderr,
+        )
 
 
 def main():
@@ -1547,10 +1618,13 @@ def main():
         print(json.dumps(info, ensure_ascii=False, indent=2))
         return 0 if info.get("status") == "ok" else 1
     if args.command == "status":
-        print(json.dumps(index_status(db_path=args.db, verify_hashes=args.verify_hashes), ensure_ascii=False, indent=2))
+        info = index_status(db_path=args.db, verify_hashes=args.verify_hashes)
+        _attach_coverage(info, args.db)
+        print(json.dumps(info, ensure_ascii=False, indent=2))
         return 0
     if args.command == "check":
         info = index_status(db_path=args.db)
+        _attach_coverage(info, args.db)
         print(json.dumps(info, ensure_ascii=False, indent=2))
         return 0 if info["state"] == "FRESH" else 1
     results = search_index(
