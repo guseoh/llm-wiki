@@ -73,6 +73,17 @@ class MockConceptProvider(wiki_embed.EmbeddingProvider):
         return self._encode(query)
 
 
+class Axis(MockConceptProvider):
+    """Similarity to the query is set by a number in the text, so every rank is explicit."""
+
+    def _encode(self, text):
+        sim = float(text.split("sim=")[1].split()[0]) if "sim=" in text else 0.1
+        return wiki_embed.l2_normalize([sim, (1 - sim * sim) ** 0.5, 0.0, 0.0])
+
+    def embed_query(self, query):
+        return [1.0, 0.0, 0.0, 0.0]
+
+
 class TrackETests(unittest.TestCase):
     def test_chunking_and_vector_roundtrip(self):
         long_body = "## Section A\n" + ("Alpha paragraph. " * 120) + "\n\n## Section B\n" + ("Beta paragraph. " * 120)
@@ -162,16 +173,6 @@ class TrackETests(unittest.TestCase):
         return root, wiki, root / ".wiki-index" / "wiki.sqlite"
 
     def test_best_vector_match_is_not_buried_by_mediocre_double_hits(self):
-        class Axis(MockConceptProvider):
-            """Similarity to the query is set by a number in the text, so every rank is explicit."""
-
-            def _encode(self, text):
-                sim = float(text.split("sim=")[1].split()[0]) if "sim=" in text else 0.1
-                return wiki_embed.l2_normalize([sim, (1 - sim * sim) ** 0.5, 0.0, 0.0])
-
-            def embed_query(self, query):
-                return [1.0, 0.0, 0.0, 0.0]
-
         with tempfile.TemporaryDirectory() as tmp:
             root, wiki, db = self._wiki(tmp)
             kw = dict(db_path=db, root=root, wiki_dir=wiki)
@@ -188,6 +189,61 @@ class TrackETests(unittest.TestCase):
             self.assertEqual(wiki_index.search_index("DM-0020 폭주", hybrid=True, provider=Axis(), **kw)[0]["id"], "DM-0020")
             only = wiki_index.search_index("결제", project="other", hybrid=True, provider=Axis(), **kw)
             self.assertEqual([(h["id"], h["engine"]) for h in only], [("DM-0002", "hybrid")])
+
+    def test_weak_keyword_score_counts_and_limit_does_not_reorder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, wiki, db = self._wiki(tmp)
+            kw = dict(db_path=db, root=root, wiki_dir=wiki)
+            # 40 records beat the target on keywords alone, so it sits past the first 30 keyword hits.
+            for n in range(3, 43):
+                _write_record(wiki, "decisions", f"DM-{n:04d}", "decision", "demo", "accepted", "2026-12-01", f"배포 기록 {n}", f"sim={0.40 - n / 1000:.3f} 점검")
+            _write_record(wiki, "decisions", "DM-0100", "decision", "demo", "draft", "2026-12-01", "전환 조건", "배포 sim=0.90")
+            _write_record(wiki, "decisions", "DM-0101", "decision", "demo", "accepted", "2026-12-01", "다른 주제", "sim=0.91")
+            wiki_index.sync_embeddings(provider=Axis(), **kw)
+
+            keyword = [h["id"] for h in wiki_index.search_index("배포", hybrid=False, limit=60, **kw)]
+            self.assertGreater(keyword.index("DM-0100"), 30)
+            runs = {n: wiki_index.search_index("배포", hybrid=True, provider=Axis(), limit=n, **kw) for n in (5, 10, 20)}
+            # Its keyword match must lift it over DM-0101, which is as close in meaning but shares no word.
+            self.assertEqual(runs[5][0]["id"], "DM-0100")
+            self.assertEqual([h["id"] for h in runs[10][:5]], [h["id"] for h in runs[5]])
+            self.assertEqual([h["id"] for h in runs[20][:10]], [h["id"] for h in runs[10]])
+            self.assertTrue(all(h["snippet"] for h in runs[20]))
+
+    def test_saved_query_vectors_are_reused_and_failures_are_not_saved(self):
+        class Counting(Axis):
+            calls = 0
+
+            def embed_query(self, query):
+                Counting.calls += 1
+                if query == "한도 초과":
+                    raise RuntimeError("429")
+                return super().embed_query(query)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "vectors.json"
+
+            def saved(model="m1"):
+                return wiki_embed.SavedQueryProvider(path, "mock", model, 4, Counting)
+
+            first = saved()
+            vector = first.embed_query("질문")
+            with self.assertRaises(RuntimeError):
+                first.embed_query("한도 초과")
+            first.save()
+            self.assertEqual(Counting.calls, 2)
+            again = saved()
+            self.assertEqual(list(again.embed_query("질문")), list(vector))
+            self.assertEqual(Counting.calls, 2)
+            with self.assertRaises(RuntimeError):
+                again.embed_query("한도 초과")
+            saved("m2").embed_query("질문")  # another model must not reuse the vector
+            self.assertEqual(Counting.calls, 4)
+            path.write_text("broken", encoding="utf-8")
+            self.assertEqual(len(saved().embed_query("질문")), 4)
+
+            self.assertIsNone(wiki_index.saved_query_provider(Path(tmp) / "missing.sqlite"))
+            self.assertFalse((Path(tmp) / "missing.sqlite").exists())
 
     def test_record_without_embedding_keeps_its_keyword_rank(self):
         with tempfile.TemporaryDirectory() as tmp:

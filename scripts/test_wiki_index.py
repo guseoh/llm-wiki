@@ -123,6 +123,20 @@ class WikiIndexTests(unittest.TestCase):
         all_hits = wiki_index.search_index("결제 복구", self.db, self.root, self.wiki, scope="all")
         self.assertTrue(any(h["scope"] == "journal" for h in all_hits))
 
+    def test_two_letter_terms_match_words_not_fragments(self):
+        for term, text, expected in (
+            ("답을", "요청과 실제 응답을 구분한다", False),
+            ("답을", "정답 대신 답을 적는다", True),
+            ("ci", "decisions/a.md oci spring", False),
+            ("ci", "ci를 통과한 배포", True),
+            ("ci", "ci/cd 구성", True),
+            ("배포", "자동 배포를 켠다", True),
+            ("배포", "재배포 절차", False),
+            ("단계", "4단계 학습", True),
+            ("재시도", "자동재시도는", True),  # three letters or more still match anywhere
+        ):
+            self.assertEqual(wiki_index._has_term(term, text), expected, (term, text))
+
     def test_scope_all_keeps_records_and_narratives_whatever_their_score_scale(self):
         def row(rid, scope, score, supersedes=()):
             return {"id": rid, "scope": scope, "score": score, "supersedes": list(supersedes)}
