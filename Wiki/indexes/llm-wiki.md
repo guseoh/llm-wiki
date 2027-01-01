@@ -1,10 +1,10 @@
 # `llm-wiki` Wiki 색인 (자동 생성)
 
-> 총 10건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 12건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
-- [PRJ-LLM-WIKI](../projects/llm-wiki.md) (active, updated `2026-12-24`): LLM Wiki 프로젝트 스냅샷
+- [PRJ-LLM-WIKI](../projects/llm-wiki.md) (active, updated `2027-01-01`): LLM Wiki 프로젝트 스냅샷
 
 ## 유효/제안 결정
 
@@ -16,6 +16,7 @@
 | [WIKI-0006](../decisions/WIKI-0006.md) | accepted | 2026-11-24 | 한국어 및 맥락 복원 중심 Wiki 작성 기준 |
 | [WIKI-0007](../decisions/WIKI-0007.md) | accepted | 2026-11-27 | 프로젝트 공통 규칙을 통한 Obsidian 연동 |
 | [WIKI-0008](../decisions/WIKI-0008.md) | accepted | 2026-12-24 | 학습 저장소 분리 및 LLM Wiki V3 추진 |
+| [WIKI-0009](../decisions/WIKI-0009.md) | accepted | 2027-01-01 | agent-skills의 wiki-capture 스킬을 폐기하고 Wiki 기록 지침을 llm-wiki 스킬로 일원화한다 |
 
 ## 대체된 이전 결정 (`superseded`)
 
@@ -29,3 +30,4 @@
 | ID | 상태 | 갱신일 | 제목 |
 | --- | --- | --- | --- |
 | [WKL-0001](../lessons/WKL-0001.md) | draft | 2026-12-24 | 테스트가 통과해도 에이전트가 받는 출력에서 정보가 유실될 수 있다 |
+| [WKL-0002](../lessons/WKL-0002.md) | draft | 2027-01-01 | 할 일을 건너뛴 자동 실행도 성공으로 보이면 멈춘 것을 놓친다 |

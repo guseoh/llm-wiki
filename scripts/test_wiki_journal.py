@@ -71,6 +71,30 @@ class JournalTests(unittest.TestCase):
             changes = build_changes(source_events(), root)
             self.assertIn("Manual fact with source.", changes[file])
 
+    def test_receipts_stay_in_their_section_not_under_manual_entries(self):
+        for heading in ("## Merged PR events (UTC)", "## 공개 병합 PR 영수증 (UTC)"):
+            with self.subTest(heading=heading), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                file = root / "csforge" / "2026-11.md"
+                file.parent.mkdir(parents=True)
+                before = f"# Journal\n\n{heading}\n- old receipt\n\n## 작업 기록\n\n### 2026-11-20 — Manual\n\n- Manual fact.\n"
+                file.write_text(before, encoding="utf-8")
+                content = build_changes(source_events(), root)[file]
+                order = [content.index(s) for s in (heading, "- old receipt", "csforge#40 -->", "csforge#41 -->", "\n\n## 작업 기록", "- Manual fact.")]
+                self.assertEqual(order, sorted(order))
+                kept = "\n".join(line for line in content.split("\n") if "<!-- wiki-pr:" not in line)
+                self.assertEqual(kept, before)
+                file.write_text(content, encoding="utf-8")
+                self.assertNotIn(file, build_changes(source_events(), root))
+
+    def test_missing_receipt_section_is_created_after_manual_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "csforge" / "2026-11.md"
+            file.parent.mkdir(parents=True)
+            file.write_text("# Journal\n\n## Manual\n\n- Manual fact.\n", encoding="utf-8")
+            content = build_changes(source_events(), Path(tmp))[file]
+            self.assertIn("- Manual fact.\n\n## Merged PR events (UTC)\n\n- 2026-11-02", content)
+
     def test_invalid_timestamp_rejected(self):
         with self.assertRaises(ValueError):
             entry("guseoh/csforge", sample("csforge", 20, "November 3"))

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -57,6 +58,24 @@ class WikiMcpTests(unittest.TestCase):
             {"id": "X", "status": "accepted", "evidence_level": "unverified", "updated_at": "2026-12-01"},
         )
         self.assertEqual(wiki_mcp._compact_hit({**base, "scope": "journal"})["path"], "Wiki/x.md")
+
+    def test_search_sends_fallback_notice_as_separate_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            wiki = Path(tmp) / "Wiki"
+            wiki.mkdir()
+            (wiki / "index.md").write_text("# Index\n", encoding="utf-8")
+
+            def search(engine):
+                msg = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                       "params": {"name": "wiki_search", "arguments": {"query": "zzzqqq", "engine": engine}}}
+                reply = wiki_mcp.handle_message(msg, db_path=Path(tmp) / "w.sqlite", root=Path(tmp), wiki_dir=wiki)
+                return [c["text"] for c in reply["result"]["content"]]
+
+            payload, notice = search("auto")
+            self.assertEqual(json.loads(payload), [])
+            self.assertIn("keyword search only", notice)
+            self.assertIn("no embeddings built yet", notice)
+            self.assertEqual(len(search("fts5")), 1)
 
     def test_stdio_newline_jsonrpc_roundtrip(self):
         script = str(Path(__file__).resolve().with_name("wiki_mcp.py"))

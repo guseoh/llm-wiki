@@ -152,6 +152,80 @@ class TrackETests(unittest.TestCase):
             self.assertEqual(fb_hits[0]["engine"], "fts5")
             self.assertIn("fallback_reason", fb_hits[0])
 
+    def _wiki(self, tmp):
+        root = Path(tmp)
+        wiki = root / "Wiki"
+        wiki.mkdir(parents=True)
+        (wiki / "index.md").write_text("# Index\n", encoding="utf-8")
+        _write_record(wiki, "decisions", "DM-0001", "decision", "demo", "accepted", "2026-12-01", "Redis 캐시 전략")
+        _write_record(wiki, "decisions", "DM-0002", "decision", "other", "accepted", "2026-12-02", "결제 복구")
+        return root, wiki, root / ".wiki-index" / "wiki.sqlite"
+
+    def test_auto_mode_reports_fallback_reason_even_without_hits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, wiki, db = self._wiki(tmp)
+            kw = dict(db_path=db, root=root, wiki_dir=wiki)
+
+            diag = {}
+            hits = wiki_index.search_index("Redis 캐시", hybrid="auto", diagnostics=diag, **kw)
+            self.assertEqual(hits[0]["fallback_reason"], "no embeddings built yet")
+            self.assertEqual(diag["fallback_reason"], "no embeddings built yet")
+
+            wiki_index.sync_embeddings(provider=MockConceptProvider(), **kw)
+            diag = {}
+            self.assertEqual(
+                wiki_index.search_index("zzzqqq", hybrid="auto", provider=MockConceptProvider(fail_query=True), diagnostics=diag, **kw), []
+            )
+            self.assertIn("simulated offline timeout", diag["fallback_reason"])
+
+            # A filter that only matches unembedded records also degrades to keyword search.
+            _write_record(wiki, "decisions", "DM-0003", "decision", "fresh", "accepted", "2026-12-03", "Redis 만료")
+            diag = {}
+            hits = wiki_index.search_index("Redis", project="fresh", hybrid="auto", provider=MockConceptProvider(), diagnostics=diag, **kw)
+            self.assertEqual([h["engine"] for h in hits], ["fts5"])
+            self.assertIn("no embeddings for the records", diag["fallback_reason"])
+
+            # Healthy hybrid and explicit keyword search stay silent.
+            for mode in ("auto", False):
+                diag = {}
+                hits = wiki_index.search_index("Redis 캐시", hybrid=mode, provider=MockConceptProvider(), diagnostics=diag, **kw)
+                self.assertEqual(diag, {})
+                self.assertNotIn("fallback_reason", hits[0])
+
+    def test_fallback_reason_is_short_and_hides_keys(self):
+        fake_key = "AIza" + "x" * 35
+        text = wiki_index._short_error(RuntimeError(f"429 quota\nurl?key={fake_key} api_key=abcd1234 " + "detail " * 100))
+        self.assertNotIn(fake_key, text)
+        self.assertNotIn("abcd1234", text)
+        self.assertNotIn("\n", text)
+        self.assertLessEqual(len(text), 160)
+        self.assertTrue(text.startswith("RuntimeError: 429 quota"))
+
+    def test_embedding_coverage_reports_missing_and_outdated_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, wiki, db = self._wiki(tmp)
+            kw = dict(db_path=db, root=root, wiki_dir=wiki)
+            self.assertEqual(wiki_index.embedding_coverage(**kw)["state"], "NOT_BUILT")
+            wiki_index.ensure_index(**kw)
+            self.assertEqual(wiki_index.embedding_coverage(**kw)["state"], "NOT_BUILT")
+
+            wiki_index.sync_embeddings(provider=MockConceptProvider(), **kw)
+            self.assertEqual(wiki_index.embedding_coverage(**kw)["state"], "COMPLETE")
+
+            _write_record(wiki, "decisions", "DM-0001", "decision", "demo", "accepted", "2026-12-01", "Redis 캐시 전략", "Changed.")
+            _write_record(wiki, "decisions", "DM-0003", "decision", "demo", "accepted", "2026-12-03", "새 기록")
+            cov = wiki_index.embedding_coverage(**kw)
+            self.assertEqual((cov["state"], cov["missing_docs"], cov["outdated_docs"]), ("INCOMPLETE", ["DM-0003"], ["DM-0001"]))
+
+            report = wiki_lint.lint_wiki(as_of=date(2026, 12, 24), **kw)
+            self.assertEqual(report["summary"]["embedding_gaps"], 2)
+            self.assertIn("1 missing, 1 outdated", wiki_lint.format_markdown(report))
+            other = wiki_lint.lint_wiki(as_of=date(2026, 12, 24), project="other", **kw)
+            self.assertEqual(other["summary"]["embedding_gaps"], 0)
+
+            wiki_index.sync_embeddings(provider=MockConceptProvider(), **kw)
+            self.assertEqual(wiki_index.embedding_coverage(**kw)["state"], "COMPLETE")
+
     def test_semantic_lint_flags_high_cosine_unlinked_pair(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

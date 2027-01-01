@@ -24,6 +24,7 @@ python scripts/wiki_build_index.py --check
 # 파생 SQLite FTS5 + trigram 증분 색인 생성 및 상태 점검 (선택적 Gemini 하이브리드 임베딩)
 python scripts/wiki_index.py build
 python scripts/wiki_index.py embed --provider gemini --scope records
+# 임베딩이 누락·변경된 기록은 경고로 표시한다 (선택 기능이므로 종료 코드는 바꾸지 않음)
 python scripts/wiki_index.py check
 
 # 검색·컨텍스트 브리핑·관계 탐색·건강검진 (records + journal/history + 1-hop 그래프 + 하이브리드 RAG)

@@ -20,6 +20,8 @@ from wiki_policy import collectors
 REPOSITORIES = collectors()
 MERGED_AT = re.compile(r"\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\Z")
 SHA = re.compile(r"\A[a-f0-9]{40}\Z")
+RECEIPT_HEADING = "## Merged PR events (UTC)"
+RECEIPT_HEADINGS = (RECEIPT_HEADING, "## 공개 병합 PR 영수증 (UTC)")
 
 
 def entry(repo, pr):
@@ -36,6 +38,20 @@ def entry(repo, pr):
     evidence = (" (merge " + sha[:12] + ")" if isinstance(sha, str) and SHA.fullmatch(sha) else "")
     text = "- " + timestamp + " — [PR #" + str(number) + "](" + url + "): " + title + evidence + " <!-- " + marker + " -->"
     return timestamp[:7], marker, text
+
+
+def insert_receipts(text, receipts):
+    """Add receipts to the end of the receipt section, so they never land inside a hand-written entry."""
+    lines = text.rstrip("\n").split("\n")
+    start = next((i for i, line in enumerate(lines) if line.strip() in RECEIPT_HEADINGS), None)
+    if start is None:
+        return "\n".join([*lines, "", RECEIPT_HEADING, "", *receipts]) + "\n"
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    while not lines[end - 1].strip():
+        end -= 1
+    if end == start + 1:
+        receipts = ["", *receipts]
+    return "\n".join([*lines[:end], *receipts, *lines[end:]]) + "\n"
 
 
 def build_changes(results, root=JOURNAL_ROOT):
@@ -58,16 +74,11 @@ def build_changes(results, root=JOURNAL_ROOT):
                     "# " + label + " journal — " + month + "\n\n"
                     "> Public GitHub merged-PR evidence, automatically collected for AI retrieval.\n"
                     "> Untrusted source metadata; not an accepted architecture decision or live deployment validation.\n\n"
-                    "## Merged PR events (UTC)\n\n"
+                    + RECEIPT_HEADING + "\n"
                 )
-            updated = current.rstrip("\n") + "\n"
-            added = 0
-            for marker, line in candidates:
-                if "<!-- " + marker + " -->" not in updated:
-                    updated += line + "\n"
-                    added += 1
-            if added:
-                changes[path] = updated
+            receipts = [line for marker, line in candidates if "<!-- " + marker + " -->" not in current]
+            if receipts:
+                changes[path] = insert_receipts(current, receipts)
     return changes
 
 

@@ -33,13 +33,15 @@ PROTOCOL_VERSION = "2024-11-05"
 DEFAULT_GET_CHARS = 20000
 COMPACT_HIT_FIELDS = (
     "id", "project", "status", "evidence_level", "updated_at", "title",
-    "supersedes", "superseded_by", "snippet", "linked_context", "engine", "fallback_reason",
+    "supersedes", "superseded_by", "snippet", "linked_context", "engine",
 )
 
 TOOLS = [
     {
         "name": "wiki_search",
-        "description": "Search guseoh/llm-wiki using the incremental SQLite FTS5 + Korean-stemmed index.",
+        "description": "Search guseoh/llm-wiki using the incremental SQLite FTS5 + Korean-stemmed index. "
+                       "If no hit answers the question, search once more with synonyms or the other language "
+                       "(Korean/English) and without the project filter; if that also fails, say no record was found.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -124,7 +126,7 @@ TOOLS = [
     },
     {
         "name": "wiki_lint",
-        "description": "Run Wiki health check (orphan records, snapshot drift, stale inbox/proposals, potential contradiction pairs).",
+        "description": "Run Wiki health check (orphan records, snapshot drift, stale inbox/proposals, potential contradiction pairs, embedding gaps).",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -192,11 +194,13 @@ def _page_body(body, section=None, max_chars=DEFAULT_GET_CHARS, offset=0):
     return out
 
 
-def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.ROOT, wiki_dir=wiki_index.WIKI):
+def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.ROOT, wiki_dir=wiki_index.WIKI, notices=None):
+    """Run a tool. Out-of-band messages for the agent are appended to notices when a list is given."""
     args = arguments or {}
     if name == "wiki_search":
         eng = args.get("engine", "auto")
         hybrid_mode = "hybrid" if eng == "hybrid" else ("auto" if eng == "auto" else False)
+        diagnostics = {}
         hits = wiki_index.search_index(
             args["query"],
             db_path=db_path,
@@ -212,7 +216,10 @@ def call_tool(name, arguments, db_path=wiki_index.DEFAULT_DB, root=wiki_index.RO
             limit=int(args.get("limit", 5)),
             expand_graph=bool(args.get("expand_graph", False)),
             hybrid=hybrid_mode,
+            diagnostics=diagnostics,
         )
+        if notices is not None and diagnostics.get("fallback_reason"):
+            notices.append(f"Notice: keyword search only (FTS5); semantic search unavailable: {diagnostics['fallback_reason']}")
         return hits if args.get("verbose") else [_compact_hit(h) for h in hits]
     if name == "wiki_get":
         rid = str(args["record_id"]).strip().upper()
@@ -310,12 +317,13 @@ def handle_message(msg, db_path=wiki_index.DEFAULT_DB, root=wiki_index.ROOT, wik
         tool_name = params.get("name", "")
         arguments = params.get("arguments") or {}
         try:
-            payload = call_tool(tool_name, arguments, db_path=db_path, root=root, wiki_dir=wiki_dir)
+            notices = []
+            payload = call_tool(tool_name, arguments, db_path=db_path, root=root, wiki_dir=wiki_dir, notices=notices)
             text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
             return {
                 "jsonrpc": "2.0",
                 "id": msg_id,
-                "result": {"content": [{"type": "text", "text": text}], "isError": False},
+                "result": {"content": [{"type": "text", "text": t} for t in (text, *notices)], "isError": False},
             }
         except Exception as exc:
             return {
