@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -189,3 +189,10 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 검증: 단위 시험 1,454개와 관련 화면 시험, PR의 CI 통과. 전체 화면 시험과 설치한 앱은 확인하지 않았다.
 - 다음: 2027-01-02 무렵까지 써 본 뒤 새 작업의 기본을 '대화'로 바꿀지 사용자가 정한다.
 - 시험: 릴리스 첫 실행을 멈춘 git 종료와 순서에 따라 실패하던 화면 시험을 [PR #144](https://github.com/guseoh/hermit/pull/144)로 고쳤다. 아직 배포하지 않았다. git을 무엇이 끝냈는지는 모른다([SHL-0012](../lessons/SHL-0012.md)).
+
+## 2027-01-01 — 답변 중 입력 지연
+
+- 구현: 글자를 치는 동안 답변을 글자 다음 프레임에 그리고, 긴 대화에서 다시 그리고 판정하는 양을 줄였다. 앱 시작도 가볍게 했다. [PR #145](https://github.com/guseoh/hermit/pull/145)로 병합하고 [v0.1.164](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.164)로 배포했다.
+- 교훈: [SHL-0013](../lessons/SHL-0013.md) — 느린 키는 그리기가 아니라 다음 화면 주기를 기다렸다.
+- 검증: 단위 시험 1,486개, PR의 CI와 배포 작업 통과. 화면 시험 205개는 `main`과 처음 합친 코드에서 나눠 돌려 통과했고, 그 뒤의 수정은 핵심 목록과 관련 시험만 다시 돌렸다. 실제 유료 에이전트 호출과 설치한 앱은 확인하지 않았다.
+- 다음: 설치한 앱에서 답변 중 입력이 나아졌는지 써 보고 확인한다.

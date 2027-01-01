@@ -16,7 +16,7 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2027-01-01 | 9 | 0 | 2 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-31 | 158 | 8 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-31 | 21 | 26 | 12 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2027-01-01 | 21 | 26 | 13 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
@@ -24,16 +24,16 @@
 | --- | --- | --- | --- | --- | --- |
 | 2027-01-01 | [WKL-0002](../lessons/WKL-0002.md) | lesson | draft | `llm-wiki` | 할 일을 건너뛴 자동 실행도 성공으로 보이면 멈춘 것을 놓친다 |
 | 2027-01-01 | [WIKI-0009](../decisions/WIKI-0009.md) | decision | accepted | `llm-wiki` | agent-skills의 wiki-capture 스킬을 폐기하고 Wiki 기록 지침을 llm-wiki 스킬로 일원화한다 |
+| 2027-01-01 | [SHL-0013](../lessons/SHL-0013.md) | lesson | draft | `shared` | 치는 동안의 느린 키는 그리기가 아니라 화면 주기를 기다린 것일 수 있다 |
 | 2027-01-01 | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | project | active | `llm-wiki` | LLM Wiki 프로젝트 스냅샷 |
+| 2027-01-01 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-31 | [SHL-0012](../lessons/SHL-0012.md) | lesson | published | `shared` | Windows에서 git이 오류 글 없이 코드 1로 끝나면 밖에서 끝난 것일 수 있다 |
 | 2026-12-31 | [SHD-0021](../decisions/SHD-0021.md) | decision | accepted | `shared` | Hermit의 노트는 한 가지로 두고 '스크래치 노트'라는 이름을 없앤다 |
 | 2026-12-31 | [SHD-0020](../decisions/SHD-0020.md) | decision | accepted | `shared` | Hermit에서 연 Markdown 파일은 원문 그대로 고치고, 저장은 사용자가 할 때만 한다 |
 | 2026-12-31 | [PWC-0156](../decisions/PWC-0156.md) | decision | accepted | `pawcycle` | PawCycle 해체 분석에서 발견한 개선을 이해 중심 AI 협업 개발로 연결한다 |
 | 2026-12-31 | [PRJ-PAWCYCLE](../projects/pawcycle.md) | project | active | `pawcycle` | PawCycle Commerce — source-verified project snapshot |
-| 2026-12-31 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
 | 2026-12-31 | [PRJ-DEVPEDIA](../projects/devpedia.md) | project | active | `devpedia` | DevPedia — 설계 중심 Wiki 프로젝트 상태 |
 | 2026-12-31 | [DVP-0005](../decisions/DVP-0005.md) | decision | accepted | `devpedia` | DevPedia는 세부 Slice 대신 기능 중심 로드맵과 API 단위 리뷰로 구현한다 |
 | 2026-12-31 | [DVP-0004](../decisions/DVP-0004.md) | decision | accepted | `devpedia` | DevPedia 백엔드 직접 구현에서는 정답 코드 대신 개념과 다른 도메인 예시로 지원한다 |
 | 2026-12-31 | [DVP-0002](../decisions/DVP-0002.md) | decision | superseded | `devpedia` | DevPedia 백엔드 직접 구현과 AI의 보조·테스트·프런트 역할 |
 | 2026-12-30 | [SHL-0011](../lessons/SHL-0011.md) | lesson | draft | `shared` | Scree에서 HTTP 오류 상태와 계측 비용을 검증하는 법 |
-| 2026-12-30 | [SHL-0010](../lessons/SHL-0010.md) | lesson | draft | `shared` | Scree에서 최대 처리량과 지속 가능한 요청률을 구분하는 법 |

@@ -1,11 +1,11 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 61건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 62건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
 - [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) (active, updated `2026-12-19`): 공통 개발 환경 운영
-- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2026-12-31`): Hermit (Windows 에이전트 IDE)
+- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2027-01-01`): Hermit (Windows 에이전트 IDE)
 
 ## 유효/제안 결정
 
@@ -80,3 +80,4 @@
 | [SHL-0010](../lessons/SHL-0010.md) | draft | 2026-12-30 | Scree에서 최대 처리량과 지속 가능한 요청률을 구분하는 법 |
 | [SHL-0011](../lessons/SHL-0011.md) | draft | 2026-12-30 | Scree에서 HTTP 오류 상태와 계측 비용을 검증하는 법 |
 | [SHL-0012](../lessons/SHL-0012.md) | published | 2026-12-31 | Windows에서 git이 오류 글 없이 코드 1로 끝나면 밖에서 끝난 것일 수 있다 |
+| [SHL-0013](../lessons/SHL-0013.md) | draft | 2027-01-01 | 치는 동안의 느린 키는 그리기가 아니라 화면 주기를 기다린 것일 수 있다 |
