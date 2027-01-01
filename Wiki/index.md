@@ -16,7 +16,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 
 | Project | Snapshot | Last checked |
 | --- | --- | --- |
-| LLM Wiki 자체 | [PRJ-LLM-WIKI](projects/llm-wiki.md) · [Notes 분리 및 V3 추진](decisions/WIKI-0008.md) · [분리 준비 원장](history/2026-12-24-llm-wiki-migration-phase-0.md) · [PR 병합 후 브랜치 정리](decisions/WIKI-0004.md) · [Obsidian 연동](decisions/WIKI-0007.md) | 2026-12-24 |
+| LLM Wiki 자체 | [PRJ-LLM-WIKI](projects/llm-wiki.md) · [Notes 분리 및 V3 추진](decisions/WIKI-0008.md) · [분리 준비 원장](history/2026-12-24-llm-wiki-migration-phase-0.md) · [PR 병합 후 브랜치 정리](decisions/WIKI-0004.md) · [Obsidian 연동](decisions/WIKI-0007.md) · [기록 스킬 일원화](decisions/WIKI-0009.md) | 2027-01-01 |
 | 공통 개발 환경 (Orca·Obsidian) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) · [Image Grid 캡션](projects/development-tooling.md#2026-12-01-obsidian-image-grid-캡션-호환성) · [시작 성능 기준선](knowledge/SHK-0002.md#2026-12-09-후속-성능-최적화와-기준선) | 2026-12-09 |
 | Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) · [푸터 사용량 보존](decisions/SHD-0002.md) · [독립 기술 글 주제 51개](knowledge/SHK-0004.md) · [한 대화는 한 곳에서만 실행](decisions/SHD-0015.md) · [첫 요청은 준비 신호로](lessons/SHL-0001.md) · [상태 신호는 표시에만](decisions/SHD-0016.md) · [대화 연결은 ACP 하나로](decisions/SHD-0017.md) · [터미널은 시작을 확인한 뒤에](decisions/SHD-0018.md) · [훅의 주소와 토큰은 함께](lessons/SHL-0006.md) · [통합 개선안 13개](knowledge/SHK-0025.md) · [모델 선택과 응답 구분](lessons/SHL-0007.md) · [Markdown 파일은 원문 그대로 고치기](decisions/SHD-0020.md) · [노트는 한 가지](decisions/SHD-0021.md) | 2026-12-31 |
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
@@ -66,6 +66,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [WIKI-0006](decisions/WIKI-0006.md) | accepted | 한국어 및 맥락 복원 중심 Wiki 작성 기준 | llm-wiki |
 | [WIKI-0007](decisions/WIKI-0007.md) | accepted | 프로젝트 공통 규칙을 통한 Obsidian 연동 | llm-wiki |
 | [WIKI-0008](decisions/WIKI-0008.md) | accepted | 학습 저장소 분리 및 LLM Wiki V3 추진 | llm-wiki |
+| [WIKI-0009](decisions/WIKI-0009.md) | accepted | agent-skills의 wiki-capture 폐기와 llm-wiki 스킬 일원화 | llm-wiki |
 | [GRD-0001](decisions/GRD-0001.md) | accepted | 분야를 넘나드는 한국어 교양 칼럼 + 개인 블로그·전문 자료·도서 링크 + 사용자 직접 사색 | general-reading |
 | [CSF-0001](decisions/CSF-0001.md) | accepted | Guard canonical content sync to preserve history | csforge |
 | [CSF-0002](decisions/CSF-0002.md) | accepted | Java editorial diagram semantics | csforge |
@@ -456,6 +457,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 - [Wiki/schema.md](schema.md): canonical frontmatter / relation ID contract
 - [GitHub PR evidence inbox](inbox/README.md): untrusted automated capture and promotion steps
 - [Merged PR candidate queue](inbox/merged-pr-candidates.md): auto-generated candidate snapshot (may be empty before first run)
+- [2027-01 변경 이력](history/2027-01.md)
 - [2026-12 변경 이력](history/2026-12.md)
 - [2026-11 history](history/2026-11.md): change-log; not a chat transcript
 - [PawCycle historical decision inventory](history/pawcycle-historical-decision-inventory-2026-11-03.md): verified backfills and unresolved candidate decisions

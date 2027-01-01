@@ -4,7 +4,7 @@ type: project
 project: llm-wiki
 status: active
 created_at: 2026-11-03
-updated_at: 2026-12-24
+updated_at: 2027-01-01
 evidence_level: source-verified
 sources:
   - https://github.com/guseoh/cs
@@ -16,7 +16,7 @@ sources:
   - https://github.com/guseoh/cs/actions/runs/45943919468
 depends_on: []
 supersedes: []
-related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, WIKI-0008, WKL-0001]
+related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, WIKI-0008, WIKI-0009, WKL-0001]
 ---
 
 # LLM Wiki 프로젝트 스냅샷
@@ -78,3 +78,7 @@ related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, W
 - 독립 공개 저장소 [`guseoh/llm-wiki`](https://github.com/guseoh/llm-wiki)에 492개 파일 이력(`9a00077e`)을 추출하고, [PR #1](https://github.com/guseoh/llm-wiki/pull/1)(V3 기반, SQLite FTS5 + trigram 파생 색인, 교차 저장소 링크 정리, 전역 에이전트 템플릿) 및 [PR #2](https://github.com/guseoh/llm-wiki/pull/2)(`WIKI-0008`, Phase 0 원장)를 CI 검증 후 병합했다.
 - `PWL-0049`를 색인 표에 정식 등록하고 파생 색인의 불릿 링크 인식을 보강했다.
 
+
+## 2027-01-01 Wiki 기록 스킬 일원화
+
+- [WIKI-0009](../decisions/WIKI-0009.md): `agent-skills`의 `wiki-capture`를 폐기하고 Wiki 기록 지침을 `llm-wiki` 스킬로 일원화하기로 확정했다. 반영 PR은 작성 시점에 필수 CI 성공·미병합 상태였으며 설치본 제거는 별개다.
