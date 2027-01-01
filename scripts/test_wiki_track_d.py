@@ -116,11 +116,12 @@ class TrackDTests(unittest.TestCase):
     def test_semantic_eval_suite_loads_and_reports_metrics(self):
         records = wiki_query.load_records()
         report = wiki_query.evaluate_report(records, limit=5, engine="fts5", suite="semantic")
-        self.assertEqual(report["total"], 20)
+        self.assertEqual(report["total"], 28)
         self.assertIn("recall_at_1", report)
         self.assertIn("recall_at_k", report)
         self.assertIn("mrr", report)
         self.assertIn("cross-lingual", report["by_category"])
+        self.assertIn("recent-record", report["by_category"])
 
 
 if __name__ == "__main__":

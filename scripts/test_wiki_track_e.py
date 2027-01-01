@@ -161,6 +161,20 @@ class TrackETests(unittest.TestCase):
         _write_record(wiki, "decisions", "DM-0002", "decision", "other", "accepted", "2026-12-02", "결제 복구")
         return root, wiki, root / ".wiki-index" / "wiki.sqlite"
 
+    def test_record_without_embedding_keeps_its_keyword_rank(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, wiki, db = self._wiki(tmp)
+            kw = dict(db_path=db, root=root, wiki_dir=wiki)
+            for n in range(3, 9):
+                _write_record(wiki, "decisions", f"DM-{n:04d}", "decision", "demo", "accepted", "2026-12-01", f"Redis 운영 {n}", "메모리 점검.")
+            wiki_index.sync_embeddings(provider=MockConceptProvider(), **kw)
+            _write_record(wiki, "lessons", "DM-0100", "lesson", "demo", "draft", "2027-01-01", "Redis 만료 폭주 원인", "만료 폭주를 분산했다.")
+
+            question = "Redis 만료 폭주"
+            self.assertEqual(wiki_index.search_index(question, hybrid=False, **kw)[0]["id"], "DM-0100")
+            hit = wiki_index.search_index(question, hybrid=True, provider=MockConceptProvider(), **kw)[0]
+            self.assertEqual((hit["id"], hit["engine"], hit["vec_rank"]), ("DM-0100", "hybrid", None))
+
     def test_auto_mode_reports_fallback_reason_even_without_hits(self):
         with tempfile.TemporaryDirectory() as tmp:
             root, wiki, db = self._wiki(tmp)
