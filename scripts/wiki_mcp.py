@@ -54,7 +54,7 @@ TOOLS = [
                 "scope": {"type": "string", "enum": ["records", "journal", "history", "all"], "default": "records"},
                 "exclude_superseded": {"type": "boolean", "default": False},
                 "expand_graph": {"type": "boolean", "default": False, "description": "Attach 1-hop supersedes/depends_on neighbors to top 3 hits"},
-                "engine": {"type": "string", "enum": ["auto", "fts5", "hybrid"], "default": "auto", "description": "auto uses FTS5+Vector RRF when embeddings exist and falls back to FTS5"},
+                "engine": {"type": "string", "enum": ["auto", "fts5", "hybrid"], "default": "auto", "description": "auto blends FTS5 and vector scores when embeddings exist and falls back to FTS5"},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 25, "default": 5},
                 "verbose": {"type": "boolean", "default": False, "description": "Return every field (sources, scores, all relations)"},
             },

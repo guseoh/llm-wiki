@@ -4,7 +4,7 @@
 
 ## 프로젝트 스냅샷
 
-- [PRJ-LLM-WIKI](../projects/llm-wiki.md) (active, updated `2027-01-01`): LLM Wiki 프로젝트 스냅샷
+- [PRJ-LLM-WIKI](../projects/llm-wiki.md) (active, updated `2027-01-02`): LLM Wiki 프로젝트 스냅샷
 
 ## 유효/제안 결정
 
@@ -31,4 +31,4 @@
 | --- | --- | --- | --- |
 | [WKL-0001](../lessons/WKL-0001.md) | draft | 2026-12-24 | 테스트가 통과해도 에이전트가 받는 출력에서 정보가 유실될 수 있다 |
 | [WKL-0002](../lessons/WKL-0002.md) | draft | 2027-01-01 | 할 일을 건너뛴 자동 실행도 성공으로 보이면 멈춘 것을 놓친다 |
-| [WKL-0003](../lessons/WKL-0003.md) | draft | 2027-01-01 | 임베딩이 일부만 있으면 새 기록이 키워드 검색보다 더 안 나올 수 있다 |
+| [WKL-0003](../lessons/WKL-0003.md) | draft | 2027-01-02 | 임베딩이 일부만 있으면 새 기록이 키워드 검색보다 더 안 나올 수 있다 |

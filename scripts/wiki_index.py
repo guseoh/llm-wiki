@@ -34,6 +34,8 @@ SCHEMA_VERSION = "6"
 DEFAULT_DB = ROOT / ".wiki-index" / "wiki.sqlite"
 NARRATIVE_FOLDERS = ("journal", "history")
 REPLACE_TIMEOUT_SECONDS = 10.0
+EXACT_ID_BOOST = 100.0
+REPLACEMENT_BOOST = 150.0
 IGNORED_TERMS = {"어떤", "어떻게", "무엇", "있는가", "과거에", "당시", "현재", "무엇인가"}
 REPLACEMENT_RE = re.compile(r"대체|supersed|replacement")
 ID_RE = re.compile(r"\b[A-Z][A-Z0-9]+-[A-Z0-9-]+\b")
@@ -849,9 +851,9 @@ def _search_records_sql(
         supersedes = json.loads(rec["supersedes_json"])
         score = term_scores.get(rid, 0.0) + fts_scores.get(rid, 0.0)
         if rid in ids:
-            score += 100.0
+            score += EXACT_ID_BOOST
         if looking_for_replacement and ids.intersection(supersedes):
-            score += 150.0
+            score += REPLACEMENT_BOOST
         if score > 0 or (not terms and not ids):
             scored.append((score, rid, rec, supersedes))
 
@@ -1327,10 +1329,14 @@ def _fuse_hybrid_records(
     since=None,
     exclude_superseded=False,
     limit=5,
-    rrf_k=60,
     fts_weight=0.50,
     vec_weight=0.50,
 ):
+    """Blend keyword and vector scores, each scaled to 0..1 within this query.
+
+    Rank-only fusion (RRF) buried records that only one side found: a mediocre hit on both sides beat
+    the best vector match with no shared keyword. Scaled scores keep how strong each match is.
+    """
     row_map = _load_record_rows(
         conn,
         project=project,
@@ -1359,6 +1365,23 @@ def _fuse_hybrid_records(
     )[: max(limit * 6, 30)]
     vec_rank_map = {doc_id: idx + 1 for idx, (doc_id, _) in enumerate(vec_ranked)}
 
+    # Keyword scores carry large boosts for cited IDs and their replacements; those are added back below.
+    plain = {}
+    for row in fts_rows:
+        boost = EXACT_ID_BOOST if row["id"] in ids else 0.0
+        if looking_for_replacement and ids.intersection(row["supersedes"]):
+            boost += REPLACEMENT_BOOST
+        plain[row["id"]] = max(0.0, row["score"] - boost)
+    top_keyword = max(plain.values(), default=0.0)
+    keyword_part = {rid: value / top_keyword for rid, value in plain.items()} if top_keyword > 0 else {}
+
+    best_sim, floor_sim = vec_ranked[0][1][0], vec_ranked[-1][1][0]
+
+    def scaled_sim(sim):
+        if best_sim == floor_sim:
+            return 1.0 if sim >= best_sim else 0.0
+        return max(0.0, (sim - floor_sim) / (best_sim - floor_sim))
+
     candidate_ids = set(fts_rank_map) | set(vec_rank_map)
     fused = []
     for rid in candidate_ids:
@@ -1367,20 +1390,13 @@ def _fuse_hybrid_records(
             continue
         supersedes = json.loads(rec["supersedes_json"])
         score = 0.0
-        if rid in fts_rank_map:
-            score += fts_weight / (rrf_k + fts_rank_map[rid])
-        vec_rank, sim = vec_rank_map.get(rid), None
-        if vec_rank is not None:
-            sim = vec_scores[rid][0]
-        elif rid not in vec_scores:
-            # Not embedded yet: score it like the vector hit at its keyword rank. Without this, any
-            # record that has both ranks outranks it, however well its keywords match.
-            vec_rank = fts_rank_map[rid]
-            sim = vec_ranked[min(vec_rank, len(vec_ranked)) - 1][1][0]
-        if vec_rank is not None:
-            score += vec_weight / (rrf_k + vec_rank)
-            if sim > 0.55:
-                score += (sim - 0.55) * 0.008
+        score += fts_weight * keyword_part.get(rid, 0.0)
+        if rid in vec_scores:
+            vec_part = scaled_sim(vec_scores[rid][0])
+        else:
+            # Not embedded yet, so its similarity is unknown rather than zero: judge it by keywords alone.
+            vec_part = keyword_part.get(rid, 0.0)
+        score += vec_weight * vec_part
         if rid in ids:
             score += 10.0
         if looking_for_replacement and ids.intersection(supersedes):
@@ -1612,7 +1628,7 @@ def main():
     sr.add_argument("--scope", choices=("records", "journal", "history", "all"), default="records")
     sr.add_argument("--exclude-superseded", action="store_true")
     sr.add_argument("--expand-graph", action="store_true")
-    sr.add_argument("--hybrid", action="store_true", help="Use FTS5 + Vector RRF hybrid ranking when embeddings exist")
+    sr.add_argument("--hybrid", action="store_true", help="Blend FTS5 and vector scores when embeddings exist")
     sr.add_argument("--limit", type=int, default=5)
     sr.add_argument("--json", action="store_true")
 
