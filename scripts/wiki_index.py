@@ -1447,6 +1447,26 @@ def _short_error(exc, limit=160):
     return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
+def _merge_scopes(records, narratives, ids, looking_for_replacement):
+    """Order records and journal/history hits together by how close each is to the best of its own kind.
+
+    Raw scores are on different scales, so sorting by them let one kind push out the other.
+    Records win ties, and records the question cites (or asks to replace) always stay on top.
+    """
+
+    def cited(row):
+        return row["id"] in ids or (looking_for_replacement and bool(ids.intersection(row["supersedes"])))
+
+    def scaled(rows):
+        best = max((row["score"] for row in rows if not cited(row)), default=0.0)
+        return [(1.0 if cited(row) else row["score"] / best if best > 0 else 0.0, row) for row in rows]
+
+    ranked = scaled(records) + scaled(narratives)
+    # The sort is stable, so equal scores keep the order each search returned.
+    ranked.sort(key=lambda item: (-item[0], 0 if item[1]["scope"] == "records" else 1))
+    return [row for _, row in ranked]
+
+
 def search_index(
     question,
     db_path=DEFAULT_DB,
@@ -1564,8 +1584,7 @@ def search_index(
                 )
             )
         if scope == "all":
-            results.sort(key=lambda r: (-r["score"], 0 if r["scope"] == "records" else 1, r["id"]))
-            results = results[:limit]
+            results = _merge_scopes(rec_results, results[len(rec_results):], ids, looking_for_replacement)[:limit]
         if expand_graph:
             _attach_graph_context(conn, results)
     finally:
