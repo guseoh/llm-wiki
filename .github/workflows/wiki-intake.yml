@@ -23,13 +23,24 @@ jobs:
         id: pending
         env:
           GH_TOKEN: ${{ github.token }}
+          STALL_DAYS: "3"
         shell: bash
         run: |
-          pending="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName --jq '.[] | select(.headRefName | startswith("automation/wiki-intake-")) | .headRefName' | head -n 1)"
-          if [[ -n "$pending" ]]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "Existing intake PR: $pending; skip until reviewed"
+          set -euo pipefail
+          pending="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json url,createdAt,headRefName --jq '[.[] | select(.headRefName | startswith("automation/wiki-intake-"))] | sort_by(.createdAt) | .[0] // empty | "\(.createdAt) \(.url)"')"
+          if [[ -z "$pending" ]]; then
+            exit 0
           fi
+          read -r created url <<< "$pending"
+          age_days=$(( ($(date -u +%s) - $(date -u -d "$created" +%s)) / 86400 ))
+          message="Intake is paused: $url has been open for $age_days day(s). Review and merge or close it to resume."
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+          echo "$message" >> "$GITHUB_STEP_SUMMARY"
+          if (( age_days >= STALL_DAYS )); then
+            echo "::error title=Wiki intake stalled::$message"
+            exit 1
+          fi
+          echo "::warning title=Wiki intake paused::$message"
       - name: Validate Wiki and intake tools
         if: steps.pending.outputs.skip != 'true'
         run: |
