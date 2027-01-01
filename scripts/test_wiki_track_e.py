@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for Track E: chunking, float32 BLOB vector math, incremental sync_embeddings, RRF hybrid search, fallback, and semantic lint."""
+"""Unit tests for Track E: chunking, float32 BLOB vector math, incremental sync_embeddings, hybrid score fusion, fallback, and semantic lint."""
 from datetime import date
 from pathlib import Path
 import sys
@@ -138,7 +138,7 @@ class TrackETests(unittest.TestCase):
             fts_hits = wiki_index.search_index("TLS 웹서버", db_path=db, root=root, wiki_dir=wiki, hybrid=False)
             self.assertEqual(fts_hits, [])
 
-            # Hybrid RRF recovers DM-0001 at rank 1!
+            # Hybrid search recovers DM-0001 at rank 1!
             hyb_hits = wiki_index.search_index("TLS 웹서버", db_path=db, root=root, wiki_dir=wiki, hybrid=True, provider=provider)
             self.assertTrue(hyb_hits)
             self.assertEqual(hyb_hits[0]["id"], "DM-0001")
@@ -160,6 +160,34 @@ class TrackETests(unittest.TestCase):
         _write_record(wiki, "decisions", "DM-0001", "decision", "demo", "accepted", "2026-12-01", "Redis 캐시 전략")
         _write_record(wiki, "decisions", "DM-0002", "decision", "other", "accepted", "2026-12-02", "결제 복구")
         return root, wiki, root / ".wiki-index" / "wiki.sqlite"
+
+    def test_best_vector_match_is_not_buried_by_mediocre_double_hits(self):
+        class Axis(MockConceptProvider):
+            """Similarity to the query is set by a number in the text, so every rank is explicit."""
+
+            def _encode(self, text):
+                sim = float(text.split("sim=")[1].split()[0]) if "sim=" in text else 0.1
+                return wiki_embed.l2_normalize([sim, (1 - sim * sim) ** 0.5, 0.0, 0.0])
+
+            def embed_query(self, query):
+                return [1.0, 0.0, 0.0, 0.0]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root, wiki, db = self._wiki(tmp)
+            kw = dict(db_path=db, root=root, wiki_dir=wiki)
+            _write_record(wiki, "lessons", "DM-0100", "lesson", "demo", "draft", "2027-01-01", "전혀 겹치지 않는 제목", "sim=0.95")
+            for n in range(3, 33):
+                _write_record(wiki, "decisions", f"DM-{n:04d}", "decision", "demo", "accepted", "2026-12-01", f"기록 {n}", f"폭주 sim={0.70 - n / 1000:.3f} 점검")
+            _write_record(wiki, "lessons", "DM-0200", "lesson", "demo", "draft", "2027-01-01", "폭주 원인 분산", "sim=0.60")
+            wiki_index.sync_embeddings(provider=Axis(), **kw)
+
+            self.assertNotIn("DM-0100", [h["id"] for h in wiki_index.search_index("폭주 원인 분산", hybrid=False, limit=40, **kw)])
+            hits = wiki_index.search_index("폭주 원인 분산", hybrid=True, provider=Axis(), **kw)
+            self.assertEqual({h["id"] for h in hits[:2]}, {"DM-0100", "DM-0200"})
+            # A cited ID still wins outright, and one matching record is not divided by a zero range.
+            self.assertEqual(wiki_index.search_index("DM-0020 폭주", hybrid=True, provider=Axis(), **kw)[0]["id"], "DM-0020")
+            only = wiki_index.search_index("결제", project="other", hybrid=True, provider=Axis(), **kw)
+            self.assertEqual([(h["id"], h["engine"]) for h in only], [("DM-0002", "hybrid")])
 
     def test_record_without_embedding_keeps_its_keyword_rank(self):
         with tempfile.TemporaryDirectory() as tmp:
