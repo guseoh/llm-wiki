@@ -123,6 +123,28 @@ class WikiIndexTests(unittest.TestCase):
         all_hits = wiki_index.search_index("결제 복구", self.db, self.root, self.wiki, scope="all")
         self.assertTrue(any(h["scope"] == "journal" for h in all_hits))
 
+    def test_scope_all_keeps_records_and_narratives_whatever_their_score_scale(self):
+        def row(rid, scope, score, supersedes=()):
+            return {"id": rid, "scope": scope, "score": score, "supersedes": list(supersedes)}
+
+        def order(records, narratives, ids=(), replacement=False):
+            return [r["id"] for r in wiki_index._merge_scopes(records, narratives, set(ids), replacement)]
+
+        narratives = [row("J1", "journal", 9.9), row("H1", "history", 9.0), row("H2", "history", 2.0)]
+        for scale in (1.0, 50.0):  # hybrid scores stay below 1, keyword scores run far above it
+            records = [row("A-0001", "records", 0.9 * scale), row("A-0002", "records", 0.45 * scale)]
+            self.assertEqual(order(records, narratives), ["A-0001", "J1", "H1", "A-0002", "H2"])
+
+        # A cited ID and the record replacing it stay first; their boost must not shrink other records.
+        boosted = [row("A-0009", "records", 15.2, ["A-0001"]), row("A-0001", "records", 10.4), row("A-0002", "records", 0.5)]
+        self.assertEqual(order(boosted, narratives, ["A-0001"], True)[:4], ["A-0009", "A-0001", "A-0002", "J1"])
+        self.assertEqual(order([], narratives), ["J1", "H1", "H2"])
+        self.assertEqual(order([row("A-0001", "records", 0.0)], []), ["A-0001"])
+
+        hits = wiki_index.search_index("저장소 결제", self.db, self.root, self.wiki, scope="all")
+        self.assertEqual(hits[0]["scope"], "records")
+        self.assertIn("journal", [h["scope"] for h in hits])
+
     def test_monthly_narrative_uses_newest_entry_date_and_is_unverified(self):
         journal = self.wiki / "journal" / "pawcycle" / "2026-12.md"
         journal.write_text(
