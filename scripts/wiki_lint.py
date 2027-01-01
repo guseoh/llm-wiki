@@ -7,6 +7,7 @@ Inspects canonical Markdown records and Wiki/inbox/ without external dependencie
   - stale_inbox             : Wiki/inbox/ items left unpromoted past inbox_stale_days
   - stale_proposals         : proposed/draft records older than stale_days
   - potential_contradictions: same-project accepted decision pairs with high lexical overlap and no relation edge
+  - embedding_gaps          : records missing from, or outdated in, the optional embedding store (empty when none is built)
 """
 import argparse
 from datetime import date, datetime, timezone
@@ -299,6 +300,13 @@ def lint_wiki(
             by_project, connected_pairs, target_db, threshold=semantic_threshold
         )
 
+    embedding_gaps = {"missing": [], "outdated": []}
+    # The default DB describes the default Wiki only; other roots must name their own DB.
+    if wiki_index is not None and (db_path or Path(wiki_dir) == WIKI):
+        coverage = wiki_index.embedding_coverage(db_path=db_path or wiki_index.DEFAULT_DB, root=root, wiki_dir=wiki_dir)
+        for key in embedding_gaps:
+            embedding_gaps[key] = [d for d in coverage.get(f"{key}_docs", []) if project is None or d in scoped]
+
     return {
         "as_of": as_of.isoformat(),
         "project_filter": project,
@@ -310,6 +318,7 @@ def lint_wiki(
             "stale_proposals": len(stale_proposals),
             "potential_contradictions": len(potential_contradictions),
             "semantic_contradictions": len(semantic_contradictions),
+            "embedding_gaps": sum(len(ids) for ids in embedding_gaps.values()),
         },
         "orphan_records": orphan_records,
         "snapshot_drift": snapshot_drift,
@@ -317,6 +326,7 @@ def lint_wiki(
         "stale_proposals": stale_proposals,
         "potential_contradictions": potential_contradictions,
         "semantic_contradictions": semantic_contradictions,
+        "embedding_gaps": embedding_gaps,
     }
 
 
@@ -333,6 +343,12 @@ def format_markdown(report):
     ]
     if report.get("semantic_contradictions"):
         lines.append(f"- Semantic contradiction/duplicate candidates: {s.get('semantic_contradictions', 0)}")
+    if s["embedding_gaps"]:
+        gaps = report["embedding_gaps"]
+        lines.append(
+            f"- Embedding gaps: {len(gaps['missing'])} missing, {len(gaps['outdated'])} outdated "
+            f"(details: `python scripts/wiki_index.py check`)"
+        )
     if report["snapshot_drift"]:
         lines += ["", "## Snapshot Drift"]
         for item in report["snapshot_drift"]:

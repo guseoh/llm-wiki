@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 import re
 import sqlite3
+import sys
 import time
 import unicodedata
 
@@ -161,6 +162,7 @@ def _search_with_engine(
     limit=5,
     expand_graph=False,
     provider=None,
+    diagnostics=None,
 ):
     use_fts = engine in ("fts5", "hybrid") or (engine == "auto" and wiki_index is not None)
     if use_fts:
@@ -184,6 +186,7 @@ def _search_with_engine(
                 expand_graph=expand_graph,
                 hybrid=hybrid_mode,
                 provider=provider,
+                diagnostics=diagnostics,
             )
             return rows
         except (sqlite3.Error, OSError):
@@ -374,6 +377,7 @@ def build_context(records, project, question=None, budget=6000, max_age=14, as_o
 
     # If a question is supplied, prioritize top FTS5/scan matches with 1-hop graph context.
     focused = []
+    diagnostics = {}
     if question:
         hits = _search_with_engine(
             records,
@@ -382,6 +386,7 @@ def build_context(records, project, question=None, budget=6000, max_age=14, as_o
             exclude_superseded=True,
             limit=6,
             expand_graph=True,
+            diagnostics=diagnostics,
         )
         focused = [(records[h["id"]], h.get("linked_context", [])) for h in hits if h["id"] in records]
 
@@ -390,6 +395,8 @@ def build_context(records, project, question=None, budget=6000, max_age=14, as_o
         age = (as_of - date.fromisoformat(s.fields["updated_at"])).days
         if age > max_age:
             warnings.append(f"Snapshot {s.id} is {age}d old (updated {s.fields['updated_at']}); verify source repo.")
+    if diagnostics.get("fallback_reason"):
+        warnings.append(f"Focused matches use keyword search only: {diagnostics['fallback_reason']}")
 
     lines = [
         f"# Context Pack: `{project}`",
@@ -618,6 +625,7 @@ def main():
         parser.error("limit must be positive and max age cannot be negative")
     records = load_records()
     if args.command == "search":
+        diagnostics = {}
         rows = _search_with_engine(
             records,
             args.question,
@@ -632,7 +640,10 @@ def main():
             scope=args.scope,
             limit=args.limit,
             expand_graph=args.expand_graph,
+            diagnostics=diagnostics,
         )
+        if diagnostics.get("fallback_reason"):
+            print(f"[wiki_query] keyword search only (FTS5): {diagnostics['fallback_reason']}", file=sys.stderr)
         if args.json:
             print(json.dumps(rows, ensure_ascii=False, indent=2))
         else:
