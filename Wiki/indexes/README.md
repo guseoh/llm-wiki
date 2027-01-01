@@ -13,7 +13,7 @@
 | `dark-todo` | [PRJ-DARK-TODO](../projects/dark-todo.md) | 2026-11-24 | 10 | 0 | 0 | [dark-todo.md](dark-todo.md) |
 | `devpedia` | [PRJ-DEVPEDIA](../projects/devpedia.md) | 2026-12-31 | 5 | 0 | 0 | [devpedia.md](devpedia.md) |
 | `general-reading` | [PRJ-GENERAL-READING](../projects/general-reading.md) | 2026-11-21 | 1 | 1 | 0 | [general-reading.md](general-reading.md) |
-| `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2027-01-01 | 9 | 0 | 1 | [llm-wiki.md](llm-wiki.md) |
+| `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2027-01-01 | 9 | 0 | 2 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-31 | 158 | 8 | 58 | [pawcycle.md](pawcycle.md) |
 | `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2026-12-31 | 21 | 26 | 12 | [shared.md](shared.md) |
@@ -22,6 +22,7 @@
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | [WKL-0002](../lessons/WKL-0002.md) | lesson | draft | `llm-wiki` | 할 일을 건너뛴 자동 실행도 성공으로 보이면 멈춘 것을 놓친다 |
 | 2027-01-01 | [WIKI-0009](../decisions/WIKI-0009.md) | decision | accepted | `llm-wiki` | agent-skills의 wiki-capture 스킬을 폐기하고 Wiki 기록 지침을 llm-wiki 스킬로 일원화한다 |
 | 2027-01-01 | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | project | active | `llm-wiki` | LLM Wiki 프로젝트 스냅샷 |
 | 2026-12-31 | [SHL-0012](../lessons/SHL-0012.md) | lesson | published | `shared` | Windows에서 git이 오류 글 없이 코드 1로 끝나면 밖에서 끝난 것일 수 있다 |
@@ -36,4 +37,3 @@
 | 2026-12-31 | [DVP-0002](../decisions/DVP-0002.md) | decision | superseded | `devpedia` | DevPedia 백엔드 직접 구현과 AI의 보조·테스트·프런트 역할 |
 | 2026-12-30 | [SHL-0011](../lessons/SHL-0011.md) | lesson | draft | `shared` | Scree에서 HTTP 오류 상태와 계측 비용을 검증하는 법 |
 | 2026-12-30 | [SHL-0010](../lessons/SHL-0010.md) | lesson | draft | `shared` | Scree에서 최대 처리량과 지속 가능한 요청률을 구분하는 법 |
-| 2026-12-30 | [SHL-0009](../lessons/SHL-0009.md) | lesson | draft | `shared` | Scree에서 JFR과 JDBC 점유 시간을 두 지점으로 동기화하기 |

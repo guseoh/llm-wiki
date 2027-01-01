@@ -16,7 +16,7 @@ sources:
   - https://github.com/guseoh/cs/actions/runs/45943919468
 depends_on: []
 supersedes: []
-related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, WIKI-0008, WIKI-0009, WKL-0001]
+related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, WIKI-0008, WIKI-0009, WKL-0001, WKL-0002]
 ---
 
 # LLM Wiki 프로젝트 스냅샷
@@ -82,3 +82,9 @@ related_to: [WIKI-0001, WIKI-0002, WIKI-0004, WIKI-0005, WIKI-0006, WIKI-0007, W
 ## 2027-01-01 Wiki 기록 스킬 일원화
 
 - [WIKI-0009](../decisions/WIKI-0009.md): `agent-skills`의 `wiki-capture`를 폐기하고 Wiki 기록 지침을 `llm-wiki` 스킬로 일원화하기로 확정했다. 반영 PR은 작성 시점에 필수 CI 성공·미병합 상태였으며 설치본 제거는 별개다.
+
+## 2027-01-01 자동 수집 멈춤 표시
+
+- [WKL-0002](../lessons/WKL-0002.md): 열린 수집 PR 때문에 건너뛴 실행도 성공으로 표시돼 11월과 12월 말에 멈춤을 놓치기 쉬웠다. [PR #57](https://github.com/guseoh/llm-wiki/pull/57)부터 건너뛰면 경고하고, 3일 이상 막히면 실패로 표시한다. 새 수집 항목은 저널의 병합 PR 목록 안에 추가한다.
+- 병합 후 수동 실행의 정상 수집은 확인했다. 예약 실행에서의 경고·실패 표시는 미확인이다.
+- 수집 PR은 봇이 만들어 검증 실행에 승인이 필요했다(#48, #58). CI 승인과 병합은 사용자가 결정한다.
