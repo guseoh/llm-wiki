@@ -37,6 +37,8 @@ sources:
   - https://github.com/guseoh/hermit/pull/143
   - https://github.com/guseoh/hermit/pull/147
   - https://github.com/guseoh/hermit/pull/148
+  - https://github.com/guseoh/hermit/pull/149
+  - https://github.com/guseoh/hermit/pull/156
 depends_on: []
 supersedes: []
 related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007, SHD-0020, SHD-0021, SHL-0012, SHD-0022, SHK-0026]
@@ -209,7 +211,8 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 ## 2027-01-02 — 2차 개선안 21개와 단계별 설계
 
 - 기준: `main` [`2caed58`](https://github.com/guseoh/hermit/commit/2caed5861c77a05f9e760f290a353841d7a9e9c0)(v0.1.165)과 oh-my-hermes [`840b255`](https://github.com/rlaope/oh-my-hermes/commit/840b255c28fab3f4f78885db1824546279c6d886).
-- 제안(미확정·미구현): [SHK-0026](../knowledge/SHK-0026.md)에 수정 6개, 개선 9개, 확장 6개를 적고 여덟 단계, PR 단위로 나눴다. 1단계는 이어진 위험 명령의 까닭, 남은 배경 작업, PR 의견의 해결 여부다.
+- 설계: [SHK-0026](../knowledge/SHK-0026.md)에 수정 6개, 개선 9개, 확장 6개를 적고 여덟 단계로 나눴다.
+- 구현: 여덟 PR([#149](https://github.com/guseoh/hermit/pull/149)~[#156](https://github.com/guseoh/hermit/pull/156))을 병합하고 [v0.1.166](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.166) 하나로 배포했다. 18개를 구현했고, 프로젝트별 도구 규칙(17번)과 새 창(20번)은 조사만 했다. Antigravity 끼워 넣기(4번)는 실제 확인을 기다린다.
 - 1차 개선안: [SHK-0025](../knowledge/SHK-0025.md)의 13개는 [PR #134](https://github.com/guseoh/hermit/pull/134)~[#142](https://github.com/guseoh/hermit/pull/142)로 병합되고 [v0.1.160](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.160)으로 배포됐다. 그 기록의 상태를 바로잡았다.
-- 검증: 위험 명령의 까닭이 하나만 나오는 것은 함수를 실행해 확인했다. 나머지는 코드로만 봤다. 시험을 돌리지 않았고 코드는 바꾸지 않았다.
-- 다음: 사용자가 구현 범위를 정한다. 1단계와 2단계까지를 권한다.
+- 검증: PR마다 단위 시험과 관련 화면 시험, CI가 통과했다. 화면 시험 전체, 실제 Codex와 agy 요청, 설치한 앱은 확인하지 않았다.
+- 다음: 실제 agy로 끼워 넣기(4번)와 갈라내기(18번)를, 실제 Codex로 읽기 전용 리뷰(12번)를 확인한다.
