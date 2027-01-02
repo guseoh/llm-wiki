@@ -1,6 +1,6 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 64건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 66건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
@@ -33,6 +33,7 @@
 | [SHD-0020](../decisions/SHD-0020.md) | accepted | 2026-12-31 | Hermit에서 연 Markdown 파일은 원문 그대로 고치고, 저장은 사용자가 할 때만 한다 |
 | [SHD-0021](../decisions/SHD-0021.md) | accepted | 2026-12-31 | Hermit의 노트는 한 가지로 두고 '스크래치 노트'라는 이름을 없앤다 |
 | [SHD-0022](../decisions/SHD-0022.md) | accepted | 2027-01-02 | Hermit의 프롬프트 제안은 CLI가 만들 때만 보이고 모델을 따로 부르지 않는다 |
+| [SHD-0023](../decisions/SHD-0023.md) | accepted | 2027-01-02 | Dark 확장은 iframe에 작은 감지 스크립트만 넣고 밝은 프레임에만 변환 엔진을 주입한다 |
 
 ## 지식 (`knowledge`)
 
@@ -83,3 +84,4 @@
 | [SHL-0011](../lessons/SHL-0011.md) | draft | 2026-12-30 | Scree에서 HTTP 오류 상태와 계측 비용을 검증하는 법 |
 | [SHL-0012](../lessons/SHL-0012.md) | published | 2026-12-31 | Windows에서 git이 오류 글 없이 코드 1로 끝나면 밖에서 끝난 것일 수 있다 |
 | [SHL-0013](../lessons/SHL-0013.md) | draft | 2027-01-01 | 치는 동안의 느린 키는 그리기가 아니라 화면 주기를 기다린 것일 수 있다 |
+| [SHL-0014](../lessons/SHL-0014.md) | draft | 2027-01-02 | Dark 확장의 배경 탐색 깊이 제한이 GitHub 같은 밝은 페이지의 변환을 막는다 |
