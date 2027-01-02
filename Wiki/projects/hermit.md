@@ -39,7 +39,7 @@ sources:
   - https://github.com/guseoh/hermit/pull/148
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007, SHD-0020, SHD-0021, SHL-0012, SHD-0022]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007, SHD-0020, SHD-0021, SHL-0012, SHD-0022, SHK-0026]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -205,3 +205,11 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 모델 창: Antigravity에서 추론 수준마다 따로 나오던 같은 모델을 한 줄로 묶었다. '기본'이라고만 적던 값을 '내 설정'과 '권장'으로 나눴다.
 - 확정: [SHD-0022](../decisions/SHD-0022.md)(프롬프트 제안은 CLI가 만들 때만 보이고 모델을 따로 부르지 않는다). 지금은 Claude만 되고 기본은 꺼짐이다.
 - 검증: PR의 CI와 배포 작업 통과. 실제 Claude에서 제안이 오는 것을 확인했다. 전체 화면 시험, Antigravity 실제 요청, 설치한 앱은 확인하지 않았다.
+
+## 2027-01-02 — 2차 개선안 21개와 단계별 설계
+
+- 기준: `main` [`2caed58`](https://github.com/guseoh/hermit/commit/2caed5861c77a05f9e760f290a353841d7a9e9c0)(v0.1.165)과 oh-my-hermes [`840b255`](https://github.com/rlaope/oh-my-hermes/commit/840b255c28fab3f4f78885db1824546279c6d886).
+- 제안(미확정·미구현): [SHK-0026](../knowledge/SHK-0026.md)에 수정 6개, 개선 9개, 확장 6개를 적고 여덟 단계, PR 단위로 나눴다. 1단계는 이어진 위험 명령의 까닭, 남은 배경 작업, PR 의견의 해결 여부다.
+- 1차 개선안: [SHK-0025](../knowledge/SHK-0025.md)의 13개는 [PR #134](https://github.com/guseoh/hermit/pull/134)~[#142](https://github.com/guseoh/hermit/pull/142)로 병합되고 [v0.1.160](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.160)으로 배포됐다. 그 기록의 상태를 바로잡았다.
+- 검증: 위험 명령의 까닭이 하나만 나오는 것은 함수를 실행해 확인했다. 나머지는 코드로만 봤다. 시험을 돌리지 않았고 코드는 바꾸지 않았다.
+- 다음: 사용자가 구현 범위를 정한다. 1단계와 2단계까지를 권한다.

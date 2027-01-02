@@ -1,6 +1,6 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 63건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 64건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
@@ -63,7 +63,8 @@
 | [SHK-0022](../knowledge/SHK-0022.md) | draft | 2026-12-23 | 새 백엔드 포트폴리오 프로젝트 후보: 대규모 설계와 측정·개선 중심 비교 |
 | [SHK-0023](../knowledge/SHK-0023.md) | draft | 2026-12-23 | Oh My Hermes 기반 AI Agent & Harness Engineering 연구 로드맵 |
 | [SHK-0024](../knowledge/SHK-0024.md) | draft | 2026-12-10 | 시스템 연구 프로젝트의 독자성 비교: Vivarium과 oh-my-hermes |
-| [SHK-0025](../knowledge/SHK-0025.md) | draft | 2026-12-29 | Hermit 디자인·사용성 통합 개선안 — omher 비교, 모델 표시, 상태 알림 |
+| [SHK-0025](../knowledge/SHK-0025.md) | draft | 2027-01-02 | Hermit 디자인·사용성 통합 개선안 — omher 비교, 모델 표시, 상태 알림 |
+| [SHK-0026](../knowledge/SHK-0026.md) | draft | 2027-01-02 | Hermit 2차 개선안 21개와 단계별 설계 — oh-my-hermes 전체 비교 |
 
 ## 교훈 (`lesson`)
 
