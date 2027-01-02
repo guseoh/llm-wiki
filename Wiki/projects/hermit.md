@@ -39,6 +39,7 @@ sources:
   - https://github.com/guseoh/hermit/pull/148
   - https://github.com/guseoh/hermit/pull/149
   - https://github.com/guseoh/hermit/pull/156
+  - https://github.com/guseoh/hermit/pull/158
 depends_on: []
 supersedes: []
 related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007, SHD-0020, SHD-0021, SHL-0012, SHD-0022, SHK-0026]
@@ -191,7 +192,7 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 확정: [SHD-0020](../decisions/SHD-0020.md)(Markdown 파일은 원문 그대로 고치고 저장은 사용자가 할 때만), [SHD-0021](../decisions/SHD-0021.md)(노트는 한 가지).
 - 문서: 반영을 마친 설계 문서를 정리하고 남은 일을 Hermit 저장소의 `docs/design/hermit-redesign-progress.md` 끝에 모았다.
 - 검증: 단위 시험 1,454개와 관련 화면 시험, PR의 CI 통과. 전체 화면 시험과 설치한 앱은 확인하지 않았다.
-- 다음: 2027-01-02 무렵까지 써 본 뒤 새 작업의 기본을 '대화'로 바꿀지 사용자가 정한다.
+- 다음: 2027-01-02 무렵까지 써 본 뒤 새 작업의 기본을 '대화'로 바꿀지 사용자가 정한다. → 2027-01-02에 바꾸기로 정했다(아래 '새 작업의 기본을 채팅으로').
 - 시험: 릴리스 첫 실행을 멈춘 git 종료와 순서에 따라 실패하던 화면 시험을 [PR #144](https://github.com/guseoh/hermit/pull/144)로 고쳤다. 아직 배포하지 않았다. git을 무엇이 끝냈는지는 모른다([SHL-0012](../lessons/SHL-0012.md)).
 
 ## 2027-01-01 — 답변 중 입력 지연
@@ -217,3 +218,11 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 검증: PR마다 단위 시험과 관련 화면 시험, CI가 통과했다. 화면 시험 전체, 실제 agy 요청, 설치한 앱은 확인하지 않았다.
 - 배포 뒤 확인: 실제 Codex로 읽기 전용 리뷰(12번)를 확인했다. 리뷰 지시문과 단계 시작 순서의 결함 두 개를 [PR #157](https://github.com/guseoh/hermit/pull/157)로 고치고 [v0.1.167](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.167)로 배포했다.
 - 보류: agy를 구독하지 않는 동안 끼워 넣기(4번) 구현과 갈라내기(18번)의 실제 확인을 하지 않는다.
+
+## 2027-01-02 — 새 작업의 기본을 채팅으로
+
+- 결정: 새 작업 창에서 에이전트를 고르면 터미널 대신 채팅이 기본이다. 사용자가 정했다. 원래 조건은 일주일 동안 승인 유실과 끊긴 대화가 0건인 에이전트만 바꾸는 것이었으나, 세어 둔 기록이 없어 조건을 확인하지 않고 세 에이전트 모두 바꿨다.
+- 구현: [PR #158](https://github.com/guseoh/hermit/pull/158)로 병합하고 [v0.1.168](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.168)로 배포했다. 새 작업 창에서 마지막으로 연 방식은 따로 기억하므로 터미널로 시작하면 다음에도 터미널이다. 새 탭 창은 바꾸지 않았다.
+- 까닭: 예전 저장값은 사용자가 고른 것이 아니라 시작할 때마다 적힌 값이었다. 기본값만 바꾸면 이미 쓰던 사람에게는 적용되지 않아 저장하는 칸을 나눴다.
+- 남은 점: 새 작업 창의 worktree 선택은 터미널을 골랐을 때만 나온다. Codex와 Antigravity 채팅에서 일하는 중에 승인을 묻는 기능은 여전히 따로 켜는 실험 기능이다.
+- 검증: 단위 시험, 관련 화면 시험, CI가 통과했다. 화면 시험 전체, 설치한 앱, 실제 에이전트 요청은 확인하지 않았다.
