@@ -1,11 +1,11 @@
 # `shared` Wiki 색인 (자동 생성)
 
-> 총 62건 · [경량 진입점](README.md) · [전체 색인](../index.md)
+> 총 63건 · [경량 진입점](README.md) · [전체 색인](../index.md)
 
 ## 프로젝트 스냅샷
 
 - [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) (active, updated `2026-12-19`): 공통 개발 환경 운영
-- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2027-01-01`): Hermit (Windows 에이전트 IDE)
+- [PRJ-HERMIT](../projects/hermit.md) (active, updated `2027-01-02`): Hermit (Windows 에이전트 IDE)
 
 ## 유효/제안 결정
 
@@ -32,6 +32,7 @@
 | [SHD-0019](../decisions/SHD-0019.md) | accepted | 2026-12-27 | Dark 확장은 사이트 밝기 기억을 로딩 중 예측에만 쓰고 최종 판정은 문서마다 다시 한다 |
 | [SHD-0020](../decisions/SHD-0020.md) | accepted | 2026-12-31 | Hermit에서 연 Markdown 파일은 원문 그대로 고치고, 저장은 사용자가 할 때만 한다 |
 | [SHD-0021](../decisions/SHD-0021.md) | accepted | 2026-12-31 | Hermit의 노트는 한 가지로 두고 '스크래치 노트'라는 이름을 없앤다 |
+| [SHD-0022](../decisions/SHD-0022.md) | accepted | 2027-01-02 | Hermit의 프롬프트 제안은 CLI가 만들 때만 보이고 모델을 따로 부르지 않는다 |
 
 ## 지식 (`knowledge`)
 

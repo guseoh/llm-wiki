@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2027-01-01
+updated_at: 2027-01-02
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -35,9 +35,11 @@ sources:
   - https://github.com/guseoh/hermit/pull/113
   - https://github.com/guseoh/hermit/pull/132
   - https://github.com/guseoh/hermit/pull/143
+  - https://github.com/guseoh/hermit/pull/147
+  - https://github.com/guseoh/hermit/pull/148
 depends_on: []
 supersedes: []
-related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007, SHD-0020, SHD-0021, SHL-0012]
+related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SHD-0015, SHL-0001, SHD-0016, SHD-0017, SHD-0018, SHL-0002, SHL-0003, SHL-0006, SHK-0025, SHL-0007, SHD-0020, SHD-0021, SHL-0012, SHD-0022]
 ---
 
 # Hermit (Windows 에이전트 IDE)
@@ -196,3 +198,10 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 - 교훈: [SHL-0013](../lessons/SHL-0013.md) — 느린 키는 그리기가 아니라 다음 화면 주기를 기다렸다.
 - 검증: 단위 시험 1,486개, PR의 CI와 배포 작업 통과. 화면 시험 205개는 `main`과 처음 합친 코드에서 나눠 돌려 통과했고, 그 뒤의 수정은 핵심 목록과 관련 시험만 다시 돌렸다. 실제 유료 에이전트 호출과 설치한 앱은 확인하지 않았다.
 - 다음: 설치한 앱에서 답변 중 입력이 나아졌는지 써 보고 확인한다.
+
+## 2027-01-02 — 모델 창 정리와 프롬프트 제안
+
+- 구현: [PR #147](https://github.com/guseoh/hermit/pull/147)과 [PR #148](https://github.com/guseoh/hermit/pull/148)을 병합하고 [v0.1.165](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.165) 하나로 배포했다.
+- 모델 창: Antigravity에서 추론 수준마다 따로 나오던 같은 모델을 한 줄로 묶었다. '기본'이라고만 적던 값을 '내 설정'과 '권장'으로 나눴다.
+- 확정: [SHD-0022](../decisions/SHD-0022.md)(프롬프트 제안은 CLI가 만들 때만 보이고 모델을 따로 부르지 않는다). 지금은 Claude만 되고 기본은 꺼짐이다.
+- 검증: PR의 CI와 배포 작업 통과. 실제 Claude에서 제안이 오는 것을 확인했다. 전체 화면 시험, Antigravity 실제 요청, 설치한 앱은 확인하지 않았다.
