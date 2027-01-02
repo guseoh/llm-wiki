@@ -48,6 +48,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHD-0020](decisions/SHD-0020.md) | accepted | Hermit에서 연 Markdown 파일은 원문 그대로 고치고, 저장은 사용자가 할 때만 한다 | shared |
 | [SHD-0021](decisions/SHD-0021.md) | accepted | Hermit의 노트는 한 가지로 두고 '스크래치 노트'라는 이름을 없앤다 | shared |
 | [SHD-0022](decisions/SHD-0022.md) | accepted | Hermit의 프롬프트 제안은 CLI가 만들 때만 보이고 모델을 따로 부르지 않는다 | shared |
+| [SHD-0023](decisions/SHD-0023.md) | accepted | Dark 확장은 iframe에 작은 감지 스크립트만 넣고 밝은 프레임에만 변환 엔진을 주입한다 | shared |
 | [SHD-0006](decisions/SHD-0006.md) | accepted | 기술적 가설 및 실제 문제 중심의 연구·개발 범위 | shared |
 | [SHD-0007](decisions/SHD-0007.md) | accepted | FCA 에이전트 구현·사용자 설계 및 연구 운영 방식 | shared |
 | [SHD-0008](decisions/SHD-0008.md) | accepted | 시스템 조사 소프트웨어 패널형 초안 및 데스크톱 지원 범위 | shared |
@@ -355,6 +356,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHL-0011](lessons/SHL-0011.md) | Scree에서 HTTP 오류 상태와 계측 비용을 검증하는 법 | shared |
 | [SHL-0012](lessons/SHL-0012.md) | Windows에서 git이 오류 글 없이 코드 1로 끝나면 밖에서 끝난 것일 수 있다 | shared |
 | [SHL-0013](lessons/SHL-0013.md) | 치는 동안의 느린 키는 그리기가 아니라 화면 주기를 기다린 것일 수 있다 | shared |
+| [SHL-0014](lessons/SHL-0014.md) | Dark 확장의 배경 탐색 깊이 제한이 GitHub 같은 밝은 페이지의 변환을 막는다 | shared |
 
 
 ## 2026-11-04 재개분의 신규 기록

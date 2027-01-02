@@ -16,15 +16,17 @@
 | `llm-wiki` | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | 2027-01-02 | 9 | 0 | 3 | [llm-wiki.md](llm-wiki.md) |
 | `logistics-learning` | [PRJ-LOGISTICS-LEARNING](../projects/logistics-learning.md) | 2026-11-19 | 1 | 1 | 0 | [logistics-learning.md](logistics-learning.md) |
 | `pawcycle` | [PRJ-PAWCYCLE](../projects/pawcycle.md) | 2026-12-31 | 158 | 8 | 58 | [pawcycle.md](pawcycle.md) |
-| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2027-01-02 | 22 | 27 | 13 | [shared.md](shared.md) |
+| `shared` | [PRJ-DEVELOPMENT-TOOLING](../projects/development-tooling.md) | 2027-01-02 | 23 | 27 | 14 | [shared.md](shared.md) |
 
 ## 최근 갱신 기록 (상위 15건)
 
 | 갱신일 | ID | 유형 | 상태 | 프로젝트 | 제목 |
 | --- | --- | --- | --- | --- | --- |
 | 2027-01-02 | [WKL-0003](../lessons/WKL-0003.md) | lesson | draft | `llm-wiki` | 임베딩이 일부만 있으면 새 기록이 키워드 검색보다 더 안 나올 수 있다 |
+| 2027-01-02 | [SHL-0014](../lessons/SHL-0014.md) | lesson | draft | `shared` | Dark 확장의 배경 탐색 깊이 제한이 GitHub 같은 밝은 페이지의 변환을 막는다 |
 | 2027-01-02 | [SHK-0026](../knowledge/SHK-0026.md) | knowledge | draft | `shared` | Hermit 2차 개선안 21개와 단계별 설계 — oh-my-hermes 전체 비교 |
 | 2027-01-02 | [SHK-0025](../knowledge/SHK-0025.md) | knowledge | draft | `shared` | Hermit 디자인·사용성 통합 개선안 — omher 비교, 모델 표시, 상태 알림 |
+| 2027-01-02 | [SHD-0023](../decisions/SHD-0023.md) | decision | accepted | `shared` | Dark 확장은 iframe에 작은 감지 스크립트만 넣고 밝은 프레임에만 변환 엔진을 주입한다 |
 | 2027-01-02 | [SHD-0022](../decisions/SHD-0022.md) | decision | accepted | `shared` | Hermit의 프롬프트 제안은 CLI가 만들 때만 보이고 모델을 따로 부르지 않는다 |
 | 2027-01-02 | [PRJ-LLM-WIKI](../projects/llm-wiki.md) | project | active | `llm-wiki` | LLM Wiki 프로젝트 스냅샷 |
 | 2027-01-02 | [PRJ-HERMIT](../projects/hermit.md) | project | active | `shared` | Hermit (Windows 에이전트 IDE) |
@@ -35,5 +37,3 @@
 | 2026-12-31 | [SHD-0021](../decisions/SHD-0021.md) | decision | accepted | `shared` | Hermit의 노트는 한 가지로 두고 '스크래치 노트'라는 이름을 없앤다 |
 | 2026-12-31 | [SHD-0020](../decisions/SHD-0020.md) | decision | accepted | `shared` | Hermit에서 연 Markdown 파일은 원문 그대로 고치고, 저장은 사용자가 할 때만 한다 |
 | 2026-12-31 | [PWC-0156](../decisions/PWC-0156.md) | decision | accepted | `pawcycle` | PawCycle 해체 분석에서 발견한 개선을 이해 중심 AI 협업 개발로 연결한다 |
-| 2026-12-31 | [PRJ-PAWCYCLE](../projects/pawcycle.md) | project | active | `pawcycle` | PawCycle Commerce — source-verified project snapshot |
-| 2026-12-31 | [PRJ-DEVPEDIA](../projects/devpedia.md) | project | active | `devpedia` | DevPedia — 설계 중심 Wiki 프로젝트 상태 |
