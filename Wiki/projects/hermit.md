@@ -212,7 +212,8 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003, SHD-0002, SHK-0004, SH
 
 - 기준: `main` [`2caed58`](https://github.com/guseoh/hermit/commit/2caed5861c77a05f9e760f290a353841d7a9e9c0)(v0.1.165)과 oh-my-hermes [`840b255`](https://github.com/rlaope/oh-my-hermes/commit/840b255c28fab3f4f78885db1824546279c6d886).
 - 설계: [SHK-0026](../knowledge/SHK-0026.md)에 수정 6개, 개선 9개, 확장 6개를 적고 여덟 단계로 나눴다.
-- 구현: 여덟 PR([#149](https://github.com/guseoh/hermit/pull/149)~[#156](https://github.com/guseoh/hermit/pull/156))을 병합하고 [v0.1.166](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.166) 하나로 배포했다. 18개를 구현했고, 프로젝트별 도구 규칙(17번)과 새 창(20번)은 조사만 했다. Antigravity 끼워 넣기(4번)는 실제 확인을 기다린다.
+- 구현: 여덟 PR([#149](https://github.com/guseoh/hermit/pull/149)~[#156](https://github.com/guseoh/hermit/pull/156))을 병합하고 [v0.1.166](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.166) 하나로 배포했다. 18개를 구현했고, 프로젝트별 도구 규칙(17번)과 새 창(20번)은 조사만 했다. Antigravity 끼워 넣기(4번)는 만들지 않았다.
 - 1차 개선안: [SHK-0025](../knowledge/SHK-0025.md)의 13개는 [PR #134](https://github.com/guseoh/hermit/pull/134)~[#142](https://github.com/guseoh/hermit/pull/142)로 병합되고 [v0.1.160](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.160)으로 배포됐다. 그 기록의 상태를 바로잡았다.
-- 검증: PR마다 단위 시험과 관련 화면 시험, CI가 통과했다. 화면 시험 전체, 실제 Codex와 agy 요청, 설치한 앱은 확인하지 않았다.
-- 다음: 실제 agy로 끼워 넣기(4번)와 갈라내기(18번)를, 실제 Codex로 읽기 전용 리뷰(12번)를 확인한다.
+- 검증: PR마다 단위 시험과 관련 화면 시험, CI가 통과했다. 화면 시험 전체, 실제 agy 요청, 설치한 앱은 확인하지 않았다.
+- 배포 뒤 확인: 실제 Codex로 읽기 전용 리뷰(12번)를 확인했다. 리뷰 지시문과 단계 시작 순서의 결함 두 개를 [PR #157](https://github.com/guseoh/hermit/pull/157)로 고치고 [v0.1.167](https://github.com/guseoh/hermit-releases/releases/tag/v0.1.167)로 배포했다.
+- 보류: agy를 구독하지 않는 동안 끼워 넣기(4번) 구현과 갈라내기(18번)의 실제 확인을 하지 않는다.
